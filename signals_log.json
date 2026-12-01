@@ -153442,8 +153442,8 @@
     "target2": 3613.100098,
     "rr2": 4.19,
     "partialExit": true,
-    "trailStop": 3707.72002,
-    "tp1HitTs": null,
+    "trailStop": 3669.399902,
+    "tp1HitTs": 1796114400000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -153495,9 +153495,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796114694000,
+    "rMultiple": 1.1,
+    "exitPrice": 3669.399902,
+    "postmortem": {
+      "holdHours": 1.4,
+      "mfeR": 1.11,
+      "maeR": -0.81,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.22,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.8R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.8R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "ETHUSD-1796128314439",
@@ -153651,8 +153673,8 @@
     "target2": 3613.100098,
     "rr2": 4.22,
     "partialExit": true,
-    "trailStop": 3708.119922,
-    "tp1HitTs": null,
+    "trailStop": 3669.399902,
+    "tp1HitTs": 1796114400000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -153704,9 +153726,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796114694000,
+    "rMultiple": 1.13,
+    "exitPrice": 3669.399902,
+    "postmortem": {
+      "holdHours": 0.8,
+      "mfeR": 1.14,
+      "maeR": -0.33,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.23,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1796132668365",
