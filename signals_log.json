@@ -153426,9 +153426,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796097900000,
+    "rMultiple": 1.07,
+    "exitPrice": 1.303186
   },
   {
     "id": "GCUSD-1796127692310",
@@ -153657,9 +153658,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796097900000,
+    "rMultiple": 1.14,
+    "exitPrice": 1.303186
   },
   {
     "id": "GCUSD-1796129869971",
