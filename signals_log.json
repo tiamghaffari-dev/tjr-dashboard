@@ -153014,9 +153014,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796093700000,
+    "rMultiple": 1.39,
+    "exitPrice": 1.306643
   },
   {
     "id": "GCUSD-1796119605741",
