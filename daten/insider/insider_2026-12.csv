@@ -1,0 +1,70 @@
+meldung,transaktion,verzoegerungTage,symbol,firma,inhaber,rolle,stueck,preis,summe,quelle
+2026-12-01,2026-12-01,0,NAT,NORDIC AMERICAN TANKERS Ltd,Hansson Alexander,Director,200000,6.87,1374000,https://www.sec.gov/Archives/edgar/data/1000177/0000919574-26-008314.txt
+2026-12-01,2026-11-27,4,UVV,UNIVERSAL CORP /VA/,Wigner Preston Douglas,Chairman  President &amp; CEO,6114,32.8527,200861,https://www.sec.gov/Archives/edgar/data/102037/0001193125-26-483738.txt
+2026-12-01,2026-11-30,1,NLY,ANNALY CAPITAL MANAGEMENT INC,Wede Scott,Director,50000,17.5,875000,https://www.sec.gov/Archives/edgar/data/1043219/0001994436-26-000005.txt
+2026-12-01,2026-12-01,0,CWBC,Community West Bancshares,BARTLEIN ROBERT,Director,3000,23.9,71700,https://www.sec.gov/Archives/edgar/data/1063730/0001628280-26-076549.txt
+2026-12-01,2026-11-30,1,PLUG,PLUG POWER INC,Crespo Jose Luis,CEO &amp; President,100000,1.085,108500,https://www.sec.gov/Archives/edgar/data/1093691/0001104659-26-133110.txt
+2026-12-01,2026-11-30,1,APLD,Applied Digital Corp.,MILLER DOUGLAS S,Director,20000,13.79,275800,https://www.sec.gov/Archives/edgar/data/1144879/0001628280-26-076532.txt
+2026-12-01,2026-11-27,4,BANC,BANC OF CALIFORNIA  INC.,Kauder Joseph,CHIEF FINANCIAL OFFICER,4040,24.76,100030,https://www.sec.gov/Archives/edgar/data/1169770/0001984782-26-000008.txt
+2026-12-01,2026-11-30,1,FLNC,Fluence Energy  Inc.,BULLS HERMAN E,Director,25000,5.27,131750,https://www.sec.gov/Archives/edgar/data/1205068/0001104659-26-133458.txt
+2026-12-01,2026-12-01,0,GAM,GENERAL AMERICAN INVESTORS CO INC,DAVIDSON SPENCER,,10000,22,220000,https://www.sec.gov/Archives/edgar/data/1215920/0000040417-26-000058.txt
+2026-12-01,2026-12-01,0,TGEN,TECOGEN INC.,Lewis Earl,Director,10000,2.0364,20364,https://www.sec.gov/Archives/edgar/data/1230427/0001230427-26-000007.txt
+2026-12-01,2026-12-01,0,BKD,Brookdale Senior Living Inc.,FIORAVANTI MARK,Director,50000,9.2152,460760,https://www.sec.gov/Archives/edgar/data/1283667/0001332349-26-000078.txt
+2026-12-01,2026-12-01,0,BKD,Brookdale Senior Living Inc.,Stengle Nikolas W,Chief Executive Officer,10500,9.1,95550,https://www.sec.gov/Archives/edgar/data/1332349/0001332349-26-000076.txt
+2026-12-01,2026-11-30,1,LCGMD,Lion Copper Corp.,Alford Tony L,Director,5000,3.74,18700,https://www.sec.gov/Archives/edgar/data/1339688/0001062993-26-006355.txt
+2026-12-01,2026-11-30,1,ATYR,aTYR PHARMA INC,Shukla Sanjay,President and CEO,5031,4.1537,20897,https://www.sec.gov/Archives/edgar/data/1339970/0001671026-26-000004.txt
+2026-12-01,2026-11-27,4,CHRN,ChronoScale Holdings Corp,Cummins Wes,Director,40000,10.11,404400,https://www.sec.gov/Archives/edgar/data/1391935/0001493152-26-054803.txt
+2026-12-01,2026-11-30,1,CHRN,ChronoScale Holdings Corp,Cummins Wes,Director,60000,9.83,589800,https://www.sec.gov/Archives/edgar/data/1391935/0001493152-26-054803.txt
+2026-12-01,2026-11-27,4,YSG,Yatsen Holding Ltd,Yang Donghao,Chief Financial Officer,260000,0.0983,25558,https://www.sec.gov/Archives/edgar/data/1501343/0001193125-26-482797.txt
+2026-12-01,2026-11-30,1,YSG,Yatsen Holding Ltd,Yang Donghao,Chief Financial Officer,574000,0.1057,60672,https://www.sec.gov/Archives/edgar/data/1501343/0001193125-26-482797.txt
+2026-12-01,2026-11-30,1,MXF,MEXICO FUND INC,Saba Capital Management  L.P.,10% Eigner,40094,20.51,822328,https://www.sec.gov/Archives/edgar/data/1510281/0001510281-26-000495.txt
+2026-12-01,2026-11-30,1,DXYZ,Destiny Tech100 Inc.,Saba Capital Management  L.P.,10% Eigner,7067,24.62,173990,https://www.sec.gov/Archives/edgar/data/1510281/0001510281-26-000496.txt
+2026-12-01,2026-12-01,0,TROX,Tronox Holdings plc,Engle Jeffrey A.,SVP  Chief Commercial Officer,8604,2.24,19273,https://www.sec.gov/Archives/edgar/data/1530804/0001140361-26-046420.txt
+2026-12-01,2026-11-27,4,BHR,Braemar Hotels &amp; Resorts Inc.,Stockton Richard J,President and CEO,10000,14.08,140800,https://www.sec.gov/Archives/edgar/data/1574085/0001104659-26-133376.txt
+2026-12-01,2026-11-27,4,BHR,Braemar Hotels &amp; Resorts Inc.,Stockton Richard J,President and CEO,50000,1.76,88000,https://www.sec.gov/Archives/edgar/data/1574085/0001104659-26-133376.txt
+2026-12-01,2026-11-30,1,BHR,Braemar Hotels &amp; Resorts Inc.,Haiman Robert G.,Chief Legal Officer,27400,1.82,49868,https://www.sec.gov/Archives/edgar/data/1574085/0001104659-26-133377.txt
+2026-12-01,2026-11-30,1,BHR,Braemar Hotels &amp; Resorts Inc.,Haiman Robert G.,Chief Legal Officer,1650,14.71,24272,https://www.sec.gov/Archives/edgar/data/1574085/0001104659-26-133377.txt
+2026-12-01,2026-11-30,1,BHR,Braemar Hotels &amp; Resorts Inc.,Haiman Robert G.,Chief Legal Officer,1460,17.02,24849,https://www.sec.gov/Archives/edgar/data/1574085/0001104659-26-133377.txt
+2026-12-01,2026-11-27,4,BHR,Braemar Hotels &amp; Resorts Inc.,Coe Justin,CFO and CAO,14305,1.75,25034,https://www.sec.gov/Archives/edgar/data/1574085/0001104659-26-133485.txt
+2026-12-01,2026-11-27,4,BHR,Braemar Hotels &amp; Resorts Inc.,Coe Justin,CFO and CAO,1004,16.91,16978,https://www.sec.gov/Archives/edgar/data/1574085/0001104659-26-133485.txt
+2026-12-01,2026-11-27,4,YUMC,Yum China Holdings  Inc.,DIMITRIEF ALEXANDER,Director,2500,53.065,132663,https://www.sec.gov/Archives/edgar/data/1614732/0001673358-26-000171.txt
+2026-12-01,2026-11-30,1,YUMC,Yum China Holdings  Inc.,DIMITRIEF ALEXANDER,Director,1309,52.68,68958,https://www.sec.gov/Archives/edgar/data/1614732/0001673358-26-000171.txt
+2026-12-01,2026-11-27,4,BZUN,Baozun Inc.,Wu Junhua,Chief Strategy Officer,28000,2.76,77280,https://www.sec.gov/Archives/edgar/data/1625414/0001104659-26-132998.txt
+2026-12-01,2026-11-30,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,300,142.8633,42859,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000045.txt
+2026-12-01,2026-11-30,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,4570,145.5689,665250,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000045.txt
+2026-12-01,2026-11-30,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,6024,146.4068,881955,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000045.txt
+2026-12-01,2026-11-30,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,2506,144.7975,362863,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000045.txt
+2026-12-01,2026-11-30,1,TRMD,TORM plc,Smith Simon Mackenzie,Director,2891,34.76,100491,https://www.sec.gov/Archives/edgar/data/1655891/0000919574-26-008320.txt
+2026-12-01,2026-11-27,4,SNNF,Seneca Bancorp  Inc.,Vitale Joseph G,President and CEO,2000,12.85,25700,https://www.sec.gov/Archives/edgar/data/1718780/0001437749-26-038523.txt
+2026-12-01,2026-11-27,4,EPSN,Epsilon Energy Ltd.,Stabell Jason,Chief Executive Officer,12504,5.4,67522,https://www.sec.gov/Archives/edgar/data/1726126/0001104659-26-133488.txt
+2026-12-01,2026-11-30,1,EPSN,Epsilon Energy Ltd.,Stabell Jason,Chief Executive Officer,12543,5.35,67105,https://www.sec.gov/Archives/edgar/data/1726126/0001104659-26-133488.txt
+2026-12-01,2026-12-01,0,EPSN,Epsilon Energy Ltd.,Stabell Jason,Chief Executive Officer,8133,5.47,44488,https://www.sec.gov/Archives/edgar/data/1726126/0001104659-26-133488.txt
+2026-12-01,2026-11-30,1,FKYS,FIRST KEYSTONE CORP,Jezewski Michael L,Director,909,19,17271,https://www.sec.gov/Archives/edgar/data/1739774/0001739774-26-000004.txt
+2026-12-01,2026-11-30,1,SRTA,Strata Critical Medical  Inc.,LAUCK ANDREW,Director,5000,4.77,23850,https://www.sec.gov/Archives/edgar/data/1779128/0001628280-26-076347.txt
+2026-12-01,2026-11-27,4,SRTA,Strata Critical Medical  Inc.,Heyburn William A.,Co-CEO and CFO,20879,4.7893,99996,https://www.sec.gov/Archives/edgar/data/1779128/0001628280-26-076348.txt
+2026-12-01,2026-11-27,4,SRTA,Strata Critical Medical  Inc.,Tomkiel Melissa M.,Co-CEO and General Counsel,5250,4.705,24701,https://www.sec.gov/Archives/edgar/data/1779128/0001628280-26-076349.txt
+2026-12-01,2026-05-29,186,AUNA,AUNA S.A.,Massart Laurent,EVP Strategy &amp; Equity Cap Mkts,2500,4.1299,10325,https://www.sec.gov/Archives/edgar/data/1799207/0000950103-26-018613.txt
+2026-12-01,2026-11-27,4,PLBY,Playboy  Inc.,Docler Holding S.a r.l.,Director,150966,1.2936,195290,https://www.sec.gov/Archives/edgar/data/1803914/0001012975-26-001130.txt
+2026-12-01,2026-11-30,1,PLBY,Playboy  Inc.,Docler Holding S.a r.l.,Director,268386,1.3138,352606,https://www.sec.gov/Archives/edgar/data/1803914/0001012975-26-001130.txt
+2026-12-01,2026-12-01,0,PLBY,Playboy  Inc.,Docler Holding S.a r.l.,Director,233969,1.3891,325006,https://www.sec.gov/Archives/edgar/data/1803914/0001012975-26-001130.txt
+2026-12-01,2026-11-30,1,ARAI,Arrive AI Inc.,O'Toole Daniel Steven,Chief Executive Officer,10000,1.822,18220,https://www.sec.gov/Archives/edgar/data/1818274/0001493152-26-054767.txt
+2026-12-01,2026-11-30,1,NRGV,Energy Vault Holdings  Inc.,Dahiya Nitin,Chief Financial Officer,6000,3.21,19260,https://www.sec.gov/Archives/edgar/data/1828536/0002148111-26-000005.txt
+2026-12-01,2026-12-01,0,BMNR,BITMINE IMMERSION TECHNOLOGIES  INC.,Lee Thomas Jong,Executive Chairman,6944,14.2396,98880,https://www.sec.gov/Archives/edgar/data/1829311/0001493152-26-054862.txt
+2026-12-01,2026-11-30,1,UMAC,Unusual Machines  Inc.,Evans Allan Thomas,Chief Executive Officer,100000,9.9159,991590,https://www.sec.gov/Archives/edgar/data/1840143/0001683168-26-009210.txt
+2026-12-01,2026-11-27,4,EONR,EON Resources Inc.,Salvucci Joseph V Sr,Director,178988,0.2265,40541,https://www.sec.gov/Archives/edgar/data/1842556/0001213900-26-125646.txt
+2026-12-01,2026-11-30,1,EONR,EON Resources Inc.,Salvucci Joseph V Sr,Director,186587,0.2231,41628,https://www.sec.gov/Archives/edgar/data/1842556/0001213900-26-125646.txt
+2026-12-01,2026-11-27,4,EONR,EON Resources Inc.,Salvucci Joseph V Jr,Director,70000,0.23,16100,https://www.sec.gov/Archives/edgar/data/1842556/0001213900-26-125654.txt
+2026-12-01,2026-11-30,1,RDZN,Roadzen Inc.,Malhotra Rohan,See Remarks,20000,1.16,23200,https://www.sec.gov/Archives/edgar/data/1868640/0001493152-26-054839.txt
+2026-12-01,2026-11-30,1,JUSH,Jushi Holdings Inc.,Arsenault Denis J.,10% Eigner,70000,0.43,30100,https://www.sec.gov/Archives/edgar/data/1909747/0001628280-26-076498.txt
+2026-12-01,2026-12-01,0,BPRN,Princeton Bancorp  Inc.,TUCHMAN MARTIN,Director,5750,43.61,250758,https://www.sec.gov/Archives/edgar/data/1913971/0001193125-26-483498.txt
+2026-12-01,2026-11-30,1,GRNT,Granite Ridge Resources  Inc.,MCCARTNEY JOHN,Director,2000,5.88,11760,https://www.sec.gov/Archives/edgar/data/1928446/0001628280-26-076527.txt
+2026-12-01,2026-11-30,1,AMCI,AMC Robotics Corp,Da Shengwei (Sean),CEO,20000,1.01,20200,https://www.sec.gov/Archives/edgar/data/1937891/0001094891-26-000328.txt
+2026-12-01,2026-11-30,1,AMCI,AMC Robotics Corp,Da Shengwei (Sean),CEO,10000,1,10000,https://www.sec.gov/Archives/edgar/data/1937891/0001094891-26-000328.txt
+2026-12-01,2026-11-30,1,AMCI,AMC Robotics Corp,Da Shengwei (Sean),CEO,50000,1.0457,52285,https://www.sec.gov/Archives/edgar/data/1937891/0001094891-26-000328.txt
+2026-12-01,2026-11-30,1,CRML,Critical Metals Corp.,Sage Antony William Paul,Chief Executive Officer,134907,2.9,391230,https://www.sec.gov/Archives/edgar/data/1951089/0001213900-26-125461.txt
+2026-12-01,2026-12-01,0,CZFS,CITIZENS FINANCIAL SERVICES INC,Painter John P II,Director,200,80.47,16094,https://www.sec.gov/Archives/edgar/data/1964749/0000739421-26-000093.txt
+2026-12-01,2026-11-27,4,TMS,Teamshares Inc,Shiiba Kevin Rikio,Chief Technology Officer,35000,4.17,145950,https://www.sec.gov/Archives/edgar/data/2048951/0001628280-26-076517.txt
+2026-12-01,2026-11-27,4,TMS,Teamshares Inc,Shiiba Kevin Rikio,Chief Technology Officer,9496,4.23,40168,https://www.sec.gov/Archives/edgar/data/2048951/0001628280-26-076517.txt
+2026-12-01,2026-11-30,1,TMS,Teamshares Inc,Shiiba Kevin Rikio,Chief Technology Officer,30504,4.24,129337,https://www.sec.gov/Archives/edgar/data/2048951/0001628280-26-076517.txt
+2026-12-01,2026-11-30,1,TMS,Teamshares Inc,Shiiba Kevin Rikio,Chief Technology Officer,47000,4.29,201630,https://www.sec.gov/Archives/edgar/data/2048951/0001628280-26-076517.txt
+2026-12-01,2026-11-30,1,TMS,Teamshares Inc,Moore Evan Charles,Director,28516,4.28,122048,https://www.sec.gov/Archives/edgar/data/2048951/0001628280-26-076521.txt
