@@ -154112,8 +154112,8 @@
     "target2": 60363.351563,
     "rr2": 1.1,
     "partialExit": true,
-    "trailStop": 59194.2625,
-    "tp1HitTs": null,
+    "trailStop": 60334.019531,
+    "tp1HitTs": 1796180400000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -154166,9 +154166,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796180633000,
+    "rMultiple": 1.08,
+    "exitPrice": 60363.351563,
+    "postmortem": {
+      "holdHours": 0.8,
+      "mfeR": 1.62,
+      "maeR": -0.11,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.21,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1796195765240",
@@ -154182,8 +154193,8 @@
     "target2": 0.9612,
     "rr2": 1.69,
     "partialExit": true,
-    "trailStop": 0.93446,
-    "tp1HitTs": null,
+    "trailStop": 0.9554,
+    "tp1HitTs": 1796180400000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -154236,9 +154247,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796180639000,
+    "rMultiple": 1.11,
+    "exitPrice": 0.9554,
+    "postmortem": {
+      "holdHours": 0.8,
+      "mfeR": 1.21,
+      "maeR": -0.17,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.22,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1796195765240",
@@ -154457,8 +154479,8 @@
     "target2": 60334.019531,
     "rr2": 1.11,
     "partialExit": true,
-    "trailStop": 59158.774219,
-    "tp1HitTs": null,
+    "trailStop": 60275.808594,
+    "tp1HitTs": 1796180400000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -154511,8 +154533,89 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
+    "status": "win",
+    "resolvedTs": 1796180633000,
+    "rMultiple": 1.06,
+    "exitPrice": 60334.019531,
+    "postmortem": {
+      "holdHours": 0.5,
+      "mfeR": 1.68,
+      "maeR": 0.08,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.2,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
+  },
+  {
+    "id": "GBPUSD-1796198638467",
+    "asset": "GBPUSD",
+    "direction": "SHORT",
+    "entryTs": 1796198638467,
+    "entry": 1.301965,
+    "stop": 1.304003,
+    "target": 1.297889,
+    "rr": 2,
+    "target2": null,
+    "rr2": null,
+    "partialExit": false,
+    "trailStop": 1.304003,
+    "tp1HitTs": null,
+    "bias": "bearish",
+    "sweepType": "buy_side_sweep",
+    "confirmationKind": "iFVG",
+    "zoneKind": "FVG",
+    "rules": {
+      "R1-key-levels": "verletzt",
+      "R2-session": "ok",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "ok",
+      "R10-htf-vorrang": "ok",
+      "R11-kein-trade-nach-verlust": "ok",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 5,
+      "bewertbar": 6,
+      "fehlend": [
+        "R1-key-levels"
+      ]
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bearish",
+    "weeklyBiasAtEntry": "bearish",
+    "zonentiefe": 0.256,
+    "fillTs": 1796180651000,
+    "fuellGeprueft": true,
+    "beobachtung": false,
+    "beobachtungGrund": null,
+    "signalTf": "15m",
+    "umfeld": {
+      "handelstag": "2026-12-01",
+      "quelle": "live",
+      "vix": 19.26,
+      "vixPerzentil": 73,
+      "schwankung": 6.1,
+      "schwankungStufe": "rauschen",
+      "sektorAllesRauschen": true,
+      "termineHeute": 0
+    },
     "status": "open",
     "resolvedTs": null,
-    "rMultiple": null
+    "rMultiple": null,
+    "benachrichtigt": true
   }
 ]
