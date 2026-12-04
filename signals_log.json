@@ -157740,8 +157740,8 @@
     "target2": 1551.609985,
     "rr2": 1.65,
     "partialExit": true,
-    "trailStop": 1598.696045,
-    "tp1HitTs": null,
+    "trailStop": 1559.869995,
+    "tp1HitTs": 1796377500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -157793,7 +157793,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -158240,9 +158240,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796377500000,
+    "rMultiple": 2.42,
+    "exitPrice": 0.81,
+    "postmortem": {
+      "holdHours": 1.2,
+      "mfeR": 2.65,
+      "maeR": -0.18,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.19,
+      "targetDistAdr": 0.46,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GCUSD-1796392871012",
@@ -158354,8 +158365,8 @@
     "target2": 1551.609985,
     "rr2": 1.81,
     "partialExit": true,
-    "trailStop": 1601.526001,
-    "tp1HitTs": null,
+    "trailStop": 1559.869995,
+    "tp1HitTs": 1796377500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -158407,7 +158418,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null,
     "benachrichtigt": true
@@ -158478,10 +158489,22 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
-    "benachrichtigt": true
+    "status": "win",
+    "resolvedTs": 1796377500000,
+    "rMultiple": 2.09,
+    "benachrichtigt": true,
+    "exitPrice": 0.81,
+    "postmortem": {
+      "holdHours": 0.6,
+      "mfeR": 2.32,
+      "maeR": 0.14,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.19,
+      "targetDistAdr": 0.4,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "BTCUSD-1796393825255",
