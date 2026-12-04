@@ -157793,9 +157793,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796359500000,
+    "rMultiple": 1.42,
+    "exitPrice": 1551.609985
   },
   {
     "id": "GBPUSD-1796388121140",
@@ -158418,10 +158419,12 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null,
-    "benachrichtigt": true
+    "status": "win",
+    "resolvedTs": 1796359500000,
+    "rMultiple": 1.58,
+    "benachrichtigt": true,
+    "exitPrice": 1551.609985,
+    "ergebnisGemeldet": true
   },
   {
     "id": "XRPUSD-1796393188975",
