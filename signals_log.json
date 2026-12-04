@@ -156400,9 +156400,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796356500000,
+    "rMultiple": 2,
+    "exitPrice": 1.293207,
+    "postmortem": {
+      "holdHours": 22.7,
+      "mfeR": 2.12,
+      "maeR": -0.61,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.3,
+      "targetDistAdr": 0.6,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "GBPUSD-1796294813330",
@@ -156470,9 +156487,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796356500000,
+    "rMultiple": 2,
+    "exitPrice": 1.293409,
+    "postmortem": {
+      "holdHours": 22.1,
+      "mfeR": 2.21,
+      "maeR": -0.6,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.29,
+      "targetDistAdr": 0.58,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "ETHUSD-1796301028773",
@@ -156630,9 +156664,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796356500000,
+    "rMultiple": 2,
+    "exitPrice": 1.293358,
+    "postmortem": {
+      "holdHours": 20.4,
+      "mfeR": 2.19,
+      "maeR": -0.6,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.29,
+      "targetDistAdr": 0.58,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "GBPUSD-1796301651296",
