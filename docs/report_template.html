@@ -1623,6 +1623,47 @@ function connectBinanceLiveFeed(item) {
 // fast 1:1) wird stattdessen live getickt, siehe Tiams Freigabe dazu.
 const FINNHUB_API_KEY = "d9al8j9r01qp4bhre490d9al8j9r01qp4bhre49g";
 const FINNHUB_SYMBOL_MAP = { GBPUSD: "OANDA:GBP_USD", GCUSD: "OANDA:XAU_USD", "^GSPC": "SPY" };
+
+/* ---------------------------------------------------------------------------
+ * Tiam, 04.12.2026: "der Chart ist wirklich etwas genauer von TradingView oder
+ * von dem Markt halt. Weil ich vergleiche manchmal, ist es ganz leicht
+ * hinterher oder sowas. Also kontrolliere das."
+ *
+ * Nachgemessen - und es war kein Rueckstand, sondern ein dauerhafter VERSATZ,
+ * und zwar nur bei Gold:
+ *
+ *   Server holt   GC=F            COMEX-Gold-FUTURES   (Yahoo)
+ *   Live liefert  OANDA:XAU_USD   Gold-SPOT            (Finnhub)
+ *
+ * Das sind zwei verschiedene Instrumente. Gemessen am 04.12.2026 lagen sie
+ * 26,9 Dollar auseinander (Futures 3675,70 / Spot 3648,82) - die normale
+ * Basis aus Zins und Restlaufzeit, kein Fehler der Quellen.
+ *
+ * Nur: der Chart zeichnet beides in DIESELBE Kerzenreihe, und die Linien fuer
+ * Einstieg, Stop und Ziel stammen aus den Futures. Der mediane Stop-Abstand
+ * bei Gold betraegt 17 Dollar - bei 22 von 25 Gold-Trades ist also der GANZE
+ * Stop naeher als dieser Versatz. Tiams offener Short vom 04.12. sah auf dem
+ * Chart aus, als haette er sein Ziel erreicht (3648 gegen Ziel 3651), waehrend
+ * die Futures mit 3675 noch ueber dem Einstieg von 3670 standen. Also genau
+ * verkehrt herum.
+ *
+ * Finnhub fuehrt COMEX-Futures im kostenlosen Zugang nicht. Deshalb wird die
+ * Live-Reihe an das Futures-Niveau angeglichen: beim ersten Live-Kurs nach dem
+ * Verbinden wird der Abstand zur letzten Server-Kerze gemessen und auf alle
+ * folgenden Live-Werte aufgeschlagen. Das ist dasselbe Verfahren, mit dem
+ * fortlaufende Futures-Charts ueber Kontraktwechsel hinweg gebaut werden.
+ *
+ * Wichtig und bewusst: der Versatz wird bei JEDEM Neuaufbau der Seite (alle
+ * fuenf Minuten) neu an echten Serverdaten gemessen. Er kann also nicht
+ * davonlaufen. Die Bewegung kommt weiter unveraendert aus dem Live-Kurs -
+ * angepasst wird nur die Hoehe, nicht die Form.
+ *
+ * Gilt NUR fuer Werte, bei denen Server- und Live-Quelle verschiedene
+ * Instrumente sind. GBP/USD ist beidseitig Kassamarkt und der S&P beidseitig
+ * SPY - die bleiben unangetastet.
+ * ------------------------------------------------------------------------- */
+const LIVE_NIVEAU_ANGLEICHEN = { GCUSD: true };
+const liveVersatz = {};   // assetId -> Aufschlag in Kurspunkten
 const LIVE_BAR_SECONDS = 5 * 60;
 const finnhubBars = {}; // assetId -> aktuell laufende, noch nicht abgeschlossene Live-Kerze
 
@@ -1640,6 +1681,15 @@ function connectFinnhubLiveFeed(item) {
   const existingData = chartEntry && chartEntry.series.data ? chartEntry.series.data() : [];
   const lastCandle = existingData && existingData.length ? existingData[existingData.length - 1] : null;
   finnhubBars[id] = lastCandle ? { ...lastCandle } : null;
+
+  // Versatz bei jedem Verbinden neu bestimmen. null heisst "noch nicht
+  // gemessen"; der erste eintreffende Kurs setzt ihn.
+  liveVersatz[id] = null;
+  const niveauAngleichen = !!LIVE_NIVEAU_ANGLEICHEN[item.asset.symbol];
+  // Anker ist die letzte Kerze aus SERVERDATEN, nicht aus dem Chart: im Chart
+  // koennten schon angeglichene Live-Kerzen stehen, dann wuerde der Versatz
+  // auf sich selbst aufgeschlagen.
+  const serverLetzte = (item.ltf && item.ltf.length) ? item.ltf[item.ltf.length - 1].close : null;
 
   function connect() {
     let ws;
@@ -1664,14 +1714,19 @@ function connectFinnhubLiveFeed(item) {
         if (msg.type !== "trade" || !msg.data) return;
         for (const trade of msg.data) {
           if (trade.s !== finnhubSymbol || typeof trade.p !== "number") continue;
+          let preis = trade.p;
+          if (niveauAngleichen && serverLetzte !== null) {
+            if (liveVersatz[id] === null) liveVersatz[id] = serverLetzte - preis;
+            preis = preis + liveVersatz[id];
+          }
           const bucket = bucketStart(etPseudoEpochSeconds(trade.t));
           let bar = finnhubBars[id];
           if (!bar || bar.time < bucket) {
-            bar = { time: bucket, open: trade.p, high: trade.p, low: trade.p, close: trade.p };
+            bar = { time: bucket, open: preis, high: preis, low: preis, close: preis };
           } else {
-            bar.high = Math.max(bar.high, trade.p);
-            bar.low = Math.min(bar.low, trade.p);
-            bar.close = trade.p;
+            bar.high = Math.max(bar.high, preis);
+            bar.low = Math.min(bar.low, preis);
+            bar.close = preis;
           }
           finnhubBars[id] = bar;
           entry.series.update(bar);
