@@ -157117,9 +157117,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796360400000,
+    "rMultiple": 2,
+    "exitPrice": 1.292297,
+    "postmortem": {
+      "holdHours": 20.1,
+      "mfeR": 2.04,
+      "maeR": -0.36,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.34,
+      "targetDistAdr": 0.68,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1796369459362",
