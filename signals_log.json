@@ -159162,9 +159162,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796455500000,
+    "rMultiple": 1.19,
+    "exitPrice": 42007.632813,
+    "postmortem": {
+      "holdHours": 11.3,
+      "mfeR": 1.23,
+      "maeR": -0.68,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.57,
+      "targetDistAdr": 0.68,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.4R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "BTCUSD-1796433992364",
