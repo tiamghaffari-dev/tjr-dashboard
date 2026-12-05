@@ -185,3 +185,58 @@ meldung,transaktion,verzoegerungTage,symbol,firma,inhaber,rolle,stueck,preis,sum
 2026-12-03,2026-12-03,0,API,Agora  Inc.,Zhao Bin,Chief Executive Officer,39700,3.37,133789,https://www.sec.gov/Archives/edgar/data/1802883/0001193125-26-487387.txt
 2026-12-03,2026-12-03,0,IBCP,INDEPENDENT BANK CORP /MI/,Mohr Gavin A.,Executive Vice President,800,33.93,27144,https://www.sec.gov/Archives/edgar/data/1824011/0001824011-26-000005.txt
 2026-12-03,2026-12-02,1,BMNR,BITMINE IMMERSION TECHNOLOGIES  INC.,Sechan II Robert J,Director,7017,14.235,99887,https://www.sec.gov/Archives/edgar/data/1829311/0001493152-26-055168.txt
+2026-12-04,2026-12-03,1,HSIC,HENRY SCHEIN INC,DANIEL WILLIAM K,Director,10000,83.313,833130,https://www.sec.gov/Archives/edgar/data/1000228/0001193125-26-488362.txt
+2026-12-04,2026-12-02,2,DCM,DeFi Capital Markets  Inc.,AULT MILTON C III,Director,7306,3.5431,25886,https://www.sec.gov/Archives/edgar/data/102109/0001214659-26-015106.txt
+2026-12-04,2026-12-03,1,DCM,DeFi Capital Markets  Inc.,AULT MILTON C III,Director,5253,3.9046,20511,https://www.sec.gov/Archives/edgar/data/102109/0001214659-26-015106.txt
+2026-12-04,2026-11-27,7,CRESY,CRESUD INC,Elsztain Alejandro Gustavo,Director,12990,0.87,11301,https://www.sec.gov/Archives/edgar/data/1034957/0002119764-26-000044.txt
+2026-12-04,2026-11-30,4,CRESY,CRESUD INC,Elsztain Alejandro Gustavo,Director,16548,0.86,14231,https://www.sec.gov/Archives/edgar/data/1034957/0002119764-26-000044.txt
+2026-12-04,2026-12-01,3,CRESY,CRESUD INC,Elsztain Alejandro Gustavo,Director,23430,0.85,19916,https://www.sec.gov/Archives/edgar/data/1034957/0002119764-26-000044.txt
+2026-12-04,2026-12-02,2,CRESY,CRESUD INC,Elsztain Alejandro Gustavo,Director,14077,0.82,11543,https://www.sec.gov/Archives/edgar/data/1034957/0002119764-26-000044.txt
+2026-12-04,2026-12-03,1,CWBC,Community West Bancshares,BARTLEIN ROBERT,Director,1000,23.4,23400,https://www.sec.gov/Archives/edgar/data/1063730/0001628280-26-077381.txt
+2026-12-04,2026-12-03,1,CWBC,Community West Bancshares,BARTLEIN ROBERT,Director,2000,23.3,46600,https://www.sec.gov/Archives/edgar/data/1063730/0001628280-26-077381.txt
+2026-12-04,2026-12-02,2,MLP,MAUI LAND &amp; PINEAPPLE CO INC,CASE STEPHEN M,Director,2000,14.46,28920,https://www.sec.gov/Archives/edgar/data/1094581/0001094581-26-000011.txt
+2026-12-04,2026-12-02,2,CTEV,Claritev Corp,ARES MANAGEMENT LLC,10% Eigner,200000,20.5,4100000,https://www.sec.gov/Archives/edgar/data/1176948/0001104659-26-134821.txt
+2026-12-04,2026-12-02,2,MHH,Mastech Digital  Inc.,SHAW STEVEN A,10% Eigner,1800,5.81,10458,https://www.sec.gov/Archives/edgar/data/1190614/0001193125-26-488386.txt
+2026-12-04,2026-12-03,1,FISI,FINANCIAL INSTITUTIONS INC,HOLLIDAY SUSAN R,Director,500,37.8,18900,https://www.sec.gov/Archives/edgar/data/1211177/0001193125-26-488339.txt
+2026-12-04,2026-12-03,1,FISI,FINANCIAL INSTITUTIONS INC,HOLLIDAY SUSAN R,Director,476,38.05,18112,https://www.sec.gov/Archives/edgar/data/1211177/0001193125-26-488339.txt
+2026-12-04,2026-12-03,1,NBBK,NB Bancorp  Inc.,CAMPANELLI JOSEPH P,President &amp; CEO,5000,20.72,103600,https://www.sec.gov/Archives/edgar/data/1222378/0001104659-26-134740.txt
+2026-12-04,2026-12-02,2,VANI,Vivani Medical  Inc.,Williams Gregg,Director,25044,1.33,33309,https://www.sec.gov/Archives/edgar/data/1266806/0001753926-26-002340.txt
+2026-12-04,2026-12-03,1,VANI,Vivani Medical  Inc.,Williams Gregg,Director,159448,1.36,216849,https://www.sec.gov/Archives/edgar/data/1266806/0001753926-26-002340.txt
+2026-12-04,2026-12-02,2,PFLT,PennantPark Floating Rate Capital Ltd.,PENN ARTHUR H,Chairman and CEO,20000,6.5277,130554,https://www.sec.gov/Archives/edgar/data/1284937/0001193125-26-488338.txt
+2026-12-04,2026-12-03,1,PFLT,PennantPark Floating Rate Capital Ltd.,PENN ARTHUR H,Chairman and CEO,10000,6.5187,65187,https://www.sec.gov/Archives/edgar/data/1284937/0001193125-26-488338.txt
+2026-12-04,2026-12-02,2,PNNT,PENNANTPARK INVESTMENT CORP,PENN ARTHUR H,Chairman,20000,2.991,59820,https://www.sec.gov/Archives/edgar/data/1284937/0001193125-26-488340.txt
+2026-12-04,2026-12-03,1,PNNT,PENNANTPARK INVESTMENT CORP,PENN ARTHUR H,Chairman,50000,2.9636,148180,https://www.sec.gov/Archives/edgar/data/1284937/0001193125-26-488340.txt
+2026-12-04,2026-12-02,2,SFUNY,Fang Holdings Ltd,Mo Tianquan,Director,4608297,0.615,2834103,https://www.sec.gov/Archives/edgar/data/1294404/0001104659-26-134888.txt
+2026-12-04,2026-12-03,1,GLXZ,Galaxy Gaming  Inc.,Waters Bryan W.,Director,6900,1.6399,11315,https://www.sec.gov/Archives/edgar/data/13156/0001193125-26-488229.txt
+2026-12-04,2026-12-03,1,RELY,Remitly Global  Inc.,Smyth Margaret Mary,Director,4384,22.8,99955,https://www.sec.gov/Archives/edgar/data/1321591/0001321591-26-000007.txt
+2026-12-04,2026-12-02,2,XRN,Chiron Real Estate Inc.,Fitzgerald Charles,Director,30930,32.4286,1003017,https://www.sec.gov/Archives/edgar/data/1337373/0001628280-26-077486.txt
+2026-12-04,2026-12-03,1,XRN,Chiron Real Estate Inc.,Fitzgerald Charles,Director,9125,32.79,299209,https://www.sec.gov/Archives/edgar/data/1337373/0001628280-26-077486.txt
+2026-12-04,2026-12-04,0,FUN,Six Flags Entertainment Corporation/NEW,JAFFER REHAN,Director,155000,11.88,1841400,https://www.sec.gov/Archives/edgar/data/1364501/0001999001-26-000129.txt
+2026-12-04,2026-12-03,1,GRX,Gabelli Healthcare &amp; WellnessRx Trust,Saba Capital Management  L.P.,10% Eigner,1267,10.29,13037,https://www.sec.gov/Archives/edgar/data/1391437/0001510281-26-000509.txt
+2026-12-04,2026-12-03,1,NTHI,NEONC TECHNOLOGIES HOLDINGS  INC.,Heshmatpour Amir F,CEO  President,24000,3.3717,80921,https://www.sec.gov/Archives/edgar/data/1443035/0001213900-26-126624.txt
+2026-12-04,2026-12-04,0,NTHI,NEONC TECHNOLOGIES HOLDINGS  INC.,Heshmatpour Amir F,CEO  President,50720,2.1019,106608,https://www.sec.gov/Archives/edgar/data/1443035/0001213900-26-126988.txt
+2026-12-04,2026-11-30,4,AUGO,Aura Minerals Inc.,Fenn Richmond Lee,Director,1000,67.53,67530,https://www.sec.gov/Archives/edgar/data/1468642/0000950103-26-018874.txt
+2026-12-04,2026-12-03,1,GF,NEW GERMANY FUND INC,Saba Capital Management  L.P.,10% Eigner,7308,9.89,72276,https://www.sec.gov/Archives/edgar/data/1510281/0001510281-26-000507.txt
+2026-12-04,2026-12-03,1,MXF,MEXICO FUND INC,Saba Capital Management  L.P.,10% Eigner,20254,20.69,419055,https://www.sec.gov/Archives/edgar/data/1510281/0001510281-26-000508.txt
+2026-12-04,2026-12-03,1,DXYZ,Destiny Tech100 Inc.,Saba Capital Management  L.P.,10% Eigner,133535,26.25,3505294,https://www.sec.gov/Archives/edgar/data/1510281/0001510281-26-000511.txt
+2026-12-04,2026-12-02,2,XRN,Chiron Real Estate Inc.,Decker Mark Okey Jr,CEO and President,3000,32.1838,96551,https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077478.txt
+2026-12-04,2026-12-04,0,XRN,Chiron Real Estate Inc.,Whitlock Matthew Fitzsimmons,Chief Investment Officer,1000,33.53,33530,https://www.sec.gov/Archives/edgar/data/1533615/0001628280-26-077496.txt
+2026-12-04,2026-12-02,2,JCTC,JEWETT CAMERON TRADING CO LTD,AJB Investment Fund II  LP,10% Eigner,35300,2.8284,99843,https://www.sec.gov/Archives/edgar/data/1536588/0001536588-26-000055.txt
+2026-12-04,2026-12-02,2,CIRC,CIRCLE8 GROUP INC,Murphy Kevin James,CFO,30000,0.4469,13407,https://www.sec.gov/Archives/edgar/data/1605888/0001213900-26-126999.txt
+2026-12-04,2026-12-02,2,BZUN,Baozun Inc.,Qiu Wenbin,Chief Executive Officer,6550,2.99,19585,https://www.sec.gov/Archives/edgar/data/1625414/0001104659-26-134546.txt
+2026-12-04,2026-12-03,1,BZUN,Baozun Inc.,Qiu Wenbin,Chief Executive Officer,6750,3,20250,https://www.sec.gov/Archives/edgar/data/1625414/0001104659-26-134546.txt
+2026-12-04,2026-12-03,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,500,137.526,68763,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000048.txt
+2026-12-04,2026-12-03,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,6300,140.1165,882734,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000048.txt
+2026-12-04,2026-12-03,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,4800,139.2938,668610,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000048.txt
+2026-12-04,2026-12-03,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,200,141.81,28362,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000048.txt
+2026-12-04,2026-12-03,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,1600,140.9724,225556,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000048.txt
+2026-12-04,2026-12-02,2,ECVT,Ecovyst Inc.,Althoff Donald L.,Director,10080,9.937,100165,https://www.sec.gov/Archives/edgar/data/1708035/0001708035-26-000118.txt
+2026-12-04,2026-12-03,1,LOMA,Loma Negra Compania Industrial Argentina Sociedad Anonima,Mindlin Marcos Marcelo,Director,319.031,90900,28999918,https://www.sec.gov/Archives/edgar/data/1711375/0002022936-26-000021.txt
+2026-12-04,2026-12-04,0,LOMA,Loma Negra Compania Industrial Argentina Sociedad Anonima,Mindlin Marcos Marcelo,Director,26.886,90800,2441249,https://www.sec.gov/Archives/edgar/data/1711375/0002022936-26-000021.txt
+2026-12-04,2026-12-02,2,PLBY,Playboy  Inc.,Docler Holding S.a r.l.,Director,411000,1.3647,560892,https://www.sec.gov/Archives/edgar/data/1803914/0001012975-26-001142.txt
+2026-12-04,2026-12-02,2,FLYX,FLYEXCLUSIVE INC.,Guina Michael,Chief Operating Officer,20000,0.9085,18170,https://www.sec.gov/Archives/edgar/data/1843973/0001193125-26-488327.txt
+2026-12-04,2026-12-02,2,EP,EMPIRE PETROLEUM CORP,Energy Evolution Master Fund  Ltd.,10% Eigner,7875,3.1617,24898,https://www.sec.gov/Archives/edgar/data/1865291/0001072613-26-000947.txt
+2026-12-04,2026-12-03,1,EP,EMPIRE PETROLEUM CORP,Energy Evolution Master Fund  Ltd.,10% Eigner,8688,3.2046,27842,https://www.sec.gov/Archives/edgar/data/1865291/0001072613-26-000947.txt
+2026-12-04,2026-11-10,24,MNTN,MNTN  Inc.,Kaiser Joseph John,Director,2000,5.31,10620,https://www.sec.gov/Archives/edgar/data/1891027/0001891027-26-000107.txt
+2026-12-04,2026-12-02,2,WSBK,Winchester Bancorp  Inc./MD/,Snow John Ingalls III,Director,940,13.82,12991,https://www.sec.gov/Archives/edgar/data/2047235/0001193125-26-488347.txt
+2026-12-04,2026-12-03,1,FCCO,FIRST COMMUNITY CORP /SC/,Berry Shell Knox,Director,658,30.93,20352,https://www.sec.gov/Archives/edgar/data/2158104/0000932781-26-000057.txt
