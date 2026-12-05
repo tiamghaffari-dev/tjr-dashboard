@@ -159932,9 +159932,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796436600000,
+    "rMultiple": 2.72,
+    "exitPrice": 1357.949951,
+    "postmortem": {
+      "holdHours": 1.6,
+      "mfeR": 0.8,
+      "maeR": -0.2,
+      "towardTargetPct": 30,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.54,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1796451000101",
@@ -160095,9 +160106,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796436600000,
+    "rMultiple": 2.79,
+    "exitPrice": 1357.949951,
+    "postmortem": {
+      "holdHours": 1,
+      "mfeR": 0.53,
+      "maeR": -0.12,
+      "towardTargetPct": 19,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.56,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1796451000101",
@@ -160347,9 +160369,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796436600000,
+    "rMultiple": 2.78,
+    "exitPrice": 1357.949951,
+    "postmortem": {
+      "holdHours": 0.7,
+      "mfeR": 0.51,
+      "maeR": -0.13,
+      "towardTargetPct": 18,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.56,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1796452882542",
@@ -160414,9 +160447,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796436600000,
+    "rMultiple": 2.61,
+    "exitPrice": 1357.949951,
+    "postmortem": {
+      "holdHours": 0.5,
+      "mfeR": 0.34,
+      "maeR": -0.3,
+      "towardTargetPct": 13,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.52,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1796453509760",
@@ -160481,9 +160525,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796436600000,
+    "rMultiple": 2.69,
+    "exitPrice": 1357.949951,
+    "postmortem": {
+      "holdHours": 0.3,
+      "mfeR": 0.42,
+      "maeR": -0.15,
+      "towardTargetPct": 16,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.54,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1796453509760",
@@ -160735,9 +160790,10 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796436600000,
+    "rMultiple": 2.6,
+    "exitPrice": 1357.949951
   },
   {
     "id": "XRPUSD-1796456019091",
@@ -160886,9 +160942,10 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796436600000,
+    "rMultiple": 2.77,
+    "exitPrice": 1357.949951
   },
   {
     "id": "ETHUSD-1796456959407",
@@ -160953,9 +161010,10 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796436600000,
+    "rMultiple": 2.63,
+    "exitPrice": 1357.949951
   },
   {
     "id": "BTCUSD-1796457273045",
@@ -161204,10 +161262,12 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null,
-    "benachrichtigt": true
+    "status": "win",
+    "resolvedTs": 1796436600000,
+    "rMultiple": 2.69,
+    "benachrichtigt": true,
+    "exitPrice": 1357.949951,
+    "ergebnisGemeldet": true
   },
   {
     "id": "BTCUSD-1796460726041",
