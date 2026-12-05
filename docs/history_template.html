@@ -197,6 +197,59 @@ function fmtDate(ts) {
 const EQUITY_START_BALANCE = 100000;
 const EQUITY_RISK_PCT = 0.01;
 
+/* ===========================================================================
+ * GESTAFFELTER EINSATZ (05.12.2026)
+ *
+ * Tiam, zweimal gefragt: "sie soll mehr Geld investieren, wenn es halt ein
+ * guter Einstieg sein kann. Und bei den schlechten halt etwas weniger oder
+ * auch gar nicht."
+ *
+ * Am 04.12. hatte ich pauschal abgelehnt, weil das die Handelslogik mitten
+ * in der Ruhephase aendern wuerde. Das war zu grob gedacht. Der entscheidende
+ * Punkt steht eine Zeile weiter oben: die Engine liefert rMultiple, also ein
+ * auf das Risiko NORMIERTES Ergebnis. Ein Trade mit +2 R ist +2 R, egal ob
+ * ein Euro oder tausend im Einsatz waren. Die Positionsgroesse taucht in der
+ * ganzen Engine ueberhaupt nicht auf - sie entsteht erst hier, beim Umrechnen
+ * von R in Geld.
+ *
+ * Heisst: ein gestaffelter Einsatz aendert KEIN Signal, KEINEN Einstieg,
+ * KEINEN Stop, KEIN Ziel und KEINEN protokollierten Trade. Er ist reine
+ * Buchhaltung. Die Ruhephase bleibt damit unberuehrt, und die zweite Kurve
+ * laeuft als sichtbares Experiment neben der ersten her.
+ *
+ * WORAN gestaffelt wird: an der Zonentiefe. Von allen Merkmalen, die beim
+ * Einstieg mitgeschrieben werden, war das am 04.12. das einzige mit einem
+ * sichtbaren Unterschied - flache gegen tiefe Zone trennte um 0,733 R bei
+ * 2,15 Standardfehlern. ABER: ich hatte dabei rund 14 Gruppen verglichen, und
+ * die ehrliche Schwelle liegt damit bei etwa 2,9 statt 2. Das Merkmal hat den
+ * strengen Test also NICHT bestanden. Es ist der beste Kandidat, kein Beweis.
+ *
+ * Deshalb bewusst zahm gestaffelt: 2 / 1 / 0,5 Prozent statt der 3 Prozent,
+ * die rueckgerechnet am besten aussahen. Rueckgerechnet am besten aussehen
+ * ist genau das Problem - diese Zahl wurde in denselben Daten gefunden, in
+ * denen sie dann glaenzt.
+ *
+ * "gar nicht" bei schlechten Einstiegen habe ich auf 0,5 Prozent gesetzt
+ * statt auf null: bei null fallen diese Trades aus der Messung heraus, und
+ * dann laesst sich nie pruefen, ob die Einstufung ueberhaupt stimmt.
+ * =========================================================================== */
+const STAFFEL_FLACH = 0.19;    // Zonentiefe darunter gilt als flach
+const STAFFEL_TIEF  = 0.76;    // Zonentiefe darueber gilt als tief
+const STAFFEL_RISIKO = { flach: 0.02, mittel: 0.01, tief: 0.005 };
+
+// Ab diesem Tag ist es ein echter Test: alles davor sind Daten, in denen das
+// Merkmal gefunden wurde, alles danach hat es noch nie gesehen.
+const STAFFEL_TESTSTART = "2026-12-05";
+
+function staffelStufe(r) {
+  if (typeof r.zonentiefe !== "number") return "mittel";
+  if (r.zonentiefe < STAFFEL_FLACH) return "flach";
+  if (r.zonentiefe >= STAFFEL_TIEF) return "tief";
+  return "mittel";
+}
+function risikoGestaffelt(r) { return STAFFEL_RISIKO[staffelStufe(r)]; }
+function risikoFest() { return EQUITY_RISK_PCT; }
+
 // entryTs ist eine ECHTE Epoch-Zeit (Date.now() beim Feuern des Signals,
 // siehe build.js logNewSignal), resolvedTs dagegen kommt direkt vom Kerzen-
 // Zeitstempel und ist damit in der projektweiten "ET-Uhrzeit-als-UTC-
@@ -229,7 +282,8 @@ function etPseudoDateStr(utcMs) {
 }
 function toPseudoTs(realEpochMs) { return parseTs(etPseudoDateStr(realEpochMs)); }
 
-function computeEquityCurve(signals) {
+function computeEquityCurve(signals, risikoFn) {
+  const risiko = risikoFn || risikoFest;
   const closed = signals
     .filter((r) => bewertbar(r) && typeof r.rMultiple === "number" && r.resolvedTs)
     .sort((a, b) => a.resolvedTs - b.resolvedTs);
@@ -238,7 +292,7 @@ function computeEquityCurve(signals) {
   const points = [{ ts: closed.length ? toPseudoTs(closed[0].entryTs) : toPseudoTs(Date.now()), balance }];
   const pnlById = new Map();
   for (const r of closed) {
-    const pnl = balance * EQUITY_RISK_PCT * r.rMultiple;
+    const pnl = balance * risiko(r) * r.rMultiple;
     pnlById.set(r.id, pnl);
     balance += pnl;
     points.push({ ts: r.resolvedTs, balance });
@@ -252,7 +306,7 @@ function computeEquityCurve(signals) {
     && !r.beobachtung && typeof r.unrealizedR === "number");
   let currentBalance = balance;
   for (const r of openTrades) {
-    const pnl = balance * EQUITY_RISK_PCT * r.unrealizedR;
+    const pnl = balance * risiko(r) * r.unrealizedR;
     pnlById.set(r.id, pnl);
     currentBalance += pnl;
   }
@@ -261,17 +315,20 @@ function computeEquityCurve(signals) {
   return { points, realizedBalance: balance, currentBalance, pnlById, startBalance: EQUITY_START_BALANCE };
 }
 
-function renderEquitySvg(points) {
+function renderEquitySvg(points, pointsB) {
   const width = 1132, height = 130;
   if (points.length < 2) {
     return `<div style="font-size:12px;color:#7c8399;padding:20px 0;text-align:center;">Noch kein aufgeloester Trade — Kurve startet beim ersten Win/Loss.</div>`;
   }
-  const balances = points.map((p) => p.balance);
-  const minB = Math.min(...balances, EQUITY_START_BALANCE);
-  const maxB = Math.max(...balances, EQUITY_START_BALANCE);
+  // Beide Kurven teilen sich Achse und Massstab, sonst waere der Vergleich
+  // optisch wertlos - zwei verschieden skalierte Linien sehen immer gleich aus.
+  const alleB = points.map((p) => p.balance).concat((pointsB || []).map((p) => p.balance));
+  const minB = Math.min(...alleB, EQUITY_START_BALANCE);
+  const maxB = Math.max(...alleB, EQUITY_START_BALANCE);
   const pad = (maxB - minB) * 0.12 || maxB * 0.02 || 100;
   const lo = minB - pad, hi = maxB + pad;
-  const minTs = points[0].ts, maxTs = points[points.length - 1].ts;
+  const alleTs = points.concat(pointsB || []).map((p) => p.ts);
+  const minTs = Math.min(...alleTs), maxTs = Math.max(...alleTs);
   const spanTs = Math.max(maxTs - minTs, 1);
   const x = (ts) => ((ts - minTs) / spanTs) * (width - 20) + 10;
   const y = (b) => height - 16 - ((b - lo) / (hi - lo)) * (height - 26);
@@ -288,9 +345,22 @@ function renderEquitySvg(points) {
   const color = finalUp ? "#4fff9c" : "#ff6b6b";
   const startY = y(EQUITY_START_BALANCE).toFixed(1);
 
+  // Zweite Kurve (gestaffelter Einsatz) duenner und in anderer Farbe, damit
+  // klar ist, welche die echte Buchhaltung ist und welche das Experiment.
+  let pfadB = "";
+  if (pointsB && pointsB.length > 1) {
+    pfadB = pointsB.filter((p) => !p.unrealized)
+      .map((p, i) => `${i === 0 ? "M" : "L"}${x(p.ts).toFixed(1)},${y(p.balance).toFixed(1)}`).join(" ");
+  }
+  // Senkrechte Marke: ab hier ist es ein echter Test.
+  const testTs = toPseudoTs(Date.parse(STAFFEL_TESTSTART + "T00:00:00Z"));
+  const testX = (testTs > minTs && testTs < maxTs) ? x(testTs).toFixed(1) : null;
+
   return `
     <svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" preserveAspectRatio="none" style="display:block;">
       <line x1="0" y1="${startY}" x2="${width}" y2="${startY}" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4,3" />
+      ${testX ? `<line x1="${testX}" y1="0" x2="${testX}" y2="${height}" stroke="rgba(125,211,252,0.35)" stroke-width="1" />` : ""}
+      ${pfadB ? `<path d="${pfadB}" fill="none" stroke="#7dd3fc" stroke-width="1.4" opacity="0.85" />` : ""}
       <path d="${realizedPath}" fill="none" stroke="${color}" stroke-width="2" />
       ${unrealizedPath ? `<path d="${unrealizedPath}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="4,3" opacity="0.7" />` : ""}
     </svg>`;
@@ -301,7 +371,7 @@ function fmtUsd(n) {
   return (r >= 0 ? "" : "-") + "$" + Math.abs(r).toLocaleString("de-DE");
 }
 
-function renderEquity(eq) {
+function renderEquity(eq, eqB, signale) {
   const el = document.getElementById("equitySection");
   const delta = eq.currentBalance - eq.startBalance;
   const deltaPct = (delta / eq.startBalance) * 100;
@@ -319,7 +389,51 @@ function renderEquity(eq) {
         </div>
         <div style="font-size:13px; font-weight:600; color:${color};">${sign}${fmtUsd(delta)} (${sign}${deltaPct.toFixed(1)}%)</div>
       </div>
-      ${renderEquitySvg(eq.points)}
+      ${renderEquitySvg(eq.points, eqB ? eqB.points : null)}
+      ${eqB ? staffelKasten(eq, eqB, signale) : ""}
+    </div>`;
+}
+
+/* Vergleichskasten: feste gegen gestaffelte Groesse. Wichtig ist die untere
+ * Zeile - der Teil AB dem Teststart. Alles davor hat das Merkmal schon
+ * gekannt, nur der Teil danach zaehlt als Beleg. */
+function staffelKasten(eq, eqB, signale) {
+  const abTest = (signale || []).filter((r) => bewertbar(r) && typeof r.rMultiple === "number"
+    && r.resolvedTs && r.resolvedTs >= toPseudoTs(Date.parse(STAFFEL_TESTSTART + "T00:00:00Z")));
+  const n = abTest.length;
+
+  const diff = eqB.currentBalance - eq.currentBalance;
+  const besser = diff >= 0;
+
+  // Zaehlung der Stufen, damit sichtbar ist, worauf sich das stuetzt
+  const stufen = { flach: 0, mittel: 0, tief: 0 };
+  for (const r of (signale || [])) {
+    if (bewertbar(r) && typeof r.rMultiple === "number" && r.resolvedTs) stufen[staffelStufe(r)]++;
+  }
+
+  return `
+    <div style="margin-top:14px; padding-top:13px; border-top:1px solid rgba(255,255,255,0.08);">
+      <div style="display:flex; gap:22px; flex-wrap:wrap; align-items:baseline; font-size:13px;">
+        <div><span style="display:inline-block;width:11px;height:2px;background:#4fff9c;vertical-align:middle;margin-right:6px;"></span>
+          1 % fest: <strong>${fmtUsd(eq.currentBalance)}</strong></div>
+        <div><span style="display:inline-block;width:11px;height:2px;background:#7dd3fc;vertical-align:middle;margin-right:6px;"></span>
+          gestaffelt 2/1/0,5 %: <strong>${fmtUsd(eqB.currentBalance)}</strong></div>
+        <div style="color:${besser ? "#4fff9c" : "#ff6b6b"};">
+          Unterschied ${besser ? "+" : ""}${fmtUsd(diff)}</div>
+      </div>
+      <div style="font-size:11.5px; color:#7c8399; line-height:1.55; margin-top:9px;">
+        Die blaue Kurve ist ein <strong>Experiment, keine zweite Buchhaltung</strong>: mehr Einsatz bei flacher
+        Einstiegszone, weniger bei tiefer. Sie &auml;ndert kein Signal und keinen Trade &ndash; die Engine rechnet in R,
+        die Positionsgr&ouml;&szlig;e entsteht erst hier beim Umrechnen in Geld.
+        Verteilung bisher: ${stufen.flach}&times; flach, ${stufen.mittel}&times; mittel, ${stufen.tief}&times; tief.
+      </div>
+      <div style="font-size:11.5px; color:#7c8399; line-height:1.55; margin-top:7px;">
+        Der Vergleich <strong>vor</strong> der senkrechten Linie z&auml;hlt nicht: das Merkmal wurde in genau diesen Daten
+        gefunden, da muss es gut aussehen. Erst was <strong>danach</strong> passiert, ist ein Beleg &ndash;
+        ${n === 0
+          ? "bisher <strong>0 Trades</strong>, der Test f&auml;ngt gerade erst an."
+          : "bisher <strong>" + n + " Trade" + (n === 1 ? "" : "s") + "</strong>. Aussagekr&auml;ftig wird es ab etwa 70."}
+      </div>
     </div>`;
 }
 
@@ -896,7 +1010,8 @@ const genEl = document.getElementById("generated-at");
 if (genEl) genEl.textContent = "Zuletzt aktualisiert: " + DATA.generatedAt;
 
 const EQUITY = computeEquityCurve(DATA.signals);
-renderEquity(EQUITY);
+const EQUITY_GESTAFFELT = computeEquityCurve(DATA.signals, risikoGestaffelt);
+renderEquity(EQUITY, EQUITY_GESTAFFELT, DATA.signals);
 renderPostmortemPatterns();
 renderFindingValidation();
 renderRuleEffect();
