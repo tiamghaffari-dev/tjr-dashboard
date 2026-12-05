@@ -159233,9 +159233,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796448600000,
+    "rMultiple": 1.23,
+    "exitPrice": 42066.003906,
+    "postmortem": {
+      "holdHours": 9.1,
+      "mfeR": 1.25,
+      "maeR": -0.67,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.55,
+      "targetDistAdr": 0.68,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.4R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "BTCUSD-1796437431992",
@@ -159303,9 +159320,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796448600000,
+    "rMultiple": 1.21,
+    "exitPrice": 42040.644531,
+    "postmortem": {
+      "holdHours": 8.1,
+      "mfeR": 1.22,
+      "maeR": -0.67,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.56,
+      "targetDistAdr": 0.68,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1796437743998",
@@ -160155,8 +160183,8 @@
     "target2": 41825.160156,
     "rr2": 5.42,
     "partialExit": true,
-    "trailStop": 45377.701563,
-    "tp1HitTs": null,
+    "trailStop": 43023.859375,
+    "tp1HitTs": 1796448600000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -160208,9 +160236,31 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796448900000,
+    "rMultiple": 3.25,
+    "exitPrice": 43023.859375,
+    "postmortem": {
+      "holdHours": 4.2,
+      "mfeR": 5.06,
+      "maeR": -0.93,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.18,
+      "targetDistAdr": 0.58,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.9R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.7R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "ETHUSD-1796451941157",
@@ -160521,8 +160571,8 @@
     "target2": 41825.160156,
     "rr2": 5.45,
     "partialExit": true,
-    "trailStop": 45395.920313,
-    "tp1HitTs": null,
+    "trailStop": 43023.859375,
+    "tp1HitTs": 1796448600000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -160574,9 +160624,31 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796448900000,
+    "rMultiple": 3.29,
+    "exitPrice": 43023.859375,
+    "postmortem": {
+      "holdHours": 3.5,
+      "mfeR": 5.09,
+      "maeR": -0.9,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.18,
+      "targetDistAdr": 0.58,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.9R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.9R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "ETHUSD-1796455077144",
@@ -161180,9 +161252,21 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
-    "benachrichtigt": true
+    "status": "win",
+    "resolvedTs": 1796448600000,
+    "rMultiple": 3.73,
+    "benachrichtigt": true,
+    "exitPrice": 43023.859375,
+    "postmortem": {
+      "holdHours": 1.6,
+      "mfeR": 5.54,
+      "maeR": -0.21,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.18,
+      "targetDistAdr": 0.66,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    },
+    "ergebnisGemeldet": true
   }
 ]
