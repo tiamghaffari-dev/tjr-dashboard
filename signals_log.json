@@ -161455,8 +161455,19 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796455800000,
+    "rMultiple": 2.04,
+    "exitPrice": 41825.160156,
+    "postmortem": {
+      "holdHours": 0.9,
+      "mfeR": 2.07,
+      "maeR": 0.08,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.36,
+      "targetDistAdr": 0.73,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   }
 ]
