@@ -221,6 +221,24 @@ async function platziereOrder(signal) {
   return { ok: true, orderId: a.daten.orderId, orderLinkId: a.daten.orderLinkId, gesendet: koerper };
 }
 
+/* Order wieder zuruecknehmen. Gebraucht fuer den Verbindungstest: dort wird
+ * eine Order weit weg vom Markt aufgegeben (die also nicht fuellen kann) und
+ * sofort wieder storniert - damit ist der Schreibweg geprueft, ohne dass eine
+ * Position entsteht. */
+async function storniereOrder(symbol, orderId) {
+  const a = await ruf("/v5/order/cancel", "POST", { category: KATEGORIE, symbol, orderId });
+  return a.ok ? { ok: true, orderId: a.daten.orderId } : a;
+}
+
+/* Demo-Guthaben auffuellen. Nur im Demo-Konto ueberhaupt vorhanden; auf dem
+ * Echtkonto gibt es diesen Endpunkt nicht - ein weiterer Beleg dafuer, dass
+ * dieses Modul nur dort arbeiten kann. Bybit erlaubt eine Anfrage je Minute. */
+async function fuelleAuf(betrag) {
+  const a = await ruf("/v5/account/demo-apply-money", "POST",
+    { adjustType: 0, utaDemoApplyMoney: [{ coin: "USDT", amountStr: String(betrag) }] });
+  return a.ok ? { ok: true } : a;
+}
+
 /* Offene Orders und Positionen lesen - damit der Lauf mitschreiben kann, was
  * aus einer Order geworden ist. Bybits Demo haelt Transaktionen nur 7 Tage
  * vor (steht so im Erstellungsdialog), deshalb wird jede Fuellung sofort ins
@@ -245,6 +263,7 @@ async function ausfuehrungen(seitMs) {
 }
 
 module.exports = {
-  istEingerichtet, platziereOrder, kontostand, offeneOrders, positionen,
+  istEingerichtet, platziereOrder, storniereOrder, fuelleAuf,
+  kontostand, offeneOrders, positionen, schritte,
   ausfuehrungen, SYMBOLE, DEMO_BASIS, RISIKO_ANTEIL, aufSchritt, signiere,
 };

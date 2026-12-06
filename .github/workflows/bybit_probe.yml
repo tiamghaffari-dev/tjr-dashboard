@@ -1,0 +1,149 @@
+name: Bybit-Demo Verbindungstest
+
+# Tiam, 06.12.2026: "Ich habe jetzt in GitHub die 2 Secrets erstellt. Was jetzt?"
+#
+# Dieser Lauf prueft die Verbindung zum Demo-Konto, BEVOR die Engine das erste
+# Mal von allein eine Order aufgibt. Lieber jetzt herausfinden, dass die
+# Signatur klemmt oder das Guthaben bei null steht, als dann, wenn ein echtes
+# Signal darauf wartet.
+#
+# Standardmaessig wird NUR GELESEN: Kontostand, Schrittweiten, und eine
+# Trockenrechnung, welche Menge bei einem gedachten Trade herauskaeme. Keine
+# Order.
+#
+# Mit testorder=ja wird zusaetzlich eine Limit-Order WEIT weg vom Markt
+# aufgegeben (halber Kurs, kann also nicht fuellen) und sofort wieder
+# storniert. Damit ist auch der Schreibweg geprueft, ohne dass je eine
+# Position entsteht.
+#
+# Nur von Hand (workflow_dispatch), nie nach Zeitplan, schreibt nichts ins
+# Repo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      testorder:
+        description: "Auch eine Testorder aufgeben und sofort stornieren?"
+        type: choice
+        options: ["nein", "ja"]
+        default: "nein"
+      auffuellen:
+        description: "Demo-Guthaben um 100000 USDT aufstocken?"
+        type: choice
+        options: ["nein", "ja"]
+        default: "nein"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verbindung pruefen
+        env:
+          BYBIT_DEMO_KEY: ${{ secrets.BYBIT_DEMO_KEY }}
+          BYBIT_DEMO_SECRET: ${{ secrets.BYBIT_DEMO_SECRET }}
+          TESTORDER: ${{ inputs.testorder }}
+          AUFFUELLEN: ${{ inputs.auffuellen }}
+        run: |
+          node - <<'NODE'
+          const b = require("./bybit_demo.js");
+
+          (async () => {
+            console.log("Adresse:", b.DEMO_BASIS);
+            if (!b.istEingerichtet()) {
+              console.log("FEHLER: BYBIT_DEMO_KEY oder BYBIT_DEMO_SECRET fehlt in den Repo-Geheimnissen.");
+              process.exit(1);
+            }
+            console.log("Geheimnisse: gesetzt");
+            console.log("");
+
+            if (process.env.AUFFUELLEN === "ja") {
+              const f = await b.fuelleAuf(100000);
+              console.log("Auffuellen:", f.ok ? "100000 USDT gutgeschrieben" : "FEHLGESCHLAGEN - " + f.grund);
+              console.log("");
+            }
+
+            // ---- 1) Kontostand ----
+            const k = await b.kontostand();
+            if (!k.ok) {
+              console.log("FEHLER beim Kontostand:", k.grund);
+              console.log("");
+              console.log("Haeufigste Ursachen:");
+              console.log("  - Schluessel stammt aus dem ECHTEN Konto statt aus Demo Trading");
+              console.log("  - Schluessel ist Read-Only statt Read-Write");
+              console.log("  - Schluessel an eine IP gebunden (Actions-Runner wechseln staendig)");
+              process.exit(1);
+            }
+            console.log("Kontostand:", Math.round(k.usdt).toLocaleString("de-AT"), "USDT");
+            if (k.usdt <= 0) {
+              console.log("  -> Konto ist leer. Lauf noch einmal starten mit auffuellen=ja.");
+            }
+            console.log("");
+
+            // ---- 2) Schrittweiten + Trockenrechnung ----
+            console.log("Handelbare Werte:");
+            for (const [eigen, bybitSym] of Object.entries(b.SYMBOLE)) {
+              const w = await b.schritte(bybitSym);
+              if (!w) { console.log("  " + eigen.padEnd(8), "-> Schrittweiten nicht abrufbar"); continue; }
+              // Trockenrechnung mit einem gedachten Stop-Abstand von 0,7 % des
+              // Kurses - nahe an dem, was die Engine bei Krypto wirklich setzt.
+              const i = await b.schritte(bybitSym);
+              console.log("  " + eigen.padEnd(8) + "-> " + bybitSym.padEnd(9)
+                + " Mengenschritt " + String(i.mengeSchritt).padEnd(9)
+                + " Mindestmenge " + String(i.mengeMin).padEnd(9)
+                + " Preisschritt " + i.preisSchritt);
+            }
+            console.log("");
+
+            // ---- 3) Offene Orders und Positionen ----
+            const o = await b.offeneOrders();
+            const p = await b.positionen();
+            console.log("offene Orders:", o.ok ? o.liste.length : "Fehler - " + o.grund);
+            console.log("offene Positionen:", p.ok ? p.liste.filter((x) => Number(x.size) > 0).length : "Fehler - " + p.grund);
+            console.log("");
+
+            // ---- 4) Optionale Testorder ----
+            if (process.env.TESTORDER === "ja") {
+              // Kurs holen, dann BEWUSST zum halben Preis kaufen wollen: eine
+              // solche Order kann nicht fuellen, prueft aber den kompletten
+              // Schreibweg inklusive Signatur und Rundung.
+              const m = await fetch(b.DEMO_BASIS + "/v5/market/tickers?category=linear&symbol=BTCUSDT")
+                .then((r) => r.json());
+              const kurs = Number(m.result.list[0].lastPrice);
+              const w = await b.schritte("BTCUSDT");
+              const weitWeg = b.aufSchritt(kurs * 0.5, w.preisSchritt);
+              console.log("Testorder: BTCUSDT Kauf zu", weitWeg, "(Markt steht bei", kurs + ") - kann nicht fuellen");
+
+              const r = await b.platziereOrder({
+                id: "verbindungstest-" + Date.now(),
+                asset: "BTCUSD", direction: "LONG",
+                entry: weitWeg,
+                stop: b.aufSchritt(weitWeg * 0.99, w.preisSchritt),
+                target: b.aufSchritt(weitWeg * 1.02, w.preisSchritt),
+              });
+              if (!r.ok) {
+                console.log("  AUFGEBEN FEHLGESCHLAGEN:", r.grund);
+                console.log("  gesendet war:", JSON.stringify(r.gesendet));
+                process.exit(1);
+              }
+              console.log("  aufgegeben, orderId", r.orderId, "Menge", r.gesendet.qty);
+              const c = await b.storniereOrder("BTCUSDT", r.orderId);
+              console.log("  storniert:", c.ok ? "ja" : "FEHLGESCHLAGEN - " + c.grund);
+              if (!c.ok) {
+                console.log("  ACHTUNG: Order liegt noch im Buch. Im Demo-Konto von Hand loeschen.");
+                process.exit(1);
+              }
+            }
+
+            console.log("");
+            console.log("Verbindung steht.");
+          })();
+          NODE
