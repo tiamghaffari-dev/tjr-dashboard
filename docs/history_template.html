@@ -390,6 +390,7 @@ function renderEquity(eq, eqB, signale) {
         <div style="font-size:13px; font-weight:600; color:${color};">${sign}${fmtUsd(delta)} (${sign}${deltaPct.toFixed(1)}%)</div>
       </div>
       ${renderEquitySvg(eq.points, eqB ? eqB.points : null)}
+      ${nettoKasten(signale)}
       ${eqB ? staffelKasten(eq, eqB, signale) : ""}
     </div>`;
 }
@@ -397,6 +398,103 @@ function renderEquity(eq, eqB, signale) {
 /* Vergleichskasten: feste gegen gestaffelte Groesse. Wichtig ist die untere
  * Zeile - der Teil AB dem Teststart. Alles davor hat das Merkmal schon
  * gekannt, nur der Teil danach zaehlt als Beleg. */
+/* ===========================================================================
+ * WAS DAVON WIRKLICH DEINS WAERE (06.12.2026)
+ *
+ * Tiam: "wie viel davon tatsaechliches Geld sein koennte, wenn ich es auf mein
+ * Konto ueberweisen wuerde, also wenn das Paper Trading echtes Geld waere."
+ *
+ * Zwei Abzuege, die im Papierkonto bisher komplett fehlen:
+ *
+ * 1. GEBUEHREN. Bybit nimmt bei USDT-Perpetuals 0,020 % als Maker und
+ *    0,055 % als Taker (Standardstufe, geprueft 06.12.2026). Die Engine legt
+ *    eine Limit-Order am Einstieg, das ist Maker. Beim Ausstieg ist das Ziel
+ *    wieder eine Limit-Order (Maker), der Stop dagegen wird bei Ausloesung zur
+ *    Marktorder (Taker). Ein Gewinntrade kostet also 0,040 %, ein
+ *    Verlusttrade 0,075 %.
+ *
+ *    Entscheidend ist, dass das PRO TRADE gerechnet wird und nicht pauschal:
+ *    die Gebuehr haengt am Kurs, das Risiko am Stop-Abstand. Je enger der
+ *    Stop, desto groesser der Anteil, den die Gebuehr vom R frisst. Gemessen
+ *    ueber den Bestand: Krypto 0,080 R je Trade, GBP/USD dagegen 0,376 R -
+ *    weil dessen Stops oft nur 0,1 % vom Kurs entfernt liegen. Eine
+ *    Pauschalzahl haette diesen Unterschied verschluckt.
+ *
+ * 2. STEUER. Oesterreich, 27,5 % auf den Gewinn. ACHTUNG, bewusst eine
+ *    ANNAHME: fuer Krypto, das man besitzt, stimmen die 27,5 % (§ 27b EStG).
+ *    Bybit-Perpetuals sind aber nicht verbriefte Derivate, und die nimmt
+ *    § 27a Abs 2 Z 7 EStG vom Sondersatz aus - dort gilt der progressive
+ *    Tarif. Der VwGH (08.03.2022, Ro 2019/15/0184) hat die 27,5 % zwar auch
+ *    fuer nicht verbriefte Derivate ueber EU-Banken durchgesetzt, Bybit sitzt
+ *    aber in Dubai. Fuer Tiams Einkommen waere der Tarif derzeit guenstiger
+ *    als 27,5 % - die angezeigte Zahl ist also eher zu vorsichtig als zu
+ *    optimistisch. Keine Steuerberatung.
+ *
+ * Verluste mindern den Gewinn, Steuer faellt nur auf einen positiven Saldo an.
+ * =========================================================================== */
+const GEBUEHR_MAKER = 0.0002;
+const GEBUEHR_TAKER = 0.00055;
+const STEUERSATZ = 0.275;
+
+function gebuehrInR(r) {
+  if (!r || typeof r.entry !== "number" || typeof r.stop !== "number") return 0;
+  const stopAnteil = Math.abs(r.entry - r.stop) / r.entry;
+  if (!(stopAnteil > 0)) return 0;
+  // Einstieg immer Maker; Ausstieg Maker beim Ziel, Taker beim Stop.
+  const satz = GEBUEHR_MAKER + (r.rMultiple > 0 ? GEBUEHR_MAKER : GEBUEHR_TAKER);
+  return satz / stopAnteil;
+}
+
+// Nur Werte, die Bybit als USDT-Perpetual fuehrt. Fuer GBP/USD, Gold und den
+// S&P gilt dieser Gebuehrensatz NICHT - die liegen dort gar nicht, und ihre
+// echten Kosten kennen wir nicht. Sie hier mitzurechnen hiesse, die
+// auffaelligste Zahl der Seite auf eine Annahme zu stuetzen; dann lieber
+// weniger behaupten.
+const BYBIT_WERTE = ["BTCUSD", "ETHUSD", "XRPUSD"];
+
+function nettoKasten(signale) {
+  const alle = (signale || [])
+    .filter((r) => bewertbar(r) && typeof r.rMultiple === "number" && r.resolvedTs)
+    .sort((a, b) => a.resolvedTs - b.resolvedTs);
+  const closed = alle.filter((r) => BYBIT_WERTE.includes(r.asset));
+  if (!closed.length) return "";
+
+  let brutto = EQUITY_START_BALANCE, netto = EQUITY_START_BALANCE;
+  for (const r of closed) {
+    brutto += brutto * EQUITY_RISK_PCT * r.rMultiple;
+    netto += netto * EQUITY_RISK_PCT * (r.rMultiple - gebuehrInR(r));
+  }
+  const gewinnBrutto = brutto - EQUITY_START_BALANCE;
+  const gewinnNetto = netto - EQUITY_START_BALANCE;
+  const steuer = gewinnNetto > 0 ? gewinnNetto * STEUERSATZ : 0;
+  const deins = gewinnNetto - steuer;
+
+  return `
+    <div style="margin-top:14px; padding-top:13px; border-top:1px solid rgba(255,255,255,0.08);">
+      <div style="font-size:11.5px; color:#7c8399; margin-bottom:8px;">
+        Wenn das echtes Geld w&auml;re: die ${closed.length} Krypto-Trades auf Bybit nachgehandelt und ausgezahlt
+      </div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:baseline; font-size:13px;">
+        <div>auf dem Papier <strong>${fmtUsd(gewinnBrutto)}</strong></div>
+        <div style="color:#fbbf24;">&minus; Geb&uuml;hren ${fmtUsd(gewinnBrutto - gewinnNetto)}</div>
+        <div style="color:#fbbf24;">&minus; Steuer ${fmtUsd(steuer)}</div>
+        <div>= <strong style="color:${deins >= 0 ? "#4fff9c" : "#ff6b6b"};">${fmtUsd(deins)}</strong> wirklich deins</div>
+      </div>
+      <div style="font-size:11.5px; color:#7c8399; line-height:1.55; margin-top:8px;">
+        Geb&uuml;hren je Trade einzeln: Bybit nimmt 0,020&nbsp;% beim Einstieg (Limit&nbsp;=&nbsp;Maker), 0,020&nbsp;% am Ziel
+        und 0,055&nbsp;% am Stop (Marktorder&nbsp;=&nbsp;Taker). Je enger der Stop, desto gr&ouml;&szlig;er der Anteil, den
+        die Geb&uuml;hr vom Gewinn frisst &ndash; bei Krypto sind das im Schnitt 0,08&nbsp;R je Trade.
+        GBP/USD, Gold und der S&amp;P fehlen hier bewusst: die f&uuml;hrt Bybit nicht, ihre echten Kosten
+        w&auml;ren andere.
+      </div>
+      <div style="font-size:11.5px; color:#7c8399; line-height:1.55; margin-top:6px;">
+        Steuer mit 27,5&nbsp;% angenommen. Bei Perpetuals k&ouml;nnte stattdessen der progressive Tarif gelten,
+        der bei kleinem Einkommen g&uuml;nstiger ist &ndash; die Zahl ist also eher zu vorsichtig.
+        Keine Steuerberatung.
+      </div>
+    </div>`;
+}
+
 function staffelKasten(eq, eqB, signale) {
   const abTest = (signale || []).filter((r) => bewertbar(r) && typeof r.rMultiple === "number"
     && r.resolvedTs && r.resolvedTs >= toPseudoTs(Date.parse(STAFFEL_TESTSTART + "T00:00:00Z")));
