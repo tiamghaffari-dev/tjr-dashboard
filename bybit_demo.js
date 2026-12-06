@@ -107,7 +107,17 @@ async function ruf(pfad, methode, daten) {
       },
       body: istGet ? undefined : nutzlast,
     });
-    const j = await antwort.json();
+    // Erst als Text lesen, dann parsen. Sonst verschluckt ein
+    // JSON-Parsefehler die eigentliche Antwort, und man sieht nur
+    // "Unexpected token" statt dem, was Bybit wirklich geschickt hat.
+    const text = await antwort.text();
+    let j;
+    try {
+      j = JSON.parse(text);
+    } catch (e) {
+      return { ok: false, grund: "Antwort ist kein JSON (HTTP " + antwort.status + "): "
+        + text.slice(0, 200).replace(/\s+/g, " ") };
+    }
     // retCode 0 = in Ordnung. Alles andere ist ein Fehler, den Bybit im
     // Klartext mitliefert - der wird weitergereicht statt verschluckt.
     if (j.retCode !== 0) {
