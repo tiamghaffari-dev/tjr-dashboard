@@ -16,6 +16,7 @@ const methodeSeite = require("./methode_seite.js");
 const { justiere, bereinigen, tageswerte } = require("./auto_tune.js");
 const { archiviere, bestand } = require("./kerzen_archiv.js");
 const kp = require("./kerzen_packen.js");
+const bybit = require("./bybit_demo.js");
 
 const TUNING_PATH = path.join(__dirname, "tuning.json");
 
@@ -1694,6 +1695,39 @@ async function main() {
     if (isEntry && !wasEntry && !beobGrund) {
       logNewSignal(signalsLog, item.asset, item.sig, item.ann, nowTs, item.ruleCheck, item.dailyBias, item.weeklyTrend, aktiveWerte, false);
       console.log(`PAPER-TRADE geloggt: ${item.asset.name} ${item.sig.bias === "bullish" ? "LONG" : "SHORT"} (${item.sig.signalTf || "5m"})`);
+
+      /* -------------------------------------------------------------------
+       * Dieselbe Order im Bybit-DEMO-Konto aufgeben (06.12.2026).
+       *
+       * Genau HIER und nicht beim Fuellen: die Limit-Order muss im Buch
+       * liegen, BEVOR der Markt den Einstiegspreis erreicht - sonst prueft
+       * das Experiment nichts. Die ganze Frage lautet ja, ob die Fuellung,
+       * die die Simulation einfach annimmt, in der Wirklichkeit zustande
+       * kommt und was nach Gebuehren uebrig bleibt.
+       *
+       * Nur echte Trades, keine Beobachtungen - deshalb dieser Zweig und
+       * nicht der darunter.
+       *
+       * Das Ergebnis wird am Signal mitgeschrieben: Bybits Demo haelt
+       * Transaktionen nur 7 Tage vor, spaeteres Nachschlagen geht also nicht.
+       * Ein Fehler hier darf den Lauf nie kippen - das Papierkonto laeuft
+       * unabhaengig weiter.
+       * ----------------------------------------------------------------- */
+      if (bybit.istEingerichtet()) {
+        const neuerTrade = signalsLog[signalsLog.length - 1];
+        try {
+          const r = await bybit.platziereOrder(neuerTrade);
+          neuerTrade.bybit = r.ok
+            ? { ok: true, orderId: r.orderId, gesendetTs: Date.now(), menge: r.gesendet.qty, limit: r.gesendet.price }
+            : { ok: false, grund: r.grund, gesendetTs: Date.now() };
+          console.log(r.ok
+            ? `  -> Bybit-Demo: Order liegt (${r.gesendet.qty} ${r.gesendet.symbol} @ ${r.gesendet.price})`
+            : `  -> Bybit-Demo NICHT platziert: ${r.grund}`);
+        } catch (e) {
+          neuerTrade.bybit = { ok: false, grund: String(e && e.message ? e.message : e).slice(0, 160) };
+          console.error("  -> Bybit-Demo Ausnahme:", neuerTrade.bybit.grund);
+        }
+      }
     } else if (isEntry && !wasEntry) {
       logNewSignal(signalsLog, item.asset, item.sig, item.ann, nowTs, item.ruleCheck, item.dailyBias, item.weeklyTrend, aktiveWerte, beobGrund);
       console.log(`BEOBACHTUNG mitgeschrieben (${beobGrund}, zaehlt nicht zur Bilanz): ${item.asset.name}`);

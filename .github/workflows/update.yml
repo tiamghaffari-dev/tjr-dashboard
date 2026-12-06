@@ -105,6 +105,10 @@ jobs:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          # Demo-Konto bei Bybit. Fehlen diese beiden, platziert build.js
+          # schlicht keine Orders - kein Fehler, der Lauf geht normal weiter.
+          BYBIT_DEMO_KEY: ${{ secrets.BYBIT_DEMO_KEY }}
+          BYBIT_DEMO_SECRET: ${{ secrets.BYBIT_DEMO_SECRET }}
         run: |
           # KEIN "set -e": ein einzelner misslungener Durchlauf (z.B. Yahoo
           # antwortet kurz nicht) darf die restlichen neun nicht mitreissen.
