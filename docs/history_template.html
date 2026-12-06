@@ -472,10 +472,11 @@ function nettoKasten(signale) {
   return `
     <div style="margin-top:14px; padding-top:13px; border-top:1px solid rgba(255,255,255,0.08);">
       <div style="font-size:11.5px; color:#7c8399; margin-bottom:8px;">
-        Wenn das echtes Geld w&auml;re: die ${closed.length} Krypto-Trades auf Bybit nachgehandelt und ausgezahlt
+        Eigene Rechnung &ndash; der Kontostand oben bleibt davon unber&uuml;hrt und ist <em>ohne</em> Abz&uuml;ge.
+        Hier: nur die ${closed.length} Krypto-Trades, weil nur die auf Bybit handelbar w&auml;ren.
       </div>
       <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:baseline; font-size:13px;">
-        <div>auf dem Papier <strong>${fmtUsd(gewinnBrutto)}</strong></div>
+        <div>Krypto auf dem Papier <strong>${fmtUsd(gewinnBrutto)}</strong></div>
         <div style="color:#fbbf24;">&minus; Geb&uuml;hren ${fmtUsd(gewinnBrutto - gewinnNetto)}</div>
         <div style="color:#fbbf24;">&minus; Steuer ${fmtUsd(steuer)}</div>
         <div>= <strong style="color:${deins >= 0 ? "#4fff9c" : "#ff6b6b"};">${fmtUsd(deins)}</strong> wirklich deins</div>
