@@ -79,6 +79,38 @@
                    margin-bottom: 7px; letter-spacing: 0; text-transform: none; }
   .analyse-hinweis { font-size: 0.875rem; color: var(--leiser); line-height: 1.65;
                      margin-bottom: 16px; max-width: 70ch; }
+
+  /* Aufklapper fuer die Spielregeln der Seite. Bewusst zurueckhaltend:
+     eine Zeile, die wie ein Link aussieht, kein Kasten - sonst konkurriert
+     sie mit dem Kontostand direkt darunter. */
+  .lies-mich { margin: -14px 0 24px; }
+  .lies-mich > summary { cursor: pointer; list-style: none; font-size: 0.8125rem;
+                         color: var(--leiser); padding: 2px 0; width: fit-content; }
+  .lies-mich > summary::-webkit-details-marker { display: none; }
+  .lies-mich > summary:hover { color: var(--akzent); }
+  .lies-mich > summary:focus-visible { outline: 2px solid var(--akzent);
+                                       outline-offset: 3px; border-radius: 3px; }
+  .lies-mich-text { font-size: 0.875rem; color: var(--leise); line-height: 1.65;
+                    max-width: 76ch; margin-top: 10px; }
+  .lies-mich-text p { margin: 0 0 10px; }
+  .lies-mich-text p:last-child { margin-bottom: 0; }
+
+  /* Kontostand-Kasten. Der grosse Wert und die Kurve sind das Einzige, was
+     hier laut sein darf; alles andere liegt in Aufklappern darunter. */
+  .konto-kasten { background: rgba(255,255,255,0.025); border: 1px solid var(--rand);
+                  border-radius: var(--rund); padding: 17px 19px 15px; }
+  .konto-kopf { display: flex; align-items: baseline; gap: 18px;
+                flex-wrap: wrap; margin-bottom: 14px; }
+  .konto-label { font-size: 0.8125rem; color: var(--leiser); margin-bottom: 4px; }
+  .konto-wert { font-size: 1.875rem; font-weight: 650; line-height: 1.1;
+                font-variant-numeric: tabular-nums; }
+  .konto-delta { font-size: 0.9375rem; font-weight: 600;
+                 font-variant-numeric: tabular-nums; }
+  .konto-start { font-size: 0.8125rem; color: var(--leiser);
+                 margin-left: auto; text-align: right; }
+  @media (max-width: 620px) {
+    .konto-start { margin-left: 0; text-align: left; flex-basis: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -102,14 +134,36 @@
       <h1>Verlauf &mdash; alle Trades</h1>
     </div>
   </div>
+  <!-- Tiam, 07.12.2026 ("damit man 'n bessere Uebersicht ueber alles hat"):
+       Hier stand ein sechszeiliger Block Erklaerung, bevor man die erste Zahl
+       sah. Die Erklaerung ist richtig und bleibt deshalb erhalten - aber
+       eingeklappt, so wie die ICT-Details auf index.html. Oben nur noch ein
+       Satz, dann sofort der Kontostand. -->
   <div class="subtitle">
-    Jedes ENTRY-Signal, das die Engine seit Start des automatischen Trackings gefeuert hat (Paper-Trading, kein echtes Geld) —
-    Ergebnis wird mechanisch anhand der echten Kursdaten ermittelt (Stop oder Target zuerst getroffen). "Offen" zeigt den
-    aktuellen unrealisierten Fortschritt in R. Als <b>Trade</b> zählen nur Signale innerhalb der Handelszeiten
-    (9–10 und 15–17 Uhr Wien). Signale außerhalb werden seit 08.09.2026 als <b>Beobachtung</b> mitgeschrieben —
-    sie dienen nur der Messung und fließen weder in Kontostand noch in Trefferquote ein.
+    Jedes Einstiegssignal der Engine, mechanisch an echten Kursdaten nachgerechnet &mdash; Paper-Trading, kein echtes Geld.
     <span id="generated-at">__GENERATED_AT__</span>
   </div>
+
+  <details class="lies-mich">
+    <summary>Was auf dieser Seite als Trade z&auml;hlt &rarr;</summary>
+    <div class="lies-mich-text">
+      <p>
+        Aufgelistet ist jedes <b>ENTRY</b>-Signal seit Start des automatischen Trackings. Das Ergebnis wird nicht
+        gesch&auml;tzt, sondern an den echten 5-Minuten-Kursen nachgerechnet: getroffen wird, was zuerst kam &ndash; Stop
+        oder Ziel. &bdquo;Offen&ldquo; zeigt den aktuellen, noch nicht realisierten Stand in R.
+      </p>
+      <p>
+        Als <b>Trade</b> z&auml;hlen nur Signale innerhalb der Handelszeiten (9&ndash;10 und 15&ndash;17 Uhr Wien).
+        Signale au&szlig;erhalb laufen seit 08.09.2026 als <b>Beobachtung</b> mit: sie dienen der Messung und
+        flie&szlig;en weder in den Kontostand noch in die Trefferquote ein.
+      </p>
+      <p>
+        Nicht gewertet werden au&szlig;erdem Signale, bei denen der Markt nie am Einstiegspreis war (es gab also keinen
+        Trade), und Altbest&auml;nde von vor der F&uuml;llpr&uuml;fung, deren 5-Minuten-Historie nicht mehr weit genug
+        zur&uuml;ckreicht. Lieber weniger Trades als falsche.
+      </p>
+    </div>
+  </details>
 
   <div id="equitySection" style="margin-bottom:22px;"></div>
   <div id="summary" class="summary-row"></div>
@@ -282,8 +336,9 @@ function etPseudoDateStr(utcMs) {
 }
 function toPseudoTs(realEpochMs) { return parseTs(etPseudoDateStr(realEpochMs)); }
 
-function computeEquityCurve(signals, risikoFn) {
+function computeEquityCurve(signals, risikoFn, ohneGebuehren) {
   const risiko = risikoFn || risikoFest;
+  const gebuehr0 = ohneGebuehren === true;
   const closed = signals
     .filter((r) => bewertbar(r) && typeof r.rMultiple === "number" && r.resolvedTs)
     .sort((a, b) => a.resolvedTs - b.resolvedTs);
@@ -291,8 +346,15 @@ function computeEquityCurve(signals, risikoFn) {
   let balance = EQUITY_START_BALANCE;
   const points = [{ ts: closed.length ? toPseudoTs(closed[0].entryTs) : toPseudoTs(Date.now()), balance }];
   const pnlById = new Map();
+  // Seit 07.12.2026 laeuft die Kurve NETTO: die Gebuehr des Trades ist vom
+  // rMultiple abgezogen, bevor daraus Geld wird. gebuehrenSumme haelt
+  // mitgezaehlt, was dabei insgesamt weggegangen ist - sonst waere der Posten
+  // unsichtbar, und ein Abzug, den man nicht beziffern kann, ist keiner.
+  let gebuehrenSumme = 0;
   for (const r of closed) {
-    const pnl = balance * risiko(r) * r.rMultiple;
+    const gebuehr = gebuehr0 ? 0 : balance * risiko(r) * gebuehrInR(r);
+    gebuehrenSumme += gebuehr;
+    const pnl = balance * risiko(r) * r.rMultiple - gebuehr;
     pnlById.set(r.id, pnl);
     balance += pnl;
     points.push({ ts: r.resolvedTs, balance });
@@ -306,13 +368,18 @@ function computeEquityCurve(signals, risikoFn) {
     && !r.beobachtung && typeof r.unrealizedR === "number");
   let currentBalance = balance;
   for (const r of openTrades) {
-    const pnl = balance * risiko(r) * r.unrealizedR;
+    // Offener Trade: nur die Einstiegsseite ist bezahlt. Die zweite Gebuehr
+    // faellt erst beim Schliessen an, und ob Ziel (Maker) oder Stop (Taker)
+    // steht noch nicht fest - also hier nichts dazuerfinden.
+    const gebuehr = gebuehr0 ? 0 : balance * risiko(r) * gebuehrInR(r, r.unrealizedR, true);
+    gebuehrenSumme += gebuehr;
+    const pnl = balance * risiko(r) * r.unrealizedR - gebuehr;
     pnlById.set(r.id, pnl);
     currentBalance += pnl;
   }
   if (openTrades.length) points.push({ ts: toPseudoTs(Date.now()), balance: currentBalance, unrealized: true });
 
-  return { points, realizedBalance: balance, currentBalance, pnlById, startBalance: EQUITY_START_BALANCE };
+  return { points, realizedBalance: balance, currentBalance, pnlById, gebuehrenSumme, startBalance: EQUITY_START_BALANCE };
 }
 
 function renderEquitySvg(points, pointsB) {
@@ -371,130 +438,207 @@ function fmtUsd(n) {
   return (r >= 0 ? "" : "-") + "$" + Math.abs(r).toLocaleString("de-DE");
 }
 
-function renderEquity(eq, eqB, signale) {
+function renderEquity(eq, eqB, signale, eqBrutto) {
   const el = document.getElementById("equitySection");
   const delta = eq.currentBalance - eq.startBalance;
   const deltaPct = (delta / eq.startBalance) * 100;
   const up = delta >= 0;
   const sign = up ? "+" : "";
-  const color = up ? "#4fff9c" : "#ff6b6b";
+  const farbe = up ? "var(--rauf)" : "var(--runter)";
   el.innerHTML = `
-    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px 18px;">
-      <div style="display:flex; align-items:baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 12px;">
+    <div class="konto-kasten">
+      <div class="konto-kopf">
         <div>
-          <div style="font-size:10px; letter-spacing:0.5px; text-transform:uppercase; color:#7c8399; margin-bottom:5px;">
-            Paper-Trading Kontostand (simuliert — 100.000$ Start, 1% Risiko/Trade)
-          </div>
-          <div style="font-size:27px; font-weight:700; color:${color};">${fmtUsd(eq.currentBalance)}</div>
+          <div class="konto-label">Kontostand simuliert &mdash; nach Geb&uuml;hren</div>
+          <div class="konto-wert" style="color:${farbe};">${fmtUsd(eq.currentBalance)}</div>
         </div>
-        <div style="font-size:13px; font-weight:600; color:${color};">${sign}${fmtUsd(delta)} (${sign}${deltaPct.toFixed(1)}%)</div>
+        <div class="konto-delta" style="color:${farbe};">${sign}${fmtUsd(delta)} &middot; ${sign}${deltaPct.toFixed(1)}%</div>
+        <div class="konto-start">100.000&nbsp;$ Start &middot; 1&nbsp;% Risiko je Trade &middot; kein echtes Geld</div>
       </div>
       ${renderEquitySvg(eq.points, eqB ? eqB.points : null)}
-      ${nettoKasten(signale)}
+      ${nettoKasten(eq, signale, eqBrutto)}
       ${eqB ? staffelKasten(eq, eqB, signale) : ""}
+    </div>`;
+}
+
+/* ===========================================================================
+ * KOSTEN UND STEUER (07.12.2026)
+ *
+ * Tiam: "wie viel davon tatsaechliches Geld sein koennte, wenn ich es auf mein
+ * Konto ueberweisen wuerde, also wenn das Paper Trading echtes Geld waere."
+ * Und danach: Gebuehren direkt in die Hauptkurve, nicht nur als Zeile
+ * darunter.
+ *
+ * Am 06.12. hatte ich das abgelehnt, und der Grund war richtig: ich hatte
+ * damals nur Bybit-Saetze und habe sie auf GBP/USD, Gold und den S&P
+ * mitgerechnet. Dabei kam eine fette Zahl heraus (-5.596 $), die komplett auf
+ * einer Annahme stand - diese drei Werte liegen auf Bybit gar nicht. Statt
+ * die Annahme zu verstecken, habe ich sie rausgenommen.
+ *
+ * Jetzt steht fuer jeden der sechs Werte eine nachlesbare Zahl dahinter,
+ * deshalb kann die Hauptkurve netto laufen. Alle Saetze sind Anteile vom
+ * POSITIONSWERT und gelten je Seite (Einstieg, Ausstieg).
+ *
+ *   Krypto (BTC/ETH/XRP) - Bybit USDT-Perpetual, Standardstufe:
+ *     0,020 % Maker, 0,055 % Taker.
+ *     https://www.bybit.com/en/help-center/article/Trading-Fee-Structure
+ *
+ *   GBP/USD - IBKR Spot-FX, Stufe I: 0,20 Basispunkte = 0,002 % je Seite,
+ *     mindestens 2 $ je Order (greift bei unseren Groessen nicht).
+ *     Spread auf IDEALPRO rund 0,2 Pip, bei Kurs 1,30 also 0,0015 %.
+ *     https://www.interactivebrokers.ie/en/pricing/commissions-spot-currencies.php
+ *
+ *   Gold - IBKR Spot-Gold (XAUUSD), Stufe 1 bis 500.000 $:
+ *     1,5 Basispunkte = 0,015 % je Seite. Spread rund 0,30 $ auf etwa 4.000 $,
+ *     also 0,008 %.
+ *     https://www.interactivebrokers.ie/en/pricing/commissions-metals.php
+ *
+ *   S&P 500 - handelbar als Micro-E-mini-Future (MES), 5 $ je Indexpunkt:
+ *     0,25 $ IBKR + 0,364 $ Boersen- und Aufsichtsgebuehr = 0,614 $ je
+ *     Kontrakt je Seite. Bei Index 6.800 ist ein Kontrakt 34.000 $ wert,
+ *     das sind 0,0018 %. Ein Tick (0,25 Punkte = 1,25 $) sind 0,0037 %.
+ *     https://www.interactivebrokers.com/en/pricing/commissions-futures.php
+ *     https://investors.interactivebrokers.com/en/accounts/fees/CME.php
+ *
+ * WIE DER SATZ ZUSTANDE KOMMT: die Engine legt am Einstieg eine Limit-Order,
+ * die liegt im Buch und zahlt keinen Spread (Maker). Am Ziel liegt wieder
+ * eine Limit-Order. Der Stop dagegen wird bei Ausloesung zur Marktorder, da
+ * kommt der Spread dazu (Taker). Ein Gewinntrade zahlt also zweimal Maker,
+ * ein Verlusttrade Maker plus Taker.
+ *
+ * WARUM PRO TRADE UND NICHT PAUSCHAL: die Gebuehr haengt am Kurs, das Risiko
+ * am Stop-Abstand. Je enger der Stop, desto groesser der Anteil, den die
+ * Gebuehr vom R frisst - und das ist keine gerade Linie, sondern eine Kurve.
+ * Ein Mittelwert ueber die Stop-Abstaende und ein Mittelwert ueber die
+ * Gebuehren ergeben deshalb NICHT dasselbe. Darum wird jeder Trade einzeln
+ * gerechnet. (Genau dieser Fehler hat mich am 04.12. 0,136 R statt der
+ * richtigen 0,080 R schaetzen lassen.)
+ *
+ * STEUER: Oesterreich, 27,5 % auf den Gewinn - bewusst eine ANNAHME. Fuer
+ * Krypto, das man besitzt, stimmt das (§ 27b EStG). Bybit-Perpetuals sind
+ * aber nicht verbriefte Derivate, und die nimmt § 27a Abs 2 Z 7 EStG vom
+ * Sondersatz aus; dort gilt der progressive Tarif. Der VwGH (08.03.2022,
+ * Ro 2019/15/0184) hat die 27,5 % fuer nicht verbriefte Derivate ueber
+ * EU-Banken durchgesetzt, Bybit sitzt aber in Dubai. Bei Tiams Einkommen
+ * waere der Tarif derzeit guenstiger als 27,5 % - die angezeigte Zahl ist
+ * also eher zu vorsichtig als zu optimistisch. Keine Steuerberatung.
+ *
+ * Verluste mindern den Gewinn, Steuer faellt nur auf einen positiven Saldo an.
+ * =========================================================================== */
+const STEUERSATZ = 0.275;
+
+// Anteil vom Positionswert, je Seite. maker = Limit-Order (kein Spread),
+// taker = Marktorder (Kommission + Spread). Quellen im Block darueber.
+const KOSTEN = {
+  BTCUSD:  { maker: 0.000200,  taker: 0.000550,  wo: "Bybit USDT-Perp" },
+  ETHUSD:  { maker: 0.000200,  taker: 0.000550,  wo: "Bybit USDT-Perp" },
+  XRPUSD:  { maker: 0.000200,  taker: 0.000550,  wo: "Bybit USDT-Perp" },
+  GBPUSD:  { maker: 0.000020,  taker: 0.000035,  wo: "IBKR Spot-FX" },
+  GCUSD:   { maker: 0.000150,  taker: 0.000230,  wo: "IBKR Spot-Gold" },
+  "^GSPC": { maker: 0.0000181, taker: 0.0000549, wo: "MES-Future, IBKR + CME" },
+};
+
+// Nur Krypto laesst sich auf Tiams Bybit-Konto tatsaechlich handeln. Die
+// anderen drei brauchen einen zweiten Broker - deshalb steht das dabei.
+const BYBIT_WERTE = ["BTCUSD", "ETHUSD", "XRPUSD"];
+
+/**
+ * Gebuehr eines Trades, ausgedrueckt in R - also direkt abziehbar vom
+ * rMultiple. ergebnisR entscheidet, ob am Ausstieg Maker oder Taker anfaellt;
+ * fehlt es, wird r.rMultiple genommen. nurEintritt=true rechnet nur die
+ * Einstiegsseite (fuer noch offene Trades: die zweite Seite ist nicht
+ * bezahlt, solange nicht geschlossen wurde).
+ * Unbekanntes Asset -> 0, lieber nichts behaupten als raten.
+ */
+function gebuehrInR(r, ergebnisR, nurEintritt) {
+  if (!r || typeof r.entry !== "number" || typeof r.stop !== "number") return 0;
+  const k = KOSTEN[r.asset];
+  if (!k) return 0;
+  const stopAnteil = Math.abs(r.entry - r.stop) / r.entry;
+  if (!(stopAnteil > 0)) return 0;
+  const raus = typeof ergebnisR === "number" ? ergebnisR : r.rMultiple;
+  const satz = nurEintritt ? k.maker : k.maker + (raus > 0 ? k.maker : k.taker);
+  return satz / stopAnteil;
+}
+
+/* Die Hauptkurve laeuft seit 07.12.2026 NETTO, also nach Gebuehren. Dieser
+ * Kasten zeigt nur noch, was der Weg vom Papier zum Bankkonto kostet: was
+ * die Gebuehren insgesamt gefressen haben und was der Staat nimmt. */
+function nettoKasten(eq, signale, eqBrutto) {
+  const closed = (signale || [])
+    .filter((r) => bewertbar(r) && typeof r.rMultiple === "number" && r.resolvedTs);
+  if (!closed.length) return "";
+
+  const gewinnNetto = eq.currentBalance - EQUITY_START_BALANCE;
+  const steuer = gewinnNetto > 0 ? gewinnNetto * STEUERSATZ : 0;
+  const deins = gewinnNetto - steuer;
+  const gebuehren = eq.gebuehrenSumme || 0;
+
+  // Je Instrument: was die Gebuehr dort im Schnitt vom R wegnimmt.
+  const proWert = {};
+  for (const r of closed) {
+    const g = gebuehrInR(r);
+    if (!g) continue;
+    (proWert[r.asset] = proWert[r.asset] || []).push(g);
+  }
+  const zeilen = Object.entries(proWert)
+    .map(([a, v]) => [a, v.reduce((s, x) => s + x, 0) / v.length, v.length])
+    .sort((a, b) => b[1] - a[1])
+    .map(([a, m, n]) => `<tr><td style="padding:3px 14px 3px 0;">${a}</td>`
+      + `<td style="padding:3px 14px 3px 0;color:#fbbf24;font-variant-numeric:tabular-nums;">${m.toFixed(3)} R</td>`
+      + `<td style="padding:3px 0;color:var(--leiser);">${n} Trades &middot; ${(KOSTEN[a] || {}).wo || ""}</td></tr>`)
+    .join("");
+
+  const ohneBybit = closed.filter((r) => !BYBIT_WERTE.includes(r.asset)).length;
+
+  return `
+    <div style="margin-top:15px; padding-top:14px; border-top:1px solid var(--rand);">
+      <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:baseline; font-size:0.875rem;">
+        <div style="color:var(--leiser);">Vom Papier aufs Konto:</div>
+        <div>Gewinn nach Geb&uuml;hren <strong>${fmtUsd(gewinnNetto)}</strong></div>
+        <div style="color:var(--warn);">&minus; Steuer ${fmtUsd(steuer)}</div>
+        <div>= <strong style="color:${deins >= 0 ? "var(--rauf)" : "var(--runter)"};">${fmtUsd(deins)}</strong> w&auml;re deins</div>
+      </div>
+      <details style="margin-top:11px;">
+        <summary style="cursor:pointer; font-size:0.8125rem; color:var(--leiser); list-style:none;">
+          Wie Geb&uuml;hren und Steuer gerechnet sind &rarr;
+        </summary>
+        <div style="font-size:0.8125rem; color:var(--leise); line-height:1.6; margin-top:10px; max-width:76ch;">
+          <p style="margin:0 0 9px;">
+            Die Kurve oben ist <strong>netto</strong>: bei jedem Trade ist die Geb&uuml;hr schon abgezogen.
+            Einstieg ist eine Limit-Order und zahlt keinen Spread, am Ziel genauso. Nur der Stop wird zur
+            Marktorder &ndash; deshalb kostet ein Verlust mehr als ein Gewinn.
+          </p>
+          ${eqBrutto ? `<p style="margin:0 0 9px;">
+            Ohne Geb&uuml;hren st&uuml;nde der Kontostand bei <strong>${fmtUsd(eqBrutto.currentBalance)}</strong>,
+            mit Geb&uuml;hren bei <strong>${fmtUsd(eq.currentBalance)}</strong>. Abgezogen wurden dabei
+            ${fmtUsd(gebuehren)}. Dass der Unterschied gr&ouml;&szlig;er ist als diese Summe, liegt am Zinseffekt:
+            jeder Dollar, der f&uuml;r Geb&uuml;hren weggeht, arbeitet auch bei allen sp&auml;teren Trades nicht mehr mit.
+          </p>` : ""}
+          <p style="margin:0 0 9px;">
+            Gerechnet wird <strong>pro Trade</strong>, nicht pauschal: je enger der Stop, desto gr&ouml;&szlig;er
+            der Anteil, den die Geb&uuml;hr vom Ergebnis frisst. Darum ist Krypto teuer und der S&amp;P fast
+            geschenkt &ndash; nicht weil die S&auml;tze so verschieden w&auml;ren, sondern weil die Stop-Abst&auml;nde es sind.
+          </p>
+          <table style="font-size:0.8125rem; border-collapse:collapse; margin:0 0 11px;"><tbody>${zeilen}</tbody></table>
+          <p style="margin:0 0 9px;">
+            ${ohneBybit} der ${closed.length} Trades liegen nicht auf Bybit (GBP/USD, Gold, S&amp;P) &ndash;
+            die brauchen einen zweiten Broker. Die S&auml;tze dort sind von Interactive Brokers,
+            ver&ouml;ffentlicht und nachlesbar; bei einem teureren Broker w&auml;re es mehr.
+          </p>
+          <p style="margin:0;">
+            Steuer mit <strong>27,5&nbsp;%</strong> angenommen. Bei Perpetuals k&ouml;nnte stattdessen der
+            progressive Tarif gelten, der bei kleinem Einkommen g&uuml;nstiger ist &ndash; die Zahl ist also
+            eher zu vorsichtig. Keine Steuerberatung.
+          </p>
+        </div>
+      </details>
     </div>`;
 }
 
 /* Vergleichskasten: feste gegen gestaffelte Groesse. Wichtig ist die untere
  * Zeile - der Teil AB dem Teststart. Alles davor hat das Merkmal schon
  * gekannt, nur der Teil danach zaehlt als Beleg. */
-/* ===========================================================================
- * WAS DAVON WIRKLICH DEINS WAERE (06.12.2026)
- *
- * Tiam: "wie viel davon tatsaechliches Geld sein koennte, wenn ich es auf mein
- * Konto ueberweisen wuerde, also wenn das Paper Trading echtes Geld waere."
- *
- * Zwei Abzuege, die im Papierkonto bisher komplett fehlen:
- *
- * 1. GEBUEHREN. Bybit nimmt bei USDT-Perpetuals 0,020 % als Maker und
- *    0,055 % als Taker (Standardstufe, geprueft 06.12.2026). Die Engine legt
- *    eine Limit-Order am Einstieg, das ist Maker. Beim Ausstieg ist das Ziel
- *    wieder eine Limit-Order (Maker), der Stop dagegen wird bei Ausloesung zur
- *    Marktorder (Taker). Ein Gewinntrade kostet also 0,040 %, ein
- *    Verlusttrade 0,075 %.
- *
- *    Entscheidend ist, dass das PRO TRADE gerechnet wird und nicht pauschal:
- *    die Gebuehr haengt am Kurs, das Risiko am Stop-Abstand. Je enger der
- *    Stop, desto groesser der Anteil, den die Gebuehr vom R frisst. Gemessen
- *    ueber den Bestand: Krypto 0,080 R je Trade, GBP/USD dagegen 0,376 R -
- *    weil dessen Stops oft nur 0,1 % vom Kurs entfernt liegen. Eine
- *    Pauschalzahl haette diesen Unterschied verschluckt.
- *
- * 2. STEUER. Oesterreich, 27,5 % auf den Gewinn. ACHTUNG, bewusst eine
- *    ANNAHME: fuer Krypto, das man besitzt, stimmen die 27,5 % (§ 27b EStG).
- *    Bybit-Perpetuals sind aber nicht verbriefte Derivate, und die nimmt
- *    § 27a Abs 2 Z 7 EStG vom Sondersatz aus - dort gilt der progressive
- *    Tarif. Der VwGH (08.03.2022, Ro 2019/15/0184) hat die 27,5 % zwar auch
- *    fuer nicht verbriefte Derivate ueber EU-Banken durchgesetzt, Bybit sitzt
- *    aber in Dubai. Fuer Tiams Einkommen waere der Tarif derzeit guenstiger
- *    als 27,5 % - die angezeigte Zahl ist also eher zu vorsichtig als zu
- *    optimistisch. Keine Steuerberatung.
- *
- * Verluste mindern den Gewinn, Steuer faellt nur auf einen positiven Saldo an.
- * =========================================================================== */
-const GEBUEHR_MAKER = 0.0002;
-const GEBUEHR_TAKER = 0.00055;
-const STEUERSATZ = 0.275;
-
-function gebuehrInR(r) {
-  if (!r || typeof r.entry !== "number" || typeof r.stop !== "number") return 0;
-  const stopAnteil = Math.abs(r.entry - r.stop) / r.entry;
-  if (!(stopAnteil > 0)) return 0;
-  // Einstieg immer Maker; Ausstieg Maker beim Ziel, Taker beim Stop.
-  const satz = GEBUEHR_MAKER + (r.rMultiple > 0 ? GEBUEHR_MAKER : GEBUEHR_TAKER);
-  return satz / stopAnteil;
-}
-
-// Nur Werte, die Bybit als USDT-Perpetual fuehrt. Fuer GBP/USD, Gold und den
-// S&P gilt dieser Gebuehrensatz NICHT - die liegen dort gar nicht, und ihre
-// echten Kosten kennen wir nicht. Sie hier mitzurechnen hiesse, die
-// auffaelligste Zahl der Seite auf eine Annahme zu stuetzen; dann lieber
-// weniger behaupten.
-const BYBIT_WERTE = ["BTCUSD", "ETHUSD", "XRPUSD"];
-
-function nettoKasten(signale) {
-  const alle = (signale || [])
-    .filter((r) => bewertbar(r) && typeof r.rMultiple === "number" && r.resolvedTs)
-    .sort((a, b) => a.resolvedTs - b.resolvedTs);
-  const closed = alle.filter((r) => BYBIT_WERTE.includes(r.asset));
-  if (!closed.length) return "";
-
-  let brutto = EQUITY_START_BALANCE, netto = EQUITY_START_BALANCE;
-  for (const r of closed) {
-    brutto += brutto * EQUITY_RISK_PCT * r.rMultiple;
-    netto += netto * EQUITY_RISK_PCT * (r.rMultiple - gebuehrInR(r));
-  }
-  const gewinnBrutto = brutto - EQUITY_START_BALANCE;
-  const gewinnNetto = netto - EQUITY_START_BALANCE;
-  const steuer = gewinnNetto > 0 ? gewinnNetto * STEUERSATZ : 0;
-  const deins = gewinnNetto - steuer;
-
-  return `
-    <div style="margin-top:14px; padding-top:13px; border-top:1px solid rgba(255,255,255,0.08);">
-      <div style="font-size:11.5px; color:#7c8399; margin-bottom:8px;">
-        Eigene Rechnung &ndash; der Kontostand oben bleibt davon unber&uuml;hrt und ist <em>ohne</em> Abz&uuml;ge.
-        Hier: nur die ${closed.length} Krypto-Trades, weil nur die auf Bybit handelbar w&auml;ren.
-      </div>
-      <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:baseline; font-size:13px;">
-        <div>Krypto auf dem Papier <strong>${fmtUsd(gewinnBrutto)}</strong></div>
-        <div style="color:#fbbf24;">&minus; Geb&uuml;hren ${fmtUsd(gewinnBrutto - gewinnNetto)}</div>
-        <div style="color:#fbbf24;">&minus; Steuer ${fmtUsd(steuer)}</div>
-        <div>= <strong style="color:${deins >= 0 ? "#4fff9c" : "#ff6b6b"};">${fmtUsd(deins)}</strong> wirklich deins</div>
-      </div>
-      <div style="font-size:11.5px; color:#7c8399; line-height:1.55; margin-top:8px;">
-        Geb&uuml;hren je Trade einzeln: Bybit nimmt 0,020&nbsp;% beim Einstieg (Limit&nbsp;=&nbsp;Maker), 0,020&nbsp;% am Ziel
-        und 0,055&nbsp;% am Stop (Marktorder&nbsp;=&nbsp;Taker). Je enger der Stop, desto gr&ouml;&szlig;er der Anteil, den
-        die Geb&uuml;hr vom Gewinn frisst &ndash; bei Krypto sind das im Schnitt 0,08&nbsp;R je Trade.
-        GBP/USD, Gold und der S&amp;P fehlen hier bewusst: die f&uuml;hrt Bybit nicht, ihre echten Kosten
-        w&auml;ren andere.
-      </div>
-      <div style="font-size:11.5px; color:#7c8399; line-height:1.55; margin-top:6px;">
-        Steuer mit 27,5&nbsp;% angenommen. Bei Perpetuals k&ouml;nnte stattdessen der progressive Tarif gelten,
-        der bei kleinem Einkommen g&uuml;nstiger ist &ndash; die Zahl ist also eher zu vorsichtig.
-        Keine Steuerberatung.
-      </div>
-    </div>`;
-}
 
 function staffelKasten(eq, eqB, signale) {
   const abTest = (signale || []).filter((r) => bewertbar(r) && typeof r.rMultiple === "number"
@@ -511,28 +655,33 @@ function staffelKasten(eq, eqB, signale) {
   }
 
   return `
-    <div style="margin-top:14px; padding-top:13px; border-top:1px solid rgba(255,255,255,0.08);">
-      <div style="display:flex; gap:22px; flex-wrap:wrap; align-items:baseline; font-size:13px;">
-        <div><span style="display:inline-block;width:11px;height:2px;background:#4fff9c;vertical-align:middle;margin-right:6px;"></span>
+    <div style="margin-top:15px; padding-top:14px; border-top:1px solid var(--rand);">
+      <div style="display:flex; gap:22px; flex-wrap:wrap; align-items:baseline; font-size:0.875rem;">
+        <div><span style="display:inline-block;width:11px;height:2px;background:var(--rauf);vertical-align:middle;margin-right:6px;"></span>
           1 % fest: <strong>${fmtUsd(eq.currentBalance)}</strong></div>
-        <div><span style="display:inline-block;width:11px;height:2px;background:#7dd3fc;vertical-align:middle;margin-right:6px;"></span>
+        <div><span style="display:inline-block;width:11px;height:2px;background:var(--akzent);vertical-align:middle;margin-right:6px;"></span>
           gestaffelt 2/1/0,5 %: <strong>${fmtUsd(eqB.currentBalance)}</strong></div>
-        <div style="color:${besser ? "#4fff9c" : "#ff6b6b"};">
+        <div style="color:${besser ? "var(--rauf)" : "var(--runter)"};">
           Unterschied ${besser ? "+" : ""}${fmtUsd(diff)}</div>
       </div>
-      <div style="font-size:11.5px; color:#7c8399; line-height:1.55; margin-top:9px;">
+      <details style="margin-top:11px;">
+      <summary style="cursor:pointer; font-size:0.8125rem; color:var(--leiser); list-style:none;">
+        Was die blaue Kurve ist &rarr;
+      </summary>
+      <div style="font-size:0.8125rem; color:var(--leise); line-height:1.6; margin-top:10px; max-width:76ch;">
         Die blaue Kurve ist ein <strong>Experiment, keine zweite Buchhaltung</strong>: mehr Einsatz bei flacher
         Einstiegszone, weniger bei tiefer. Sie &auml;ndert kein Signal und keinen Trade &ndash; die Engine rechnet in R,
         die Positionsgr&ouml;&szlig;e entsteht erst hier beim Umrechnen in Geld.
         Verteilung bisher: ${stufen.flach}&times; flach, ${stufen.mittel}&times; mittel, ${stufen.tief}&times; tief.
       </div>
-      <div style="font-size:11.5px; color:#7c8399; line-height:1.55; margin-top:7px;">
+      <div style="font-size:0.8125rem; color:var(--leise); line-height:1.6; margin-top:9px; max-width:76ch;">
         Der Vergleich <strong>vor</strong> der senkrechten Linie z&auml;hlt nicht: das Merkmal wurde in genau diesen Daten
         gefunden, da muss es gut aussehen. Erst was <strong>danach</strong> passiert, ist ein Beleg &ndash;
         ${n === 0
           ? "bisher <strong>0 Trades</strong>, der Test f&auml;ngt gerade erst an."
           : "bisher <strong>" + n + " Trade" + (n === 1 ? "" : "s") + "</strong>. Aussagekr&auml;ftig wird es ab etwa 70."}
       </div>
+      </details>
     </div>`;
 }
 
@@ -1106,11 +1255,26 @@ document.getElementById("resetFilter").addEventListener("click", () => {
 });
 
 const genEl = document.getElementById("generated-at");
-if (genEl) genEl.textContent = "Zuletzt aktualisiert: " + DATA.generatedAt;
+if (genEl) {
+  // Stand roh als ISO-Zeichenkette hinzuschreiben war unleserlich
+  // ("2026-12-07T12:31:02.878Z"). Jetzt Wiener Zeit, so wie der Rest der Seite.
+  let stand = DATA.generatedAt;
+  const d = new Date(DATA.generatedAt);
+  if (!isNaN(d.getTime())) {
+    stand = d.toLocaleString("de-AT", {
+      timeZone: "Europe/Vienna", day: "2-digit", month: "2-digit", year: "numeric",
+      hour: "2-digit", minute: "2-digit",
+    }) + " Uhr";
+  }
+  genEl.textContent = "Stand: " + stand;
+}
 
 const EQUITY = computeEquityCurve(DATA.signals);
 const EQUITY_GESTAFFELT = computeEquityCurve(DATA.signals, risikoGestaffelt);
-renderEquity(EQUITY, EQUITY_GESTAFFELT, DATA.signals);
+// Nur fuer den Vergleich im Aufklapper: dieselbe Kurve ohne Gebuehren.
+// Wird nicht gezeichnet, nur als Endstand genannt.
+const EQUITY_BRUTTO = computeEquityCurve(DATA.signals, null, true);
+renderEquity(EQUITY, EQUITY_GESTAFFELT, DATA.signals, EQUITY_BRUTTO);
 renderPostmortemPatterns();
 renderFindingValidation();
 renderRuleEffect();
