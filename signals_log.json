@@ -162702,8 +162702,8 @@
     "target2": 1547.560059,
     "rr2": 3.47,
     "partialExit": true,
-    "trailStop": 1468.213989,
-    "tp1HitTs": null,
+    "trailStop": 1509.25,
+    "tp1HitTs": 1796616600000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -162757,7 +162757,7 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   }
