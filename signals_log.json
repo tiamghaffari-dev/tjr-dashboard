@@ -162757,8 +162757,9 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796598600000,
+    "rMultiple": 1.31,
+    "exitPrice": 1509.25
   }
 ]
