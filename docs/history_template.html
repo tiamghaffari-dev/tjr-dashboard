@@ -72,7 +72,7 @@
   /* Zehn Spalten passen auf keinem schmalen Schirm nebeneinander. Statt die
      Seite breiter werden zu lassen, scrollt die Tabelle fuer sich. */
   #tableWrap, .tabellenrahmen { overflow-x: auto; }
-  #tableWrap table { min-width: 880px; }
+  #tableWrap table { min-width: 980px; }
 
   .analyse-block { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--rand); }
   .analyse-titel { font-size: 0.9375rem; font-weight: 600; color: var(--schrift);
@@ -351,10 +351,32 @@ function computeEquityCurve(signals, risikoFn, ohneGebuehren) {
   // mitgezaehlt, was dabei insgesamt weggegangen ist - sonst waere der Posten
   // unsichtbar, und ein Abzug, den man nicht beziffern kann, ist keiner.
   let gebuehrenSumme = 0;
+  // Tiam, 08.12.2026: "kannst du vielleicht auch hinschreiben bei jedem Trade,
+  // mit wie viel Geld er reingeht? Weil ich weiss nicht, mit wie viel Geld er
+  // reingeht." Er hatte im Demo-Konto 70k eingesetzt und 450 EUR Gebuehr
+  // gezahlt - das sind 0,64 %, also das Zwoelffache des Taker-Satzes. Die
+  // Erklaerung ist der HEBEL: die Gebuehr haengt am Positionswert, nicht am
+  // eingesetzten Geld. Genau das wird hier je Trade mitgerechnet, damit die
+  // Zahl nicht mehr aus dem Nichts kommt.
+  const metaById = new Map();
+  const merkePosition = (r, balanceJetzt, gebuehrGeld) => {
+    const risikoGeld = balanceJetzt * risiko(r);
+    const stopAnteil = (typeof r.entry === "number" && typeof r.stop === "number" && r.entry)
+      ? Math.abs(r.entry - r.stop) / r.entry : 0;
+    // Ohne Stop-Abstand kein Positionswert - lieber nichts anzeigen als raten.
+    const positionswert = stopAnteil > 0 ? risikoGeld / stopAnteil : null;
+    metaById.set(r.id, {
+      risikoGeld,
+      positionswert,
+      hebel: positionswert ? positionswert / balanceJetzt : null,
+      gebuehrGeld,
+    });
+  };
   for (const r of closed) {
     const gebuehr = gebuehr0 ? 0 : balance * risiko(r) * gebuehrInR(r);
     gebuehrenSumme += gebuehr;
     const pnl = balance * risiko(r) * r.rMultiple - gebuehr;
+    merkePosition(r, balance, gebuehr);
     pnlById.set(r.id, pnl);
     balance += pnl;
     points.push({ ts: r.resolvedTs, balance });
@@ -374,12 +396,13 @@ function computeEquityCurve(signals, risikoFn, ohneGebuehren) {
     const gebuehr = gebuehr0 ? 0 : balance * risiko(r) * gebuehrInR(r, r.unrealizedR, true);
     gebuehrenSumme += gebuehr;
     const pnl = balance * risiko(r) * r.unrealizedR - gebuehr;
+    merkePosition(r, balance, gebuehr);
     pnlById.set(r.id, pnl);
     currentBalance += pnl;
   }
   if (openTrades.length) points.push({ ts: toPseudoTs(Date.now()), balance: currentBalance, unrealized: true });
 
-  return { points, realizedBalance: balance, currentBalance, pnlById, gebuehrenSumme, startBalance: EQUITY_START_BALANCE };
+  return { points, realizedBalance: balance, currentBalance, pnlById, metaById, gebuehrenSumme, startBalance: EQUITY_START_BALANCE };
 }
 
 function renderEquitySvg(points, pointsB) {
@@ -620,6 +643,12 @@ function nettoKasten(eq, signale, eqBrutto) {
             der Anteil, den die Geb&uuml;hr vom Ergebnis frisst. Darum ist Krypto teuer und der S&amp;P fast
             geschenkt &ndash; nicht weil die S&auml;tze so verschieden w&auml;ren, sondern weil die Stop-Abst&auml;nde es sind.
           </p>
+          <p style="margin:0 0 9px;">
+            <strong>Der Satz t&auml;uscht, der Hebel entscheidet.</strong> 0,055&nbsp;% klingt nach nichts, gilt aber
+            vom <em>Positionswert</em> &ndash; nicht vom Geld, das du einsetzt. Bei 10-fachem Hebel zahlst du auf
+            jeden eingesetzten Euro die Geb&uuml;hr von zehn. Was dabei herauskommt, steht in der Tabelle unten
+            je Trade in der Spalte <strong>Einsatz</strong>: Positionswert, Hebel und Geb&uuml;hr in Geld.
+          </p>
           <table style="font-size:0.8125rem; border-collapse:collapse; margin:0 0 11px;"><tbody>${zeilen}</tbody></table>
           <p style="margin:0 0 9px;">
             ${ohneBybit} der ${closed.length} Trades liegen nicht auf Bybit (GBP/USD, Gold, S&amp;P) &ndash;
@@ -796,7 +825,7 @@ function renderPostmortemRow(r) {
     </div>`).join("");
   return `
     <tr class="pm-row">
-      <td colspan="10" style="padding:0 10px 12px 10px;border-bottom:1px solid rgba(255,255,255,0.05);">
+      <td colspan="11" style="padding:0 10px 12px 10px;border-bottom:1px solid rgba(255,255,255,0.05);">
         <details>
           <summary style="cursor:pointer;font-size:11px;color:#7c8399;outline:none;">
             🔎 Obduktion &nbsp;${chips}
@@ -1135,6 +1164,21 @@ function renderFindingValidation() {
     </details>`;
 }
 
+/**
+ * Inhalt der Spalte "Einsatz": Positionswert, Hebel, Gebuehr - alle drei in
+ * Geld. Beobachtungen bekommen NICHTS, das ist kein Geld von Tiam.
+ * Fehlt etwas davon, bleibt die Zelle leer statt eine Zahl zu erfinden.
+ */
+function einsatzZelle(r) {
+  if (r.beobachtung) return '<span class="still">&ndash;</span>';
+  const m = EQUITY.metaById.get(r.id);
+  if (!m || !m.positionswert) return '<span class="still">&ndash;</span>';
+  const hebel = m.hebel ? m.hebel.toFixed(1).replace(".", ",") + "&times; Hebel" : "";
+  return `<strong>${fmtUsd(m.positionswert)}</strong>`
+    + `<div class="still" style="font-size:10px;line-height:1.45;">${hebel}</div>`
+    + `<div class="still" style="font-size:10px;line-height:1.45;">Geb&uuml;hr ${fmtUsd(m.gebuehrGeld)}</div>`;
+}
+
 function renderTable() {
   // Tiam, 2026-09-10: "analysiere wie TJR also in den richtigen uhrzeiten
   // sonst nicht. sonst machen wir es zu komplex." Beobachtungen werden
@@ -1157,7 +1201,9 @@ function renderTable() {
       <thead>
         <tr>
           <th>Datum (Entry)</th><th>Asset</th><th>Richtung</th><th>Entry</th><th>Stop</th>
-          <th>Target</th><th>R:R</th><th>Zone</th><th>Status</th><th>Ergebnis</th>
+          <th>Target</th><th>R:R</th><th>Zone</th>
+          <th title="Wie gro&szlig; die Position ist, in Geld. Darunter der Hebel: Positionswert geteilt durch Kontostand. Die Geb&uuml;hr h&auml;ngt am Positionswert, nicht am eingesetzten Geld &ndash; deshalb steht sie daneben.">Einsatz</th>
+          <th>Status</th><th>Ergebnis</th>
         </tr>
       </thead>
       <tbody>
@@ -1220,6 +1266,7 @@ function renderTable() {
             <td>${targetCell}</td>
             <td>${r.rr ? "1:" + r.rr : "–"}</td>
             <td>${r.zoneKind || "–"}</td>
+            <td style="white-space:nowrap;">${einsatzZelle(r)}</td>
             <td><span class="badge ${statusMeta.cls}">${statusMeta.label}</span></td>
             <td>${ergebnis}</td>
           </tr>
