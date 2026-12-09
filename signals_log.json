@@ -170242,9 +170242,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796806800000,
+    "rMultiple": 1.37,
+    "exitPrice": 3780.800049
   },
   {
     "id": "^GSPC-1796842397297",
@@ -170396,9 +170397,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796806800000,
+    "rMultiple": 1.41,
+    "exitPrice": 3780.800049
   },
   {
     "id": "BTCUSD-1796843032179",
