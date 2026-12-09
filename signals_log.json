@@ -163889,8 +163889,8 @@
     "target2": 0.8157,
     "rr2": 1.56,
     "partialExit": true,
-    "trailStop": 0.770542,
-    "tp1HitTs": null,
+    "trailStop": 0.8157,
+    "tp1HitTs": 1796808900000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -163944,9 +163944,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796809200000,
+    "rMultiple": 1.56,
+    "exitPrice": 0.8157,
+    "postmortem": {
+      "holdHours": 42.5,
+      "mfeR": 1.83,
+      "maeR": -0.49,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.4,
+      "targetDistAdr": 0.63,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1796674628343",
@@ -166984,9 +166995,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1796809200000,
+    "rMultiple": -1,
+    "exitPrice": 726.088478,
+    "postmortem": {
+      "holdHours": 19,
+      "mfeR": 0.92,
+      "maeR": -1.18,
+      "towardTargetPct": 40,
+      "stopDistAdr": 0.25,
+      "targetDistAdr": 0.58,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max +0.8R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Entry: zu frueh"
+    }
   },
   {
     "id": "GCUSD-1796758651510",
@@ -167184,8 +167217,8 @@
     "target2": 718.919983,
     "rr2": 3.16,
     "partialExit": true,
-    "trailStop": 726.228088,
-    "tp1HitTs": null,
+    "trailStop": 722.138,
+    "tp1HitTs": 1796808600000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -167237,9 +167270,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796808900000,
+    "rMultiple": 1.33,
+    "exitPrice": 722.138,
+    "postmortem": {
+      "holdHours": 18.7,
+      "mfeR": 1.43,
+      "maeR": -0.47,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.27,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.5R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "ETHUSD-1796760594119",
@@ -167682,9 +167732,36 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1796793600000,
+    "rMultiple": -1,
+    "exitPrice": 1452.594019,
+    "postmortem": {
+      "holdHours": 13.4,
+      "mfeR": 1.71,
+      "maeR": -1.37,
+      "towardTargetPct": 69,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.5,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.3R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "zu weit",
+          "text": "Der Preis lief 69% der Zielstrecke (max +1.7R) und drehte dann. Ein naeheres Teilziel bzw. ein frueherer Teilausstieg haette diesen Trade in einen Gewinn verwandelt."
+        },
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -4.1R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Take-Profit: zu weit · Analyse: These war falsch"
+    }
   },
   {
     "id": "BTCUSD-1796764081361",
@@ -167954,8 +168031,8 @@
     "target2": 719.359985,
     "rr2": 2.84,
     "partialExit": true,
-    "trailStop": 726.117981,
-    "tp1HitTs": null,
+    "trailStop": 722.138,
+    "tp1HitTs": 1796808600000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "SMT",
@@ -168007,9 +168084,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796808900000,
+    "rMultiple": 1.26,
+    "exitPrice": 722.138,
+    "postmortem": {
+      "holdHours": 17.3,
+      "mfeR": 1.37,
+      "maeR": -0.5,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.26,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1796766297464",
@@ -169096,8 +169184,8 @@
     "target2": 0.8057,
     "rr2": 2.41,
     "partialExit": true,
-    "trailStop": 0.77854,
-    "tp1HitTs": null,
+    "trailStop": 0.8057,
+    "tp1HitTs": 1796793600000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -169151,9 +169239,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796793900000,
+    "rMultiple": 2.41,
+    "exitPrice": 0.8057,
+    "postmortem": {
+      "holdHours": 4.8,
+      "mfeR": 2.69,
+      "maeR": -0.53,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.18,
+      "targetDistAdr": 0.44,
+      "findings": [
+        {
+          "area": "Take-Profit",
+          "verdict": "zu konservativ",
+          "text": "Gewonnen bei +2.4R, der Preis lief danach aber noch bis +5.9R weiter. Hier lag deutlich mehr drin."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.5R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Take-Profit: zu konservativ · Entry: zu frueh"
+    }
   },
   {
     "id": "ETHUSD-1796795034900",
@@ -169251,8 +169361,8 @@
     "target2": 0.8057,
     "rr2": 2.44,
     "partialExit": true,
-    "trailStop": 0.77834,
-    "tp1HitTs": null,
+    "trailStop": 0.8057,
+    "tp1HitTs": 1796793600000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -169306,9 +169416,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796793900000,
+    "rMultiple": 2.44,
+    "exitPrice": 0.8057,
+    "postmortem": {
+      "holdHours": 4.2,
+      "mfeR": 2.71,
+      "maeR": -0.5,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.18,
+      "targetDistAdr": 0.44,
+      "findings": [
+        {
+          "area": "Take-Profit",
+          "verdict": "zu konservativ",
+          "text": "Gewonnen bei +2.4R, der Preis lief danach aber noch bis +5.9R weiter. Hier lag deutlich mehr drin."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.5R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Take-Profit: zu konservativ · Entry: zu frueh"
+    }
   },
   {
     "id": "BTCUSD-1796798158822",
@@ -169616,9 +169748,41 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1796793600000,
+    "rMultiple": -1,
+    "exitPrice": 1450.426025,
+    "postmortem": {
+      "holdHours": 3.1,
+      "mfeR": 0.3,
+      "maeR": -1.52,
+      "towardTargetPct": 17,
+      "stopDistAdr": 0.19,
+      "targetDistAdr": 0.33,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.4R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "nicht ursaechlich",
+          "text": "Der Preis kam dem Ziel nur 17% entgegen (max +0.3R). Der Trade ist nicht am zu weiten Ziel gescheitert, sondern lief von Anfang an in die falsche Richtung."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.7R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        },
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -4.4R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Take-Profit: nicht ursaechlich · Entry: zu frueh · Analyse: These war falsch"
+    }
   },
   {
     "id": "ETHUSD-1796803782081",
@@ -169685,15 +169849,48 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "loss",
+    "resolvedTs": 1796793600000,
+    "rMultiple": -1,
     "bybit": {
       "ok": false,
       "grund": "Schrittweiten nicht abrufbar",
       "gesendetTs": 1796803791817
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 1452.406006,
+    "postmortem": {
+      "holdHours": 2.2,
+      "mfeR": 0.25,
+      "maeR": -1.41,
+      "towardTargetPct": 13,
+      "stopDistAdr": 0.19,
+      "targetDistAdr": 0.35,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.3R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "nicht ursaechlich",
+          "text": "Der Preis kam dem Ziel nur 13% entgegen (max +0.2R). Der Trade ist nicht am zu weiten Ziel gescheitert, sondern lief von Anfang an in die falsche Richtung."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        },
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -4.3R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Take-Profit: nicht ursaechlich · Entry: zu frueh · Analyse: These war falsch"
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "GCUSD-1796805039370",
@@ -169761,9 +169958,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1796789400000,
+    "rMultiple": -1,
+    "exitPrice": 3806.779932,
+    "postmortem": {
+      "holdHours": 0.7,
+      "mfeR": 0.13,
+      "maeR": -1.01,
+      "towardTargetPct": 8,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.31,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.3R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "nicht ursaechlich",
+          "text": "Der Preis kam dem Ziel nur 8% entgegen (max +0.1R). Der Trade ist nicht am zu weiten Ziel gescheitert, sondern lief von Anfang an in die falsche Richtung."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Take-Profit: nicht ursaechlich"
+    }
   },
   {
     "id": "GCUSD-1796805978251",
@@ -169831,8 +170050,30 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1796792400000,
+    "rMultiple": -1,
+    "exitPrice": 3809.979883,
+    "postmortem": {
+      "holdHours": 1.2,
+      "mfeR": -0.14,
+      "maeR": -1.13,
+      "towardTargetPct": 0,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.35,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.1R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "nicht ursaechlich",
+          "text": "Der Preis kam dem Ziel nur 0% entgegen (max -0.1R). Der Trade ist nicht am zu weiten Ziel gescheitert, sondern lief von Anfang an in die falsche Richtung."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Take-Profit: nicht ursaechlich"
+    }
   }
 ]
