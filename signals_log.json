@@ -170748,9 +170748,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 4
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796808900000,
+    "rMultiple": 2.91,
+    "exitPrice": 1.304036
   },
   {
     "id": "^GSPC-1796845250980",
