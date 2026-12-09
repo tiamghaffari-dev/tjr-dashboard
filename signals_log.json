@@ -171122,9 +171122,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 4
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1796830800000,
+    "rMultiple": -1,
+    "exitPrice": 3830.637252,
+    "postmortem": {
+      "holdHours": 0.3,
+      "mfeR": 1.01,
+      "maeR": -2.07,
+      "towardTargetPct": 51,
+      "stopDistAdr": 0.24,
+      "targetDistAdr": 0.49,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -1.7R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -1.7R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Analyse: These war falsch"
+    }
   },
   {
     "id": "BTCUSD-1796848091476",
@@ -171477,8 +171499,30 @@
       "sektorAllesRauschen": true,
       "termineHeute": 4
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1796831084000,
+    "rMultiple": -1,
+    "exitPrice": 3837.24725,
+    "postmortem": {
+      "holdHours": 0,
+      "mfeR": -1.29,
+      "maeR": -1.29,
+      "towardTargetPct": 0,
+      "stopDistAdr": 0.37,
+      "targetDistAdr": 0.74,
+      "findings": [
+        {
+          "area": "Take-Profit",
+          "verdict": "nicht ursaechlich",
+          "text": "Der Preis kam dem Ziel nur 0% entgegen (max -1.3R). Der Trade ist nicht am zu weiten Ziel gescheitert, sondern lief von Anfang an in die falsche Richtung."
+        },
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -1.3R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Take-Profit: nicht ursaechlich · Analyse: These war falsch"
+    }
   }
 ]
