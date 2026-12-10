@@ -171389,9 +171389,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 4
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1796874086000,
+    "rMultiple": -1,
+    "exitPrice": 1464.686011,
+    "postmortem": {
+      "holdHours": 12,
+      "mfeR": 1.72,
+      "maeR": -1,
+      "towardTargetPct": 91,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.38,
+      "findings": [
+        {
+          "area": "Take-Profit",
+          "verdict": "zu weit",
+          "text": "Der Preis lief 91% der Zielstrecke (max +1.7R) und drehte dann. Ein naeheres Teilziel bzw. ein frueherer Teilausstieg haette diesen Trade in einen Gewinn verwandelt."
+        },
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -1.0R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Take-Profit: zu weit · Analyse: These war falsch"
+    }
   },
   {
     "id": "^GSPC-1796849040513",
