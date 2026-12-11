@@ -2,8 +2,8 @@
   "BTCUSD": true,
   "ETHUSD": false,
   "XRPUSD": false,
-  "GBPUSD": true,
-  "^GSPC": false,
+  "GBPUSD": false,
+  "^GSPC": true,
   "GCUSD": false,
   "_meta": {
     "windowOpen": false,
