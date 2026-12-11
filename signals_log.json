@@ -173489,9 +173489,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796922000000,
+    "rMultiple": 1.13,
+    "exitPrice": 46525.320313
   },
   {
     "id": "BTCUSD-1796953719489",
@@ -173558,9 +173559,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796922000000,
+    "rMultiple": 1.04,
+    "exitPrice": 46525.320313
   },
   {
     "id": "BTCUSD-1796954351283",
@@ -173627,9 +173629,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796922000000,
+    "rMultiple": 1.24,
+    "exitPrice": 46525.320313
   },
   {
     "id": "BTCUSD-1796956246519",
@@ -173696,8 +173699,9 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1796922000000,
+    "rMultiple": 1,
+    "exitPrice": 46525.320313
   }
 ]
