@@ -174669,8 +174669,8 @@
     "target2": 706.200012,
     "rr2": 2.07,
     "partialExit": true,
-    "trailStop": 711.75,
-    "tp1HitTs": null,
+    "trailStop": 706.809998,
+    "tp1HitTs": 1797001200000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "SMT",
@@ -174723,7 +174723,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -174806,8 +174806,8 @@
     "target2": 706.200012,
     "rr2": 1.75,
     "partialExit": true,
-    "trailStop": 711.179993,
-    "tp1HitTs": null,
+    "trailStop": 706.809998,
+    "tp1HitTs": 1797001200000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "SMT",
@@ -174860,7 +174860,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -174943,8 +174943,8 @@
     "target2": 706.200012,
     "rr2": 1.84,
     "partialExit": true,
-    "trailStop": 711.340027,
-    "tp1HitTs": null,
+    "trailStop": 706.809998,
+    "tp1HitTs": 1797001200000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "SMT",
@@ -174997,7 +174997,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -175080,8 +175080,8 @@
     "target2": 706.200012,
     "rr2": 1.94,
     "partialExit": true,
-    "trailStop": 711.52002,
-    "tp1HitTs": null,
+    "trailStop": 706.809998,
+    "tp1HitTs": 1797001200000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "SMT",
@@ -175134,7 +175134,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
