@@ -176009,8 +176009,8 @@
     "target2": 1465.650024,
     "rr2": 1.49,
     "partialExit": true,
-    "trailStop": 1421.343994,
-    "tp1HitTs": null,
+    "trailStop": 1465.650024,
+    "tp1HitTs": 1797048300000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -176063,9 +176063,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797048600000,
+    "rMultiple": 1.49,
+    "exitPrice": 1465.650024,
+    "postmortem": {
+      "holdHours": 12.6,
+      "mfeR": 1.63,
+      "maeR": -0.36,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.3,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "^GSPC-1797021738813",
