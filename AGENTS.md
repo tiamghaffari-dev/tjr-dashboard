@@ -1,0 +1,174 @@
+# Spielregeln für KIs, die an diesem Repo arbeiten
+
+Tiam lässt hier mehrere KIs mitarbeiten (Stand 13.12.2026: Claude und Muse).
+Diese Datei gilt für alle. Wer das Repo zum ersten Mal liest: **bitte zuerst
+ganz durchlesen.** Mehrere Punkte hier sind nicht Geschmackssache, sondern
+würden vier Monate Arbeit zerstören.
+
+---
+
+## 1. Ruhephase — aktiv seit 18.08.2026
+
+**An der Handelslogik wird NICHTS geändert.** Betroffen sind:
+
+- `engine.js` (Signalerzeugung, Bias, Zonen, Stop- und Zielsetzung)
+- `tjr_rules.js` (das Regelwerk)
+- alle Signal-Parameter und Schwellenwerte
+
+**Warum:** Nur wenn die Logik gleich bleibt, sind die Trades untereinander
+vergleichbar. Jede Änderung an der Logik macht alle bisherigen Trades zu einer
+anderen Stichprobe — die Statistik fängt dann wieder bei null an. Aktuell
+hängen 136 Trades aus 4,1 Monaten daran.
+
+**Erlaubt sind:**
+- echte Bugfixes (etwas rechnet nachweislich falsch — nicht: "könnte besser sein")
+- alles an Darstellung, Auswertung, Dokumentation
+- neue Messungen, solange sie nichts am Handeln ändern
+
+**Nicht erlaubt**, auch wenn es wie eine Verbesserung aussieht: Parameter
+drehen, Filter hinzufügen, Zonenlogik anpassen, Zeitfenster ändern.
+
+Wer meint, etwas an der Logik müsse geändert werden: **erst gegen die echten
+Kursdaten gegenrechnen, Ergebnis Tiam vorlegen, ihn entscheiden lassen.**
+Tiam entscheidet, nicht die Engine und nicht die KI.
+
+---
+
+## 2. Kein Befund wird ohne Gegenrechnung zur Regel
+
+Ein Muster in den Daten ist noch kein Grund, etwas zu ändern. Vor jedem
+Vorschlag:
+
+- **2 Standardfehler** sind die Schwelle. Ein Unterschied innerhalb von 2 SE
+  ist Rauschen und wird auch so benannt, nicht schöngeredet.
+- **Mehrfachtestung korrigieren.** Wer 14 Vergleiche anstellt, braucht etwa
+  2,9 SE statt 2, sonst findet man garantiert etwas.
+- Bei sechs Werten findet man immer einen, der zufällig gut ausschaut. Das ist
+  kein Befund.
+
+Beispiel aus der Projektgeschichte: Der Struktur-Trailing-Stop sah gut aus und
+hat beim Nachrechnen über 39 Trades rund 16,8 R gekostet. Ohne Gegenrechnung
+wäre er drin geblieben.
+
+---
+
+## 3. Wie viele Trades es wirklich braucht
+
+Stand 13.12.2026, gemessen an den echten 136 Trades:
+
+```
+Erwartungswert   +0,096 R je Trade
+Streuung (sd)     1,417 R
+2-SE-Band        -0,147 bis +0,339   -> die Null liegt drin
+```
+
+Damit die Null aus dem Band fällt, braucht es bei dieser Streuung rund
+**875 Trades**. Bei 33 Trades im Monat sind das etwa 2,2 Jahre.
+
+**Die oft genannten "200 Trades" reichen dafür nicht** — bei 200 liegt das
+Band bei −0,105 bis +0,296, die Null also weiterhin drin. Wer bei 200 Trades
+ein Urteil verkündet, verkündet Rauschen.
+
+Schnellerer Weg: Backtest gegen das eigene Kerzenarchiv
+(`daten/5min/`, 245.000+ Kerzen seit 11.06.2026) plus die 1.873 bereits
+mitgeschriebenen Beobachtungen. Das beantwortet die Frage in Tagen statt in
+Jahren. Siehe Punkt 7.
+
+---
+
+## 4. Technische Fallen, die man nicht sieht
+
+### `docs/report_template.html`
+- **Keine Klassennamen umbenennen, keine Struktur umbauen.** Die Engine läuft
+  dort im Browser und spricht Elemente über Klassennamen an. Ein Umbenennen
+  killt die Live-Charts, ohne dass eine Fehlermeldung kommt.
+- Diese zwei Zeilen müssen **exakt** so bleiben:
+  ```js
+  let PRECOMPUTED = __PRECOMPUTED_JSON__;
+  const charts = {};
+  ```
+  `pollForUpdate()` schneidet die Nutzdaten mit
+  `/let PRECOMPUTED = ([\s\S]*?);\nconst charts = \{\};/` heraus. Eine
+  eingeschobene Zeile dazwischen bricht die Live-Aktualisierung.
+
+### Zeitstempel
+- `entryTs` und `resolvedTs` sind **Pseudo-Zeit**: New Yorker Wanduhrzeit, als
+  UTC abgelegt. `parseTs(etPseudoDateStr(x))` darauf noch einmal anzuwenden
+  zieht den ET-Versatz ein zweites Mal ab. Genau dieser Fehler steckt noch in
+  `resolveSignals` (ungefähr Zeile 728) bei `tp1HitTs` — **offener Befund, von
+  Tiam noch nicht entschieden**, nicht eigenmächtig anfassen.
+
+### `signals_log.json`
+- **Bestehende Einträge behalten ihre alten Werte.** Nicht rückwirkend
+  neu bewerten, auch nicht "zur Korrektur".
+- Beobachtungen (`beobachtung: true`) zählen nie zu Kontostand oder
+  Trefferquote. Sie sind reine Messung.
+
+### Kerzen
+- US-Sommerzeitumstellung erzeugt doppelte Zeitstempel. `lightweight-charts`
+  braucht streng aufsteigende, eindeutige Zeiten, sonst "Value is null".
+  `loadCandles()` führt gleiche Zeitstempel deshalb zusammen — diese Logik
+  nicht entfernen.
+
+---
+
+## 5. Pushen ohne sich gegenseitig zu überschreiben
+
+Der `tjr-bot` committet **alle 5 Minuten, fünf Stunden am Stück**. Wer direkt
+auf `main` pusht:
+
+```bash
+git add <nur die eigenen Dateien>
+git commit -m "..."
+git pull --rebase origin main
+git push origin main
+```
+
+Ohne `pull --rebase` fliegt entweder der eigene Push raus oder Bot-Commits
+gehen verloren. Niemals `git push --force` auf `main`.
+
+Template geändert? Die gebaute Datei (`docs/history.html` etc.) **nicht
+von Hand** mitändern — der nächste Bot-Lauf baut sie aus dem Template neu.
+Es dauert bis zu einem Lauf (5 Min), bis eine Template-Änderung live ist.
+
+---
+
+## 6. Geheimnisse
+
+In GitHub Actions liegen `BYBIT_DEMO_KEY` und `BYBIT_DEMO_SECRET`.
+
+- **Niemals** in ein Log, eine Ausgabe, einen Kommentar oder eine Datei
+  schreiben — auch nicht gekürzt, auch nicht zum Debuggen.
+- Keine KI erstellt API-Keys und keine KI nimmt sie entgegen. Wenn Tiam einen
+  Key in einen Chat schreibt: darauf hinweisen, dass er ihn löschen und neu
+  erstellen soll, und ihn nicht verwenden.
+- `bybit_demo.js` zeigt fest verdrahtet auf `https://api-demo.bybit.com` und
+  hat eine Laufzeitprüfung dagegen. **Diese Prüfung bleibt drin.** Auf
+  `api.bybit.com` liegt Tiams echtes Geld.
+
+---
+
+## 7. Woran als Nächstes gearbeitet werden sollte
+
+Offen und von Tiam noch nicht entschieden:
+
+1. **Backtest gegen das Kerzenarchiv** — der eigentliche Hebel, siehe Punkt 3.
+2. **`tp1HitTs`-Doppelumrechnung** (Punkt 4). Bei 18 von 21 TP1-Trades wurden
+   beide Hälften am TP1 geschlossen, obwohl `rr2` gesetzt war. Vor dem Fix
+   sollten die 21 Trades gegen das Archiv nachgespielt werden.
+3. **Bybit-Demo-Anbindung** — liegt still. HTTP 403, CloudFront-Ländersperre
+   vom GitHub-Runner aus. Keine Umgehung bauen, das ist eine regulatorische
+   Zugangskontrolle. Mögliche Wege: EU-VPS oder Runner auf Tiams Laptop.
+4. **Long-Seite** — seit November praktisch ungetestet (2 Long im November,
+   0 im Dezember), weil der Markt fiel. Wenn er dreht, fehlen Vergleichsdaten.
+
+## 8. Die Selbstjustierung läuft bereits
+
+`auto_tune.js` ist **aktiv und läuft in jedem Durchlauf**, nicht erst ab 200
+Trades. Sie ändert nur dann etwas, wenn der Unterschied über
+`MIN_UNTERSCHIED_R = 0.20` liegt. Letzte tatsächliche Änderung: 10.09.2026
+(`MAX_TP1_ADR_MULT` 0,75 -> 0,8). Seither hat sie nichts gefunden, das groß
+genug war — das ist beabsichtigtes Verhalten, kein Defekt.
+
+Sie justiert **Zahlenwerte innerhalb harter Grenzen**. Sie schreibt keinen
+eigenen Code und darf das auch nicht.
