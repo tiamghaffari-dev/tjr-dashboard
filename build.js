@@ -467,6 +467,10 @@ async function analyzeAsset(asset) {
     console.error(`Daily-Bias-Abruf fehlgeschlagen fuer ${asset.name} (Regel R9 bleibt "unbekannt"):`, e.message || e);
   }
   return {
+    // m1Full/korreliertFull nur fuers Archiv (13.12.2026) - die Signal-Logik
+    // bekommt dieselben Reihen weiter direkt als Argument, nichts aendert sich
+    // am Handeln. Siehe kerzen_archiv.js.
+    m1Full: df1m, korreliertFull: correlatedLtf,
     sig, ann, ltf: ltf.slice(-CHART_HISTORY_CANDLES), ltfFull: ltf, weeklyTrend, dailyBias,
     chartDaily: dailyCandlesOut, chartWeekly: weeklyCandlesOut,
     // Tiam, 2026-07-14: "die KI kann auch manchmal selber denken und schauen ob
@@ -1490,6 +1494,8 @@ async function main() {
 
   const assets = [];
   const ltfFullBySymbol = {};
+  const m1FullBySymbol = {};        // 1min-Kerzen, nur fuers Archiv
+  const korreliertFullBySymbol = {}; // ^NDX u.ae., nur fuers Archiv
   for (const asset of ASSETS) {
     try {
       // ACHTUNG: Diese Stelle packt das Ergebnis von analyzeAsset() NEU zusammen
@@ -1500,7 +1506,7 @@ async function main() {
       // der Insider-Seite. Beide Male war die Quelle richtig und das Umpacken
       // hat das Feld verschluckt.)
       const {
-        sig, ann, ltf, ltfFull, weeklyTrend, dailyBias, htfRecent,
+        sig, ann, ltf, ltfFull, m1Full, korreliertFull, weeklyTrend, dailyBias, htfRecent,
         chartDaily, chartWeekly,
       } = await analyzeAsset(asset);
       assets.push({
@@ -1508,6 +1514,8 @@ async function main() {
         chartDaily, chartWeekly,
       });
       ltfFullBySymbol[asset.symbol] = ltfFull;
+      m1FullBySymbol[asset.symbol] = m1Full || [];
+      korreliertFullBySymbol[asset.symbol] = korreliertFull || [];
       console.log(`OK   ${asset.name}: bias=${sig.bias} signal=${sig.signal}`);
     } catch (e) {
       assets.push({
@@ -1580,6 +1588,47 @@ async function main() {
     fs.mkdirSync(path.dirname(BACKFILL_MARKE), { recursive: true });
     fs.writeFileSync(BACKFILL_MARKE, new Date().toISOString() + "\n", "utf8");
     console.log(`Nachladung abgeschlossen: ${summe} Kerzen ergaenzt.`);
+  }
+
+  // EINMALIGE NACHLADUNG 1min + SMT-Vergleichsindex (13.12.2026).
+  // Anlass: Muse hat nachgewiesen, dass sich die Live-Engine aus dem bisherigen
+  // 5min-Archiv nicht nachrechnen laesst - es fehlt die 1min-Bestaetigungsstufe
+  // (engine.js find1minConfirmation) und beim ^GSPC der ^NDX fuer die
+  // SMT-Pruefung. Ab jetzt wird beides laufend mitgeschrieben; diese Nachladung
+  // holt einmalig, so weit Yahoo zurueckreicht.
+  // Fenster: 1min nur ~7 Tage (noch knapper als die 60 Tage bei 5min),
+  // ^NDX als 5min-Reihe die vollen 60.
+  const BACKFILL_M1_MARKE = path.join(__dirname, "daten", ".nachladung_1min_erledigt");
+  if (!fs.existsSync(BACKFILL_M1_MARKE)) {
+    console.log("Einmalige Nachladung 1min (7 Tage) + SMT-Vergleichsindex (60 Tage) laeuft ...");
+    let summeM1 = 0;
+    for (const asset of ASSETS) {
+      try {
+        const yahooSymbol = YAHOO_SYMBOL_MAP[asset.symbol];
+        if (!yahooSymbol) continue;
+        const roh = await fetchYahooChart(yahooSymbol, "1m", 7);
+        const kerzen = loadCandles(roh);
+        const a = archiviere(__dirname, asset.symbol, kerzen, "1min");
+        summeM1 += a.neu;
+        console.log(`  nachgeladen ${asset.symbol} 1min: ${kerzen.length} Kerzen, davon ${a.neu} neu`);
+      } catch (e) {
+        console.error(`  1min-Nachladung fehlgeschlagen fuer ${asset.symbol} (wird uebersprungen):`, e.message || e);
+      }
+    }
+    for (const [assetSymbol, korSymbol] of Object.entries(SMT_CORRELATED_YAHOO_SYMBOL)) {
+      try {
+        const roh = await fetchYahooChart(korSymbol, "5m", 60);
+        const kerzen = loadCandles(roh);
+        const a = archiviere(__dirname, korSymbol, kerzen);
+        summeM1 += a.neu;
+        console.log(`  nachgeladen ${korSymbol} 5min (Vergleich fuer ${assetSymbol}): ${kerzen.length} Kerzen, davon ${a.neu} neu`);
+      } catch (e) {
+        console.error(`  Nachladung fehlgeschlagen fuer ${korSymbol} (wird uebersprungen):`, e.message || e);
+      }
+    }
+    fs.mkdirSync(path.dirname(BACKFILL_M1_MARKE), { recursive: true });
+    fs.writeFileSync(BACKFILL_M1_MARKE, new Date().toISOString() + "\n", "utf8");
+    console.log(`Nachladung 1min abgeschlossen: ${summeM1} Kerzen ergaenzt.`);
   }
 
   for (const item of assets) {
@@ -1744,6 +1793,29 @@ async function main() {
       } catch (e) {
         console.error(`Kerzen-Archiv fehlgeschlagen fuer ${item.asset.symbol} (wird ignoriert):`, e.message || e);
       }
+      // 1min dazu (13.12.2026): die Engine verlangt nach der 5min-Zone eine
+      // 1min-Bestaetigung. Ohne diese Reihe im Archiv misst ein Rueckwaertstest
+      // eine andere Engine. Die Kerzen liegen ohnehin schon im Speicher.
+      try {
+        const m1 = m1FullBySymbol[item.asset.symbol];
+        if (m1 && m1.length) {
+          const a1 = archiviere(__dirname, item.asset.symbol, m1, "1min");
+          if (a1.neu > 0) console.log(`  Archiv ${item.asset.symbol} 1min: +${a1.neu} Kerzen`);
+        }
+      } catch (e) {
+        console.error(`1min-Archiv fehlgeschlagen fuer ${item.asset.symbol} (wird ignoriert):`, e.message || e);
+      }
+      // Vergleichsindex fuer die SMT-Pruefung (aktuell nur ^GSPC <-> ^NDX).
+      try {
+        const kor = korreliertFullBySymbol[item.asset.symbol];
+        const korSymbol = SMT_CORRELATED_YAHOO_SYMBOL[item.asset.symbol];
+        if (kor && kor.length && korSymbol) {
+          const ak = archiviere(__dirname, korSymbol, kor);
+          if (ak.neu > 0) console.log(`  Archiv ${korSymbol} (SMT-Vergleich): +${ak.neu} Kerzen`);
+        }
+      } catch (e) {
+        console.error(`SMT-Archiv fehlgeschlagen fuer ${item.asset.symbol} (wird ignoriert):`, e.message || e);
+      }
       einmaligeFuellNeuberechnung(signalsLog, item.asset, ltfFullBySymbol[item.asset.symbol]);
       resolveSignals(signalsLog, item.asset, ltfFullBySymbol[item.asset.symbol]);
       // Obduktion direkt nach dem Aufloesen: jeder abgeschlossene Trade dieses
@@ -1848,6 +1920,8 @@ async function main() {
   fs.writeFileSync(STATE_PATH, JSON.stringify(newState, null, 2), "utf8");
   fs.writeFileSync(SIGNALS_LOG_PATH, JSON.stringify(signalsLog, null, 2), "utf8");
   try {
+    const b1 = bestand(__dirname, "1min");
+    if (b1.zeilen) console.log(`Kurshistorie 1min: ${b1.zeilen} Kerzen in ${b1.dateien} Dateien (${b1.von} bis ${b1.bis})`);
     const b = bestand(__dirname);
     console.log(`Kurshistorie im Archiv: ${b.zeilen} Kerzen in ${b.dateien} Dateien (${b.von} bis ${b.bis})`);
   } catch (e) { /* nur Protokoll, nie kritisch */ }

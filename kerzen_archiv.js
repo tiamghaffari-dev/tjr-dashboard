@@ -20,6 +20,24 @@
 // ohnehin im Speicher liegen. Und **keine Aenderung an der Handelslogik** -
 // das Modul liest nur mit, siehe Ruhephase.
 //
+// ERWEITERT 13.12.2026 - Anlass: Muse (Tiams zweiter Agent) hat geprueft, ob
+// sich die Live-Engine aus dem Archiv nachrechnen laesst. Ergebnis: nein, nur
+// 56 von 148 Episoden (37,8 %) waren reproduzierbar. Ursache ist, dass hier
+// bisher NUR 5min lag - die Engine verlangt aber nach der 5min-Zone noch eine
+// 1min-Bestaetigung (engine.js find1minConfirmation), und beim ^GSPC zusaetzlich
+// den Vergleichsindex ^NDX fuer die SMT-Pruefung. Ohne beides misst ein
+// Rueckwaertstest eine ANDERE Engine als die, die live laeuft: engine.js faellt
+// ohne m1-Daten sauber auf "Preis ist in der Zone" zurueck.
+//
+// Deshalb archiviert dieses Modul jetzt mehrere Zeitrahmen, je einen Ordner:
+//   daten/5min/   5-Minuten-Kerzen der sechs Werte  (wie bisher)
+//   daten/1min/   1-Minuten-Kerzen der sechs Werte  (NEU)
+//   daten/5min/_NDX_*.csv  Vergleichsindex fuer die SMT-Pruefung  (NEU)
+//
+// Dringlichkeit: Yahoo gibt 1min-Kerzen nur rund 7 Tage rueckwirkend her, noch
+// knapper als die 60 Tage bei 5min. Eine Woche ohne Archivierung ist eine
+// Woche, die nie wiederkommt.
+//
 // Format: eine CSV je Asset und Monat, `daten/5min/BTCUSD_2026-09.csv`.
 // CSV statt JSON, weil es etwa halb so gross ist und git es zeilenweise
 // vergleichen kann - bei taeglich wachsenden Dateien macht das den Unterschied
@@ -43,6 +61,25 @@ function zeileAus(k) {
   return [k.ts, k.open, k.high, k.low, k.close, k.volume || 0].join(",");
 }
 
+/**
+ * Wirft die letzte Kerze weg, weil nur sie noch offen sein kann.
+ *
+ * Begruendung ohne Uhrzeit-Rechnerei: die Reihe kommt aufsteigend. Zu jeder
+ * Kerze ausser der letzten existiert eine spaetere - und eine spaetere Kerze
+ * gibt es nur, wenn die davor abgeschlossen ist. Die letzte dagegen ist fast
+ * immer gerade in Arbeit. Das braucht keinen Vergleich mit "jetzt" und ist
+ * deshalb unabhaengig von der Pseudo-Zeit-Konvention richtig.
+ *
+ * Warum das wichtiger wurde: archiviere() ueberschreibt bestehende Zeitstempel
+ * absichtlich NICHT. Eine halbfertig weggeschriebene Kerze bliebe also fuer
+ * immer halbfertig. Bei 5min war das selten, bei 1min passiert es bei jedem
+ * zweiten Lauf.
+ */
+function nurAbgeschlossene(kerzen) {
+  if (!Array.isArray(kerzen) || kerzen.length < 2) return [];
+  return kerzen.slice(0, -1);
+}
+
 function leseVorhandene(datei) {
   const map = new Map();
   if (!fs.existsSync(datei)) return map;
@@ -58,14 +95,16 @@ function leseVorhandene(datei) {
 // Schreibt die Kerzen eines Assets in die Monatsdateien. Gibt zurueck, wie
 // viele Zeilen NEU dazugekommen sind (0 = alles war schon da, Normalfall bei
 // dicht getakteten Laeufen).
-function archiviere(basisOrdner, symbol, kerzen) {
-  if (!Array.isArray(kerzen) || !kerzen.length) return { neu: 0, dateien: [] };
-  const ordner = path.join(basisOrdner, "daten", "5min");
+function archiviere(basisOrdner, symbol, kerzen, zeitrahmen) {
+  const tf = zeitrahmen || "5min";
+  const fertig = nurAbgeschlossene(kerzen);
+  if (!fertig.length) return { neu: 0, dateien: [] };
+  const ordner = path.join(basisOrdner, "daten", tf);
   fs.mkdirSync(ordner, { recursive: true });
 
   // Kerzen nach Monat buendeln, damit jede Datei nur einmal geschrieben wird
   const nachMonat = new Map();
-  for (const k of kerzen) {
+  for (const k of fertig) {
     if (!k || !Number.isFinite(k.ts)) continue;
     const m = monatsSchluessel(k.ts);
     if (!nachMonat.has(m)) nachMonat.set(m, []);
@@ -95,8 +134,8 @@ function archiviere(basisOrdner, symbol, kerzen) {
 }
 
 // Ueberblick fuer die Protokollausgabe: wie viel Historie liegt schon da?
-function bestand(basisOrdner) {
-  const ordner = path.join(basisOrdner, "daten", "5min");
+function bestand(basisOrdner, zeitrahmen) {
+  const ordner = path.join(basisOrdner, "daten", zeitrahmen || "5min");
   if (!fs.existsSync(ordner)) return { dateien: 0, zeilen: 0, von: null, bis: null };
   let zeilen = 0, von = null, bis = null;
   const dateien = fs.readdirSync(ordner).filter((f) => f.endsWith(".csv"));
@@ -117,5 +156,5 @@ function bestand(basisOrdner) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { archiviere, bestand, monatsSchluessel, zeileAus };
+  module.exports = { archiviere, bestand, monatsSchluessel, zeileAus, nurAbgeschlossene };
 }

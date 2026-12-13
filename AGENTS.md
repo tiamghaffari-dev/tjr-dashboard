@@ -112,6 +112,41 @@ Jahren. Siehe Punkt 7.
 
 ---
 
+## 4b. Was im Archiv liegt (Stand 13.12.2026)
+
+```
+daten/5min/<ASSET>_<JJJJ-MM>.csv   5-Minuten-Kerzen der sechs Werte
+daten/5min/_NDX_<JJJJ-MM>.csv      Vergleichsindex für die SMT-Prüfung
+daten/1min/<ASSET>_<JJJJ-MM>.csv   1-Minuten-Kerzen  (neu am 13.12.2026)
+```
+
+**Warum 1min dazugekommen ist:** Muse hat geprüft, ob sich die Live-Engine aus
+dem Archiv nachrechnen lässt — nur 56 von 148 Episoden (37,8 %) waren
+reproduzierbar. Ursache: `engine.js` verlangt nach der 5min-Zone noch eine
+1min-Bestätigung (`find1minConfirmation`, aufgerufen in Zeile 978) und fällt
+ohne m1-Daten auf „Preis ist in der Zone" zurück. Ein Backtest nur aus 5min
+misst damit eine **andere** Engine als die laufende.
+
+**Wichtige Folge:** Die 136 bestehenden Trades bleiben nicht rekonstruierbar.
+Die 1min-Ebene wurde nie gespeichert und Yahoo gibt nur ~7 Tage her. Das
+Archiv baut einen *künftigen* Datensatz auf — es beantwortet die Vorteilsfrage
+nicht rückwirkend.
+
+**Nur abgeschlossene Kerzen.** `nurAbgeschlossene()` wirft die letzte Kerze
+jeder Reihe weg: zu jeder anderen existiert eine spätere, und die gibt es nur,
+wenn die davor abgeschlossen ist. Braucht keinen Vergleich mit „jetzt" und ist
+deshalb unabhängig von der Pseudo-Zeit richtig. Nötig, weil `archiviere()`
+bestehende Zeitstempel absichtlich nicht überschreibt — eine halbfertig
+geschriebene Kerze bliebe sonst für immer halbfertig.
+
+**Offen: Datenmenge.** 1min ist der fünffache Durchsatz. Das 5min-Archiv hat
+20 MB bei 245.000 Zeilen für ein halbes Jahr; 1min kommt laufend auf etwa
+15–17 MB im Monat, und git behält jede Version. Abgeschlossene Monate sollten
+irgendwann gezippt werden. Noch nicht umgesetzt, wird ab etwa Mitte 2027
+relevant.
+
+---
+
 ## 5. Pushen ohne sich gegenseitig zu überschreiben
 
 Der `tjr-bot` committet **alle 5 Minuten, fünf Stunden am Stück**. Wer direkt
@@ -152,7 +187,9 @@ In GitHub Actions liegen `BYBIT_DEMO_KEY` und `BYBIT_DEMO_SECRET`.
 
 Offen und von Tiam noch nicht entschieden:
 
-1. **Backtest gegen das Kerzenarchiv** — der eigentliche Hebel, siehe Punkt 3.
+1. **Backtest gegen das Kerzenarchiv** — erst sinnvoll, sobald genug 1min-
+   Historie beisammen ist (seit 13.12.2026 wird mitgeschrieben, siehe 4b).
+   Vorher misst er eine andere Engine.
 2. **`tp1HitTs`-Doppelumrechnung** (Punkt 4). Bei 18 von 21 TP1-Trades wurden
    beide Hälften am TP1 geschlossen, obwohl `rr2` gesetzt war. Vor dem Fix
    sollten die 21 Trades gegen das Archiv nachgespielt werden.
