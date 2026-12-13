@@ -468,6 +468,11 @@ async function analyzeAsset(asset) {
   }
   return {
     sig, ann, ltf: ltf.slice(-CHART_HISTORY_CANDLES), ltfFull: ltf, weeklyTrend, dailyBias,
+    // Nur zum Mitschreiben ins Kerzen-Archiv (siehe kerzen_archiv.js):
+    // die ohnehin geholten 1min-Kerzen und die SMT-Vergleichskerzen (^NDX).
+    // Kein Einfluss auf Signal oder Regeln - die sind oben schon fertig.
+    df1m, correlatedLtf,
+    correlatedSymbol: SMT_CORRELATED_YAHOO_SYMBOL[asset.symbol] || null,
     chartDaily: dailyCandlesOut, chartWeekly: weeklyCandlesOut,
     // Tiam, 2026-07-14: "die KI kann auch manchmal selber denken und schauen ob
     // es vllt doch ein entry gibt [...] da es ja auch auf dem gesamten Markt
@@ -1490,6 +1495,10 @@ async function main() {
 
   const assets = [];
   const ltfFullBySymbol = {};
+  // Nur fuers Kerzen-Archiv (Mitschreiben, keine Logik): 1min-Kerzen je Asset
+  // und die SMT-Vergleichskerzen (^NDX) samt ihrem Symbol.
+  const archiv1mBySymbol = {};
+  const archivCorrelatedBySymbol = {};
   for (const asset of ASSETS) {
     try {
       // ACHTUNG: Diese Stelle packt das Ergebnis von analyzeAsset() NEU zusammen
@@ -1501,13 +1510,17 @@ async function main() {
       // hat das Feld verschluckt.)
       const {
         sig, ann, ltf, ltfFull, weeklyTrend, dailyBias, htfRecent,
-        chartDaily, chartWeekly,
+        chartDaily, chartWeekly, df1m, correlatedLtf, correlatedSymbol,
       } = await analyzeAsset(asset);
       assets.push({
         asset, sig, ann, ltf, error: null, aiNote: null, weeklyTrend, dailyBias, htfRecent,
         chartDaily, chartWeekly,
       });
       ltfFullBySymbol[asset.symbol] = ltfFull;
+      archiv1mBySymbol[asset.symbol] = df1m;
+      if (correlatedSymbol && correlatedLtf && correlatedLtf.length) {
+        archivCorrelatedBySymbol[correlatedSymbol] = correlatedLtf;
+      }
       console.log(`OK   ${asset.name}: bias=${sig.bias} signal=${sig.signal}`);
     } catch (e) {
       assets.push({
@@ -1570,7 +1583,8 @@ async function main() {
         if (!yahooSymbol) continue;
         const roh = await fetchYahooChart(yahooSymbol, "5m", 60);
         const kerzen = loadCandles(roh);
-        const a = archiviere(__dirname, asset.symbol, kerzen);
+        const a = archiviere(__dirname, asset.symbol, kerzen, "5min",
+          parseTs(etPseudoDateStr(Date.now())));
         summe += a.neu;
         console.log(`  nachgeladen ${asset.symbol}: ${kerzen.length} Kerzen, davon ${a.neu} neu`);
       } catch (e) {
@@ -1580,6 +1594,56 @@ async function main() {
     fs.mkdirSync(path.dirname(BACKFILL_MARKE), { recursive: true });
     fs.writeFileSync(BACKFILL_MARKE, new Date().toISOString() + "\n", "utf8");
     console.log(`Nachladung abgeschlossen: ${summe} Kerzen ergaenzt.`);
+  }
+
+  // EINMALIGE NACHLADUNG fuer das 1min- und ^NDX-Archiv (Freigabe von Tiam,
+  // 2026-12-13, nach fehlgeschlagenem Reproduktions-Test: ohne 1min-
+  // Bestaetigung ist die Live-Engine nicht nachspielbar). Yahoo gibt
+  // 1-Minuten-Kerzen nur ca. 7 Tage rueckwirkend her, 5-Minuten-Kerzen
+  // 60 Tage - was jetzt nicht geholt wird, ist weg. Reines Mitschreiben:
+  // keine Aenderung an Signal, Regeln, Parametern oder Auto-Tune, und ein
+  // Fehler hier kippt den Lauf nicht. Die Marke wird nur geschrieben, wenn
+  // alles geklappt hat; sonst versucht es der naechste Lauf erneut (das
+  // Archivieren ist idempotent, vorhandene Zeitstempel bleiben stehen).
+  const BACKFILL_1MIN_MARKE = path.join(__dirname, "daten", ".nachladung_1min_ndx_erledigt");
+  if (!fs.existsSync(BACKFILL_1MIN_MARKE)) {
+    console.log("Einmalige Nachladung 1min (ca. 7 Tage) und ^NDX (60 Tage) laeuft ...");
+    let summe = 0;
+    let fehler = 0;
+    const abgeschlossenBis = parseTs(etPseudoDateStr(Date.now()));
+    for (const asset of ASSETS) {
+      try {
+        const yahooSymbol = YAHOO_SYMBOL_MAP[asset.symbol];
+        if (!yahooSymbol) continue;
+        const roh = await fetchYahooChart(yahooSymbol, "1m", 7);
+        const kerzen = loadCandles(roh);
+        const a = archiviere(__dirname, asset.symbol, kerzen, "1min", abgeschlossenBis);
+        summe += a.neu;
+        console.log(`  nachgeladen 1min ${asset.symbol}: ${kerzen.length} Kerzen, davon ${a.neu} neu`);
+      } catch (e) {
+        fehler++;
+        console.error(`  1min-Nachladung fehlgeschlagen fuer ${asset.symbol} (wird uebersprungen):`, e.message || e);
+      }
+    }
+    for (const correlatedSymbol of Object.values(SMT_CORRELATED_YAHOO_SYMBOL)) {
+      try {
+        const roh = await fetchYahooChart(correlatedSymbol, "5m", 60);
+        const kerzen = loadCandles(roh);
+        const a = archiviere(__dirname, correlatedSymbol, kerzen, "5min", abgeschlossenBis);
+        summe += a.neu;
+        console.log(`  nachgeladen ${correlatedSymbol}: ${kerzen.length} Kerzen, davon ${a.neu} neu`);
+      } catch (e) {
+        fehler++;
+        console.error(`  Nachladung fehlgeschlagen fuer ${correlatedSymbol} (wird uebersprungen):`, e.message || e);
+      }
+    }
+    if (fehler === 0) {
+      fs.mkdirSync(path.dirname(BACKFILL_1MIN_MARKE), { recursive: true });
+      fs.writeFileSync(BACKFILL_1MIN_MARKE, new Date().toISOString() + "\n", "utf8");
+      console.log(`1min/^NDX-Nachladung abgeschlossen: ${summe} Kerzen ergaenzt.`);
+    } else {
+      console.error(`1min/^NDX-Nachladung unvollstaendig (${fehler} Fehler) - naechster Lauf versucht es erneut.`);
+    }
   }
 
   for (const item of assets) {
@@ -1734,13 +1798,29 @@ async function main() {
     }
     if (ltfFullBySymbol[item.asset.symbol]) {
       // Kurshistorie mitschreiben, bevor irgendetwas anderes passiert. Nutzt
-      // die ohnehin geholten 5min-Kerzen - keine zusaetzliche Netzabfrage.
-      // Hintergrund: Yahoo liefert 5min nur 60 Tage rueckwirkend, alles
-      // Aeltere ist unwiederbringlich weg (siehe kerzen_archiv.js).
+      // die ohnehin geholten Kerzen - keine zusaetzliche Netzabfrage.
+      // Hintergrund: Yahoo liefert 5min nur 60 Tage und 1min nur ca. 7 Tage
+      // rueckwirkend, alles Aeltere ist unwiederbringlich weg (siehe
+      // kerzen_archiv.js). Seit 2026-12-13 werden auch die 1min-Kerzen und
+      // die ^NDX-Vergleichskerzen mitgeschrieben, weil die Live-Engine ihre
+      // Einstiege mit der 1min-Bestaetigung erzeugt und ohne sie nicht
+      // nachspielbar ist. Nur abgeschlossene Kerzen (abgeschlossenBis in
+      // Pseudo-Zeit, gleiche Domain wie die Kerzen-Zeitstempel).
       // Ein Fehler hier darf den Lauf niemals kippen - reines Mitschreiben.
       try {
-        const a = archiviere(__dirname, item.asset.symbol, ltfFullBySymbol[item.asset.symbol]);
+        const abgeschlossenBis = parseTs(etPseudoDateStr(Date.now()));
+        const a = archiviere(__dirname, item.asset.symbol, ltfFullBySymbol[item.asset.symbol],
+          "5min", abgeschlossenBis);
         if (a.neu > 0) console.log(`  Archiv ${item.asset.symbol}: +${a.neu} Kerzen (${a.dateien.join(", ")})`);
+        const a1 = archiviere(__dirname, item.asset.symbol, archiv1mBySymbol[item.asset.symbol],
+          "1min", abgeschlossenBis);
+        if (a1.neu > 0) console.log(`  Archiv 1min ${item.asset.symbol}: +${a1.neu} Kerzen (${a1.dateien.join(", ")})`);
+        const correlatedSymbol = SMT_CORRELATED_YAHOO_SYMBOL[item.asset.symbol];
+        if (correlatedSymbol && archivCorrelatedBySymbol[correlatedSymbol]) {
+          const aNdx = archiviere(__dirname, correlatedSymbol,
+            archivCorrelatedBySymbol[correlatedSymbol], "5min", abgeschlossenBis);
+          if (aNdx.neu > 0) console.log(`  Archiv ${correlatedSymbol}: +${aNdx.neu} Kerzen (${aNdx.dateien.join(", ")})`);
+        }
       } catch (e) {
         console.error(`Kerzen-Archiv fehlgeschlagen fuer ${item.asset.symbol} (wird ignoriert):`, e.message || e);
       }
@@ -1850,6 +1930,8 @@ async function main() {
   try {
     const b = bestand(__dirname);
     console.log(`Kurshistorie im Archiv: ${b.zeilen} Kerzen in ${b.dateien} Dateien (${b.von} bis ${b.bis})`);
+    const b1 = bestand(__dirname, "1min");
+    console.log(`1min-Archiv: ${b1.zeilen} Kerzen in ${b1.dateien} Dateien (${b1.von} bis ${b1.bis})`);
   } catch (e) { /* nur Protokoll, nie kritisch */ }
 
   // Selbstjustierung ganz am Ende: erst jetzt sind die Trades dieses Laufs

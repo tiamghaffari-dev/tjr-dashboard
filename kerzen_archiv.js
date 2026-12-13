@@ -20,6 +20,15 @@
 // ohnehin im Speicher liegen. Und **keine Aenderung an der Handelslogik** -
 // das Modul liest nur mit, siehe Ruhephase.
 //
+// Seit 2026-12-13 (Freigabe von Tiam, nach fehlgeschlagenem
+// Reproduktions-Test) werden zusaetzlich die ohnehin geholten
+// 1-Minuten-Kerzen aller Assets (`daten/1min/`) und die ^NDX-5-Minuten-Kerzen
+// fuer die SMT-Pruefung beim S&P 500 (`daten/5min/_NDX_YYYY-MM.csv`)
+// mitgeschrieben. Yahoo gibt 1min nur ca. 7 Tage rueckwirkend her; ohne
+// Archiv ist jeder Tag fuer einen spaeteren ehrlichen Backtest weg, weil die
+// Live-Engine ihre Einstiege mit der 1min-Bestaetigung erzeugt. Reines
+// Mitschreiben, keine Aenderung an Signal, Regeln oder Auto-Tune.
+//
 // Format: eine CSV je Asset und Monat, `daten/5min/BTCUSD_2026-09.csv`.
 // CSV statt JSON, weil es etwa halb so gross ist und git es zeilenweise
 // vergleichen kann - bei taeglich wachsenden Dateien macht das den Unterschied
@@ -33,6 +42,11 @@ const fs = require("fs");
 const path = require("path");
 
 const KOPF = "ts,open,high,low,close,volume";
+
+// Erlaubte Intervalle und ihre Laenge in Millisekunden. Die Laenge wird
+// gebraucht, um nur ABGESCHLOSSENE Kerzen zu archivieren und Zwischenstaende
+// ausserhalb des Rasters zu verwerfen (siehe archiviere()).
+const INTERVALL_MS = { "1min": 60000, "5min": 300000 };
 
 function monatsSchluessel(ts) {
   return new Date(ts).toISOString().slice(0, 7);   // 2026-09
@@ -58,15 +72,35 @@ function leseVorhandene(datei) {
 // Schreibt die Kerzen eines Assets in die Monatsdateien. Gibt zurueck, wie
 // viele Zeilen NEU dazugekommen sind (0 = alles war schon da, Normalfall bei
 // dicht getakteten Laeufen).
-function archiviere(basisOrdner, symbol, kerzen) {
+//
+// intervall: "5min" (Standard, bisheriges Verhalten) oder "1min"; Zielordner
+// ist daten/<intervall>/, Format und Pseudo-Zeit bleiben gleich.
+//
+// abgeschlossenBis: Pseudo-Zeitstempel (gleiche Domain wie k.ts), bis zu dem
+// Kerzen als abgeschlossen gelten. Archiviert wird nur, was auf dem Raster
+// liegt (ts ist ein Vielfaches der Intervall-Laenge) UND dessen Kerzenschluss
+// (ts + Intervall) nicht nach abgeschlossenBis liegt. Grund: Vorhandene
+// Zeitstempel werden unten nie ueberschrieben - eine noch laufende Kerze
+// wuerde sonst mit ihrer ersten, unfertigen Fassung fuer immer stehen
+// bleiben, und Zwischenstaende ausserhalb des Rasters (im 5min-Archiv
+// gemessen: 13 % Zusatzzeilen) wuerden Kerzen vervielfachen. Weil jeder Lauf
+// mehrere Tage rueckwirkend holt und alle paar Minuten laeuft, geht durch
+// das Warten auf den Kerzenschluss nichts verloren. Ohne abgeschlossenBis
+// (null) wird nur das Raster geprueft.
+function archiviere(basisOrdner, symbol, kerzen, intervall, abgeschlossenBis) {
+  const iv = intervall || "5min";
+  const ivMs = INTERVALL_MS[iv];
+  if (!ivMs) throw new Error(`kerzen_archiv: unbekanntes Intervall "${iv}"`);
   if (!Array.isArray(kerzen) || !kerzen.length) return { neu: 0, dateien: [] };
-  const ordner = path.join(basisOrdner, "daten", "5min");
+  const ordner = path.join(basisOrdner, "daten", iv);
   fs.mkdirSync(ordner, { recursive: true });
 
   // Kerzen nach Monat buendeln, damit jede Datei nur einmal geschrieben wird
   const nachMonat = new Map();
   for (const k of kerzen) {
     if (!k || !Number.isFinite(k.ts)) continue;
+    if (k.ts % ivMs !== 0) continue;   // Zwischenstand ausserhalb des Rasters
+    if (Number.isFinite(abgeschlossenBis) && k.ts + ivMs > abgeschlossenBis) continue;
     const m = monatsSchluessel(k.ts);
     if (!nachMonat.has(m)) nachMonat.set(m, []);
     nachMonat.get(m).push(k);
@@ -95,8 +129,10 @@ function archiviere(basisOrdner, symbol, kerzen) {
 }
 
 // Ueberblick fuer die Protokollausgabe: wie viel Historie liegt schon da?
-function bestand(basisOrdner) {
-  const ordner = path.join(basisOrdner, "daten", "5min");
+function bestand(basisOrdner, intervall) {
+  const iv = intervall || "5min";
+  if (!INTERVALL_MS[iv]) throw new Error(`kerzen_archiv: unbekanntes Intervall "${iv}"`);
+  const ordner = path.join(basisOrdner, "daten", iv);
   if (!fs.existsSync(ordner)) return { dateien: 0, zeilen: 0, von: null, bis: null };
   let zeilen = 0, von = null, bis = null;
   const dateien = fs.readdirSync(ordner).filter((f) => f.endsWith(".csv"));
@@ -117,5 +153,5 @@ function bestand(basisOrdner) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { archiviere, bestand, monatsSchluessel, zeileAus };
+  module.exports = { archiviere, bestand, monatsSchluessel, zeileAus, INTERVALL_MS };
 }
