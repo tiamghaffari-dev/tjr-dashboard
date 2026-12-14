@@ -178569,8 +178569,8 @@
     "target2": 3691.100098,
     "rr2": 2.22,
     "partialExit": true,
-    "trailStop": 3749.279932,
-    "tp1HitTs": null,
+    "trailStop": 3696.5,
+    "tp1HitTs": 1797242700000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -178622,9 +178622,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797243000000,
+    "rMultiple": 1.92,
+    "exitPrice": 3696.5,
+    "postmortem": {
+      "holdHours": 1.3,
+      "mfeR": 2.12,
+      "maeR": -0.19,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.38,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1797256456766",
@@ -178959,8 +178970,8 @@
     "target2": 3691.100098,
     "rr2": 1.85,
     "partialExit": true,
-    "trailStop": 3742.680078,
-    "tp1HitTs": null,
+    "trailStop": 3696.5,
+    "tp1HitTs": 1797242700000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -179012,9 +179023,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797243000000,
+    "rMultiple": 1.55,
+    "exitPrice": 3696.5,
+    "postmortem": {
+      "holdHours": 0.9,
+      "mfeR": 1.75,
+      "maeR": -0.04,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.31,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GCUSD-1797258342158",
@@ -179028,8 +179050,8 @@
     "target2": 3691.100098,
     "rr2": 1.86,
     "partialExit": true,
-    "trailStop": 3742.880029,
-    "tp1HitTs": null,
+    "trailStop": 3696.5,
+    "tp1HitTs": 1797242700000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -179081,9 +179103,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797243000000,
+    "rMultiple": 1.57,
+    "exitPrice": 3696.5,
+    "postmortem": {
+      "holdHours": 0.7,
+      "mfeR": 1.76,
+      "maeR": 0.14,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.31,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1797261167179",
