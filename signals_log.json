@@ -178482,9 +178482,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797296700000,
+    "rMultiple": 2,
+    "exitPrice": 1.283734,
+    "postmortem": {
+      "holdHours": 16.5,
+      "mfeR": 2.04,
+      "maeR": -0.66,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.27,
+      "targetDistAdr": 0.54,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.7R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "GBPUSD-1797256142944",
@@ -178666,8 +178683,8 @@
     "target2": 45638.808594,
     "rr2": 2.72,
     "partialExit": true,
-    "trailStop": 47487.074219,
-    "tp1HitTs": null,
+    "trailStop": 45638.808594,
+    "tp1HitTs": 1797269700000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -178719,9 +178736,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797270000000,
+    "rMultiple": 2.72,
+    "exitPrice": 45638.808594,
+    "postmortem": {
+      "holdHours": 8.8,
+      "mfeR": 2.84,
+      "maeR": -0.54,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.19,
+      "targetDistAdr": 0.51,
+      "findings": [
+        {
+          "area": "Take-Profit",
+          "verdict": "zu konservativ",
+          "text": "Gewonnen bei +2.7R, der Preis lief danach aber noch bis +6.7R weiter. Hier lag deutlich mehr drin."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.5R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Take-Profit: zu konservativ · Entry: zu frueh"
+    }
   },
   {
     "id": "ETHUSD-1797256456766",
@@ -178831,8 +178870,8 @@
     "target2": 45638.808594,
     "rr2": 2.54,
     "partialExit": true,
-    "trailStop": 47395.3125,
-    "tp1HitTs": null,
+    "trailStop": 45638.808594,
+    "tp1HitTs": 1797269700000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -178884,15 +178923,43 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "win",
+    "resolvedTs": 1797270000000,
+    "rMultiple": 2.54,
     "bybit": {
       "ok": false,
       "grund": "Schrittweiten nicht abrufbar",
       "gesendetTs": 1797257410553
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 45638.808594,
+    "postmortem": {
+      "holdHours": 8.5,
+      "mfeR": 2.65,
+      "maeR": -0.72,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.19,
+      "targetDistAdr": 0.48,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.7R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "zu konservativ",
+          "text": "Gewonnen bei +2.5R, der Preis lief danach aber noch bis +6.6R weiter. Hier lag deutlich mehr drin."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.7R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Take-Profit: zu konservativ · Entry: zu frueh"
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "GBPUSD-1797257395919",
@@ -179147,8 +179214,8 @@
     "target2": 1410.339966,
     "rr2": 3.28,
     "partialExit": true,
-    "trailStop": 1473.828003,
-    "tp1HitTs": null,
+    "trailStop": 1410.339966,
+    "tp1HitTs": 1797269400000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -179200,15 +179267,43 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "win",
+    "resolvedTs": 1797269700000,
+    "rMultiple": 3.28,
     "bybit": {
       "ok": false,
       "grund": "Schrittweiten nicht abrufbar",
       "gesendetTs": 1797261177941
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 1410.339966,
+    "postmortem": {
+      "holdHours": 7.4,
+      "mfeR": 4.75,
+      "maeR": -0.97,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.16,
+      "targetDistAdr": 0.52,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -1.0R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "zu konservativ",
+          "text": "Gewonnen bei +3.3R, der Preis lief danach aber noch bis +7.2R weiter. Hier lag deutlich mehr drin."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 1.0R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Take-Profit: zu konservativ · Entry: zu frueh"
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "^GSPC-1797263995189",
@@ -179297,5 +179392,74 @@
       ],
       "summary": "Entry: zu frueh"
     }
+  },
+  {
+    "id": "GCUSD-1797321467165",
+    "asset": "GCUSD",
+    "direction": "SHORT",
+    "entryTs": 1797321467165,
+    "entry": 3732.699951,
+    "stop": 3750.779932,
+    "target": 3705.5,
+    "rr": 1.5,
+    "target2": 3704.5,
+    "rr2": 1.56,
+    "partialExit": true,
+    "trailStop": 3750.779932,
+    "tp1HitTs": null,
+    "bias": "bearish",
+    "sweepType": "buy_side_sweep",
+    "confirmationKind": "iFVG",
+    "zoneKind": "Equilibrium",
+    "rules": {
+      "R1-key-levels": "ok",
+      "R2-session": "verletzt",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "verletzt",
+      "R10-htf-vorrang": "ok",
+      "R11-kein-trade-nach-verlust": "ok",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 5,
+      "bewertbar": 6,
+      "fehlend": [
+        "R9-daily-bias"
+      ]
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bullish",
+    "weeklyBiasAtEntry": "bearish",
+    "zonentiefe": 0.968,
+    "fillTs": 1797303475000,
+    "fuellGeprueft": true,
+    "beobachtung": true,
+    "beobachtungGrund": "ausserhalb-fenster",
+    "signalTf": "15m",
+    "umfeld": {
+      "handelstag": "2026-12-14",
+      "quelle": "live",
+      "vix": 24.61,
+      "vixPerzentil": 90,
+      "schwankung": 32.2,
+      "schwankungStufe": "rauschen",
+      "sektorAllesRauschen": false,
+      "termineHeute": 0
+    },
+    "status": "open",
+    "resolvedTs": null,
+    "rMultiple": null
   }
 ]
