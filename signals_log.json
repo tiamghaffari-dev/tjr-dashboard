@@ -179405,8 +179405,8 @@
     "target2": 3704.5,
     "rr2": 1.56,
     "partialExit": true,
-    "trailStop": 3750.779932,
-    "tp1HitTs": null,
+    "trailStop": 3705.5,
+    "tp1HitTs": 1797324300000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -179458,9 +179458,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797324600000,
+    "rMultiple": 1.5,
+    "exitPrice": 3705.5,
+    "postmortem": {
+      "holdHours": 5.9,
+      "mfeR": 1.65,
+      "maeR": -0.1,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.3,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GCUSD-1797322472311",
@@ -179474,8 +179485,8 @@
     "target2": 3704.5,
     "rr2": 1.34,
     "partialExit": true,
-    "trailStop": 3746.880029,
-    "tp1HitTs": null,
+    "trailStop": 3705.5,
+    "tp1HitTs": 1797324300000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -179527,9 +179538,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797324600000,
+    "rMultiple": 1.29,
+    "exitPrice": 3705.5,
+    "postmortem": {
+      "holdHours": 5.6,
+      "mfeR": 1.43,
+      "maeR": -0.32,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.26,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GCUSD-1797324024220",
@@ -179543,8 +179565,8 @@
     "target2": 3704.5,
     "rr2": 1.22,
     "partialExit": true,
-    "trailStop": 3744.57998,
-    "tp1HitTs": null,
+    "trailStop": 3705.5,
+    "tp1HitTs": 1797324300000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -179596,9 +179618,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797324600000,
+    "rMultiple": 1.16,
+    "exitPrice": 3705.5,
+    "postmortem": {
+      "holdHours": 5.2,
+      "mfeR": 1.31,
+      "maeR": -0.44,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.23,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1797324645427",
@@ -179752,8 +179785,8 @@
     "target2": 3704.5,
     "rr2": 1.06,
     "partialExit": true,
-    "trailStop": 3741.779932,
-    "tp1HitTs": null,
+    "trailStop": 3705.5,
+    "tp1HitTs": 1797324300000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -179805,9 +179838,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797324600000,
+    "rMultiple": 1.01,
+    "exitPrice": 3705.5,
+    "postmortem": {
+      "holdHours": 4.6,
+      "mfeR": 1.15,
+      "maeR": -0.6,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.2,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1797328375761",
@@ -179891,8 +179935,8 @@
     "target2": 3704.5,
     "rr2": 1.27,
     "partialExit": true,
-    "trailStop": 3745.479883,
-    "tp1HitTs": null,
+    "trailStop": 3705.5,
+    "tp1HitTs": 1797324300000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -179944,9 +179988,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797324600000,
+    "rMultiple": 1.21,
+    "exitPrice": 3705.5,
+    "postmortem": {
+      "holdHours": 3.9,
+      "mfeR": 1.36,
+      "maeR": -0.39,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.24,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1797329620863",
@@ -180030,8 +180085,8 @@
     "target2": 3704.5,
     "rr2": 1.29,
     "partialExit": true,
-    "trailStop": 3745.979883,
-    "tp1HitTs": null,
+    "trailStop": 3705.5,
+    "tp1HitTs": 1797324300000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -180083,9 +180138,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797324600000,
+    "rMultiple": 1.24,
+    "exitPrice": 3705.5,
+    "postmortem": {
+      "holdHours": 3.6,
+      "mfeR": 1.38,
+      "maeR": -0.37,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.25,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1797331796976",
@@ -180525,8 +180591,8 @@
     "target2": 3701.800049,
     "rr2": 1.19,
     "partialExit": true,
-    "trailStop": 3741.380029,
-    "tp1HitTs": null,
+    "trailStop": 3704.5,
+    "tp1HitTs": 1797324600000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -180575,6 +180641,92 @@
       "vixPerzentil": 90,
       "schwankung": 32.2,
       "schwankungStufe": "rauschen",
+      "sektorAllesRauschen": false,
+      "termineHeute": 0
+    },
+    "status": "win",
+    "resolvedTs": 1797324900000,
+    "rMultiple": 1.04,
+    "exitPrice": 3704.5,
+    "postmortem": {
+      "holdHours": 1.4,
+      "mfeR": 1.59,
+      "maeR": -0.62,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.21,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
+  },
+  {
+    "id": "BTCUSD-1797357989215",
+    "asset": "BTCUSD",
+    "direction": "SHORT",
+    "entryTs": 1797357989215,
+    "entry": 45482.191406,
+    "stop": 46013.496875,
+    "target": 44368.199219,
+    "rr": 2.1,
+    "target2": 43744.261719,
+    "rr2": 3.27,
+    "partialExit": true,
+    "trailStop": 46013.496875,
+    "tp1HitTs": null,
+    "bias": "bearish",
+    "sweepType": "buy_side_sweep",
+    "confirmationKind": "BOS",
+    "zoneKind": "FVG",
+    "rules": {
+      "R1-key-levels": "ok",
+      "R2-session": "verletzt",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "ok",
+      "R10-htf-vorrang": "ok",
+      "R11-kein-trade-nach-verlust": "verletzt",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 5,
+      "bewertbar": 6,
+      "fehlend": [
+        "R11-kein-trade-nach-verlust"
+      ]
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bearish",
+    "weeklyBiasAtEntry": "bearish",
+    "zonentiefe": 0.21,
+    "fillTs": 1797339999000,
+    "fuellGeprueft": true,
+    "beobachtung": true,
+    "beobachtungGrund": "ausserhalb-fenster",
+    "signalTf": "15m",
+    "umfeld": {
+      "handelstag": "2026-12-15",
+      "quelle": "live",
+      "vix": 25.4,
+      "vixPerzentil": 91,
+      "schwankung": 82.7,
+      "schwankungStufe": "hoch",
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
