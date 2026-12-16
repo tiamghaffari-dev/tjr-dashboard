@@ -183044,8 +183044,8 @@
     "target2": 43744.261719,
     "rr2": 2.34,
     "partialExit": true,
-    "trailStop": 45519.235156,
-    "tp1HitTs": null,
+    "trailStop": 44281.050781,
+    "tp1HitTs": 1797384879000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -183095,7 +183095,7 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
