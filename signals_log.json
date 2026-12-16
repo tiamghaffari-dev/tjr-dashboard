@@ -179699,9 +179699,26 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797386700000,
+    "rMultiple": 1.75,
+    "exitPrice": 1.279441,
+    "postmortem": {
+      "holdHours": 22.2,
+      "mfeR": 1.77,
+      "maeR": -0.85,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.38,
+      "targetDistAdr": 0.66,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.8R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        }
+      ],
+      "summary": "Stop-Loss: knapp"
+    }
   },
   {
     "id": "GBPUSD-1797325887880",
@@ -180258,9 +180275,26 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797386700000,
+    "rMultiple": 1.72,
+    "exitPrice": 1.279392,
+    "postmortem": {
+      "holdHours": 20.2,
+      "mfeR": 1.72,
+      "maeR": -0.85,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.38,
+      "targetDistAdr": 0.66,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.9R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        }
+      ],
+      "summary": "Stop-Loss: knapp"
+    }
   },
   {
     "id": "BTCUSD-1797334285531",
@@ -183129,8 +183163,8 @@
     "target2": 1370.02002,
     "rr2": 1.8,
     "partialExit": true,
-    "trailStop": 1422.834009,
-    "tp1HitTs": null,
+    "trailStop": 1381.599976,
+    "tp1HitTs": 1797386700000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -183180,9 +183214,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797387000000,
+    "rMultiple": 1.19,
+    "exitPrice": 1381.599976,
+    "postmortem": {
+      "holdHours": 1.3,
+      "mfeR": 1.22,
+      "maeR": -0.15,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.24,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1797404767538",
