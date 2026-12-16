@@ -120,9 +120,35 @@ jobs:
           DURCHLAEUFE=58
           git config user.name "tjr-bot"
           git config user.email "actions@github.com"
+          # Zaehlt aufeinanderfolgende Durchlaeufe ohne erfolgreichen Push.
+          # Siehe Waechter 2 weiter unten.
+          PUSH_FEHLER=0
 
           for i in $(seq 1 $DURCHLAEUFE); do
             echo "::group::Durchlauf $i von $DURCHLAEUFE"
+
+            # ================================================================
+            # WAECHTER 1 - festhaengendes Rebase erkennen (16.12.2026)
+            # ================================================================
+            # Vorfall: Lauf 49524335677 vom 15.12. ist in DURCHLAUF 1 in einen
+            # Rebase-Konflikt gelaufen (daten/1min/*.csv), stand danach mit
+            # abgetrenntem HEAD da und hat 6,9 Stunden lang alle 58 Durchlaeufe
+            # abgearbeitet, ohne irgendetwas zu speichern - und sich am Ende
+            # als "success" gemeldet. Weil die Concurrency-Gruppe mit
+            # cancel-in-progress: false arbeitet, hat er dabei jeden geplanten
+            # Lauf hinter sich blockiert. Das waren die stundenlangen Luecken.
+            #
+            # Ursache war, dass der Rueckgabewert von `git pull --rebase` nie
+            # geprueft wurde. Bei einem Konflikt haelt git mitten im Rebase an,
+            # und dieser Zustand IST ein abgetrennter HEAD: danach scheitert
+            # jeder Push mit "You are not currently on a branch", waehrend
+            # add und commit weiter klaglos funktionieren.
+            if ! git symbolic-ref -q HEAD >/dev/null; then
+              echo "Abgetrennter HEAD erkannt - raeume auf."
+              git rebase --abort 2>/dev/null || true
+              git fetch -q origin main
+              git checkout -f -B main origin/main
+            fi
 
             node build.js
 
@@ -134,21 +160,68 @@ jobs:
             # September tuning.json wochenlang verloren. Beim Hinzufuegen einer
             # Ausgabedatei IMMER auch diese Zeile ergaenzen.
             git add docs/index.html docs/chart.html docs/history.html docs/tjr_methode.html state.json signals_log.json session_log.json tuning.json
-            # daten/ = selbst aufgebaute 5min-Kurshistorie (kerzen_archiv.js).
+            # daten/ = selbst aufgebautes Kursarchiv (kerzen_archiv.js).
             # Als if-Block, weil der Ordner beim allerersten Lauf fehlt.
-            if [ -d daten ]; then git add daten; fi
+            #
+            # NUR STUENDLICH (16.12.2026, jeder 12. Durchlauf): Das Archiv ist
+            # Historie und braucht in git keine 5-Minuten-Aufloesung. Seit die
+            # 1min-Kerzen dazugekommen sind (13.12.), sind es 12 statt 6
+            # Monatsdateien, und archiviere() schreibt jede Datei komplett neu
+            # sortiert - zwei Laeufe an derselben Datei divergieren damit ueber
+            # die ganze Datei statt nur am Ende. Genau diese Dateien standen im
+            # Konflikt, der den Lauf vom 15.12. zerlegt hat. Stuendlich statt
+            # alle fuenf Minuten senkt die Konfliktflaeche etwa um das
+            # Zwoelffache und bremst nebenbei das Repo-Wachstum.
+            # Nicht committete Archivaenderungen sammeln sich bis zum naechsten
+            # Mal an; verloren geht nichts, weil der Abruf weit ueberlappt.
+            if [ -d daten ] && [ $((i % 12)) -eq 1 ]; then git add daten; fi
 
             if git diff --quiet --cached; then
               echo "Nichts geaendert - kein Commit."
             else
               git commit -m "Report aktualisiert: $(date -u +'%Y-%m-%d %H:%M UTC')"
-              # Defensiv: falls doch jemand dazwischen gepusht hat.
-              git pull --rebase --autostash -q
-              if git push -q; then
+
+              # Bis zu drei Versuche. --autostash ist noetig, weil daten/ jetzt
+              # nur stuendlich mitgeht und sonst als unversionierte Aenderung
+              # den Rebase blockieren wuerde.
+              GEPUSHT=0
+              for versuch in 1 2 3; do
+                if git push -q 2>/dev/null; then GEPUSHT=1; break; fi
+                git fetch -q origin main
+                if git rebase --autostash -q origin/main 2>/dev/null; then
+                  continue   # sauber umgesetzt, naechster Push-Versuch
+                fi
+                # Konflikt. Der Bot baut ohnehin jeden Durchlauf alles neu -
+                # den lokalen Stand zu verwerfen kostet hoechstens fuenf
+                # Minuten und ist billiger als ein Lauf, der fuenf Stunden
+                # haengt. Abbrechen statt stehenlassen ist hier der Kern.
+                git rebase --abort 2>/dev/null || true
+                echo "Rebase-Konflikt - verwerfe lokalen Stand, naechster Durchlauf baut neu."
+                git fetch -q origin main
+                git checkout -f -B main origin/main
+                break
+              done
+
+              if [ "$GEPUSHT" = 1 ]; then
                 echo "Gepusht."
+                PUSH_FEHLER=0
               else
-                echo "Push fehlgeschlagen - naechster Durchlauf versucht es erneut."
+                PUSH_FEHLER=$((PUSH_FEHLER + 1))
+                echo "Push fehlgeschlagen ($PUSH_FEHLER in Folge)."
               fi
+            fi
+
+            # ================================================================
+            # WAECHTER 2 - Lauf beenden, wenn er nichts mehr speichern kann
+            # ================================================================
+            # Ohne diesen Ausstieg laeuft ein kaputter Lauf bis zu fuenf
+            # Stunden weiter und blockiert dabei ueber die Concurrency-Gruppe
+            # jeden frischen Lauf. Ein Abbruch mit exit 1 gibt die Gruppe frei,
+            # damit ein neuer Lauf uebernehmen kann - ein frueh beendeter Lauf
+            # ist deutlich besser als ein blockierender.
+            if [ "$PUSH_FEHLER" -ge 3 ]; then
+              echo "::error::Dreimal in Folge kein Push - Lauf wird beendet, damit ein frischer uebernimmt."
+              exit 1
             fi
 
             echo "::endgroup::"
