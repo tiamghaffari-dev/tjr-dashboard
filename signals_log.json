@@ -181254,8 +181254,8 @@
     "target2": 3687.699951,
     "rr2": 2.53,
     "partialExit": true,
-    "trailStop": 3751.57998,
-    "tp1HitTs": null,
+    "trailStop": 3688.600098,
+    "tp1HitTs": 1797391800000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -181307,9 +181307,26 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797391820000,
+    "rMultiple": 2.48,
+    "exitPrice": 3688.600098,
+    "postmortem": {
+      "holdHours": 13.2,
+      "mfeR": 2.52,
+      "maeR": -0.61,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.51,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "XRPUSD-1797362451020",
@@ -181547,8 +181564,8 @@
     "target2": 3687.699951,
     "rr2": 2.52,
     "partialExit": true,
-    "trailStop": 3751.380029,
-    "tp1HitTs": null,
+    "trailStop": 3688.600098,
+    "tp1HitTs": 1797391800000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -181600,9 +181617,26 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797391820000,
+    "rMultiple": 2.47,
+    "exitPrice": 3688.600098,
+    "postmortem": {
+      "holdHours": 12.7,
+      "mfeR": 2.51,
+      "maeR": -0.62,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.51,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "^GSPC-1797364331602",
