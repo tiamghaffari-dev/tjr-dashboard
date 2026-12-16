@@ -184128,5 +184128,78 @@
     "status": "open",
     "resolvedTs": null,
     "rMultiple": null
+  },
+  {
+    "id": "GCUSD-1797432526661",
+    "asset": "GCUSD",
+    "direction": "SHORT",
+    "entryTs": 1797432526661,
+    "entry": 3658,
+    "stop": 3675.67998,
+    "target": 3638.399902,
+    "rr": 1.11,
+    "target2": 3637.199951,
+    "rr2": 1.18,
+    "partialExit": true,
+    "trailStop": 3675.67998,
+    "tp1HitTs": null,
+    "bias": "bearish",
+    "sweepType": "buy_side_sweep",
+    "confirmationKind": "iFVG",
+    "zoneKind": "FVG",
+    "rules": {
+      "R1-key-levels": "ok",
+      "R2-session": "ok",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "ok",
+      "R10-htf-vorrang": "ok",
+      "R11-kein-trade-nach-verlust": "ok",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 6,
+      "bewertbar": 6,
+      "fehlend": []
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bearish",
+    "weeklyBiasAtEntry": "bearish",
+    "zonentiefe": 0.076,
+    "fillTs": 1797414537000,
+    "fuellGeprueft": true,
+    "beobachtung": false,
+    "beobachtungGrund": null,
+    "signalTf": "5m",
+    "umfeld": {
+      "handelstag": "2026-12-15",
+      "quelle": "live",
+      "vix": 24.21,
+      "vixPerzentil": 88,
+      "schwankung": 32.9,
+      "schwankungStufe": "hoch",
+      "sektorAllesRauschen": false,
+      "termineHeute": 0
+    },
+    "status": "open",
+    "resolvedTs": null,
+    "rMultiple": null,
+    "bybit": {
+      "ok": false,
+      "grund": "Asset nicht im Demo-Versuch: GCUSD",
+      "gesendetTs": 1797432537887
+    },
+    "benachrichtigt": true
   }
 ]
