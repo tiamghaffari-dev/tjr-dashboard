@@ -182306,9 +182306,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797376500000,
+    "rMultiple": 1.68,
+    "exitPrice": 1370.02002,
+    "postmortem": {
+      "holdHours": 7.2,
+      "mfeR": 1.45,
+      "maeR": -0.44,
+      "towardTargetPct": 86,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.34,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1797368403176",
@@ -182455,9 +182466,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797376500000,
+    "rMultiple": 1.88,
+    "exitPrice": 1370.02002,
+    "postmortem": {
+      "holdHours": 6.8,
+      "mfeR": 1.65,
+      "maeR": -0.24,
+      "towardTargetPct": 88,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.38,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1797370279958",
@@ -182604,9 +182626,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797376500000,
+    "rMultiple": 1.62,
+    "exitPrice": 1370.02002,
+    "postmortem": {
+      "holdHours": 5.9,
+      "mfeR": 1.4,
+      "maeR": -0.49,
+      "towardTargetPct": 86,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.32,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1797373094947",
@@ -182915,9 +182948,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797376500000,
+    "rMultiple": 1.63,
+    "exitPrice": 1370.02002,
+    "postmortem": {
+      "holdHours": 5.4,
+      "mfeR": 1.41,
+      "maeR": -0.48,
+      "towardTargetPct": 86,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.33,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1797375289474",
