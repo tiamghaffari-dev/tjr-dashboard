@@ -182253,8 +182253,8 @@
     "target2": 1350.900024,
     "rr2": 2.7,
     "partialExit": true,
-    "trailStop": 1420.52395,
-    "tp1HitTs": null,
+    "trailStop": 1370.02002,
+    "tp1HitTs": 1797394500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -182306,7 +182306,7 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -182402,8 +182402,8 @@
     "target2": 1350.900024,
     "rr2": 2.89,
     "partialExit": true,
-    "trailStop": 1424.224023,
-    "tp1HitTs": null,
+    "trailStop": 1370.02002,
+    "tp1HitTs": 1797394500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -182455,7 +182455,7 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -182551,8 +182551,8 @@
     "target2": 1350.900024,
     "rr2": 2.64,
     "partialExit": true,
-    "trailStop": 1419.433984,
-    "tp1HitTs": null,
+    "trailStop": 1370.02002,
+    "tp1HitTs": 1797394500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -182604,7 +182604,7 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -182862,8 +182862,8 @@
     "target2": 1350.900024,
     "rr2": 2.65,
     "partialExit": true,
-    "trailStop": 1419.644067,
-    "tp1HitTs": null,
+    "trailStop": 1370.02002,
+    "tp1HitTs": 1797394500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -182915,7 +182915,7 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -183012,8 +183012,8 @@
     "target2": 43633.179688,
     "rr2": 2.54,
     "partialExit": true,
-    "trailStop": 45512.067188,
-    "tp1HitTs": null,
+    "trailStop": 43744.261719,
+    "tp1HitTs": 1797394500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -183063,9 +183063,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797394800000,
+    "rMultiple": 2.44,
+    "exitPrice": 43633.179688,
+    "postmortem": {
+      "holdHours": 4.3,
+      "mfeR": 2.96,
+      "maeR": -0.35,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.47,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1797397180842",
@@ -183079,8 +183090,8 @@
     "target2": 0.7316,
     "rr2": 1.7,
     "partialExit": true,
-    "trailStop": 0.75576,
-    "tp1HitTs": null,
+    "trailStop": 0.7316,
+    "tp1HitTs": 1797394500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -183130,9 +183141,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797394800000,
+    "rMultiple": 1.7,
+    "exitPrice": 0.7316,
+    "postmortem": {
+      "holdHours": 4.3,
+      "mfeR": 1.89,
+      "maeR": -0.25,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.34,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1797398808514",
@@ -183430,8 +183452,8 @@
     "target2": 0.7316,
     "rr2": 1.22,
     "partialExit": true,
-    "trailStop": 0.75146,
-    "tp1HitTs": null,
+    "trailStop": 0.7316,
+    "tp1HitTs": 1797394500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -183481,9 +183503,20 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797394800000,
+    "rMultiple": 1.22,
+    "exitPrice": 0.7316,
+    "postmortem": {
+      "holdHours": 1.6,
+      "mfeR": 1.41,
+      "maeR": -0.29,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.24,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1797410728953",
@@ -183497,8 +183530,8 @@
     "target2": 0.7316,
     "rr2": 1.19,
     "partialExit": true,
-    "trailStop": 0.75126,
-    "tp1HitTs": null,
+    "trailStop": 0.7316,
+    "tp1HitTs": 1797394500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -183548,14 +183581,26 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "win",
+    "resolvedTs": 1797394800000,
+    "rMultiple": 1.19,
     "bybit": {
       "ok": false,
       "grund": "Schrittweiten nicht abrufbar",
       "gesendetTs": 1797410737913
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 0.7316,
+    "postmortem": {
+      "holdHours": 0.6,
+      "mfeR": 1.38,
+      "maeR": 0.06,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.24,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    },
+    "ergebnisGemeldet": true
   }
 ]
