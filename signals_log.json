@@ -180091,9 +180091,26 @@
       "sektorAllesRauschen": false,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797386442000,
+    "rMultiple": 1.83,
+    "exitPrice": 1.279557,
+    "postmortem": {
+      "holdHours": 20.8,
+      "mfeR": 1.84,
+      "maeR": -0.84,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.36,
+      "targetDistAdr": 0.66,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.8R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        }
+      ],
+      "summary": "Stop-Loss: knapp"
+    }
   },
   {
     "id": "GCUSD-1797329620863",
