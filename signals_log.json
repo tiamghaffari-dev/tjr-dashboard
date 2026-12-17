@@ -192405,8 +192405,8 @@
     "target2": 46425.46875,
     "rr2": 1.24,
     "partialExit": true,
-    "trailStop": 45035.14658,
-    "tp1HitTs": null,
+    "trailStop": 46412.691406,
+    "tp1HitTs": 1797513000000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -192460,9 +192460,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797513300000,
+    "rMultiple": 1.22,
+    "exitPrice": 46412.691406,
+    "postmortem": {
+      "holdHours": 3.1,
+      "mfeR": 1.26,
+      "maeR": -0.96,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.23,
+      "targetDistAdr": 0.29,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -1.0R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 1.0R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "GBPUSD-1797525777083",
