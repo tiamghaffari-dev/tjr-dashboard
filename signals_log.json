@@ -190859,15 +190859,43 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "loss",
+    "resolvedTs": 1797487500000,
+    "rMultiple": -1,
     "bybit": {
       "ok": false,
       "grund": "Schrittweiten nicht abrufbar",
       "gesendetTs": 1797495430823
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 45683.967188,
+    "postmortem": {
+      "holdHours": 2.8,
+      "mfeR": 0.74,
+      "maeR": -1.07,
+      "towardTargetPct": 62,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.24,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -1.0R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "zu weit",
+          "text": "Der Preis lief 62% der Zielstrecke (max +0.7R) und drehte dann. Ein naeheres Teilziel bzw. ein frueherer Teilausstieg haette diesen Trade in einen Gewinn verwandelt."
+        },
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -1.0R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Take-Profit: zu weit · Analyse: These war falsch"
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "ETHUSD-1797495421263",
