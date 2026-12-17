@@ -190773,9 +190773,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1797487570000,
+    "rMultiple": -1,
+    "exitPrice": 1426.104028,
+    "postmortem": {
+      "holdHours": 3.2,
+      "mfeR": 0.41,
+      "maeR": -1.23,
+      "towardTargetPct": 37,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.22,
+      "findings": [
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -1.2R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Analyse: These war falsch"
+    }
   },
   {
     "id": "BTCUSD-1797495421263",
@@ -190917,15 +190934,33 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "loss",
+    "resolvedTs": 1797487570000,
+    "rMultiple": -1,
     "bybit": {
       "ok": false,
       "grund": "Schrittweiten nicht abrufbar",
       "gesendetTs": 1797495431135
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 1426.423975,
+    "postmortem": {
+      "holdHours": 2.8,
+      "mfeR": 0.42,
+      "maeR": -1.21,
+      "towardTargetPct": 38,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.22,
+      "findings": [
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -1.2R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Analyse: These war falsch"
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "GBPUSD-1797495421263",
