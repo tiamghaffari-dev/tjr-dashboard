@@ -188746,9 +188746,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1797486000000,
+    "rMultiple": -1,
+    "exitPrice": 1.279398,
+    "postmortem": {
+      "holdHours": 7.7,
+      "mfeR": 0.48,
+      "maeR": -1.01,
+      "towardTargetPct": 30,
+      "stopDistAdr": 0.35,
+      "targetDistAdr": 0.57,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.9R). Der Stop war nicht das Problem - die Richtung war falsch."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung"
+    }
   },
   {
     "id": "GCUSD-1797476360660",
@@ -189052,9 +189069,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1797486000000,
+    "rMultiple": -1,
+    "exitPrice": 1.279398,
+    "postmortem": {
+      "holdHours": 7.2,
+      "mfeR": 0.62,
+      "maeR": -1.01,
+      "towardTargetPct": 33,
+      "stopDistAdr": 0.32,
+      "targetDistAdr": 0.6,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.9R). Der Stop war nicht das Problem - die Richtung war falsch."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung"
+    }
   },
   {
     "id": "ETHUSD-1797479492358",
@@ -189491,9 +189525,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1797486000000,
+    "rMultiple": -1,
+    "exitPrice": 1.279398,
+    "postmortem": {
+      "holdHours": 5.9,
+      "mfeR": 0.58,
+      "maeR": -1.01,
+      "towardTargetPct": 32,
+      "stopDistAdr": 0.33,
+      "targetDistAdr": 0.59,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.9R). Der Stop war nicht das Problem - die Richtung war falsch."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung"
+    }
   },
   {
     "id": "BTCUSD-1797482956317",
@@ -189838,9 +189889,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1797486000000,
+    "rMultiple": -1,
+    "exitPrice": 1.279398,
+    "postmortem": {
+      "holdHours": 5.2,
+      "mfeR": 0.56,
+      "maeR": -1.01,
+      "towardTargetPct": 32,
+      "stopDistAdr": 0.34,
+      "targetDistAdr": 0.59,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.9R). Der Stop war nicht das Problem - die Richtung war falsch."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung"
+    }
   },
   {
     "id": "GCUSD-1797486380987",
