@@ -190147,5 +190147,230 @@
     "status": "open",
     "resolvedTs": null,
     "rMultiple": null
+  },
+  {
+    "id": "BTCUSD-1797495421263",
+    "asset": "BTCUSD",
+    "direction": "SHORT",
+    "entryTs": 1797495421263,
+    "entry": 45154.960938,
+    "stop": 45683.967188,
+    "target": 44530.101563,
+    "rr": 1.18,
+    "target2": 44530.101563,
+    "rr2": 1.18,
+    "partialExit": true,
+    "trailStop": 45683.967188,
+    "tp1HitTs": null,
+    "bias": "bearish",
+    "sweepType": "buy_side_sweep",
+    "confirmationKind": "BOS",
+    "zoneKind": "FVG",
+    "rules": {
+      "R1-key-levels": "ok",
+      "R2-session": "ok",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "ok",
+      "R10-htf-vorrang": "ok",
+      "R11-kein-trade-nach-verlust": "verletzt",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 5,
+      "bewertbar": 6,
+      "fehlend": [
+        "R11-kein-trade-nach-verlust"
+      ]
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bearish",
+    "weeklyBiasAtEntry": "bearish",
+    "zonentiefe": 0.31,
+    "fillTs": 1797477430000,
+    "fuellGeprueft": true,
+    "beobachtung": false,
+    "beobachtungGrund": null,
+    "signalTf": "5m",
+    "umfeld": {
+      "handelstag": "2026-12-16",
+      "quelle": "live",
+      "vix": 23.77,
+      "vixPerzentil": 86,
+      "schwankung": 83.3,
+      "schwankungStufe": "hoch",
+      "sektorAllesRauschen": true,
+      "termineHeute": 0
+    },
+    "status": "open",
+    "resolvedTs": null,
+    "rMultiple": null,
+    "bybit": {
+      "ok": false,
+      "grund": "Schrittweiten nicht abrufbar",
+      "gesendetTs": 1797495430823
+    },
+    "benachrichtigt": true
+  },
+  {
+    "id": "ETHUSD-1797495421263",
+    "asset": "ETHUSD",
+    "direction": "SHORT",
+    "entryTs": 1797495421263,
+    "entry": 1407.599976,
+    "stop": 1426.423975,
+    "target": 1386.670044,
+    "rr": 1.11,
+    "target2": 1374.579956,
+    "rr2": 1.75,
+    "partialExit": true,
+    "trailStop": 1426.423975,
+    "tp1HitTs": null,
+    "bias": "bearish",
+    "sweepType": "buy_side_sweep",
+    "confirmationKind": "iFVG",
+    "zoneKind": "OrderBlock",
+    "rules": {
+      "R1-key-levels": "ok",
+      "R2-session": "ok",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "ok",
+      "R10-htf-vorrang": "ok",
+      "R11-kein-trade-nach-verlust": "verletzt",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 5,
+      "bewertbar": 6,
+      "fehlend": [
+        "R11-kein-trade-nach-verlust"
+      ]
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bearish",
+    "weeklyBiasAtEntry": "bearish",
+    "zonentiefe": 0.689,
+    "fillTs": 1797477431000,
+    "fuellGeprueft": true,
+    "beobachtung": false,
+    "beobachtungGrund": null,
+    "signalTf": "5m",
+    "umfeld": {
+      "handelstag": "2026-12-16",
+      "quelle": "live",
+      "vix": 23.77,
+      "vixPerzentil": 86,
+      "schwankung": 67.6,
+      "schwankungStufe": "hoch",
+      "sektorAllesRauschen": true,
+      "termineHeute": 0
+    },
+    "status": "open",
+    "resolvedTs": null,
+    "rMultiple": null,
+    "bybit": {
+      "ok": false,
+      "grund": "Schrittweiten nicht abrufbar",
+      "gesendetTs": 1797495431135
+    },
+    "benachrichtigt": true
+  },
+  {
+    "id": "GBPUSD-1797495421263",
+    "asset": "GBPUSD",
+    "direction": "SHORT",
+    "entryTs": 1797495421263,
+    "entry": 1.276764,
+    "stop": 1.279039,
+    "target": 1.27288,
+    "rr": 1.71,
+    "target2": 1.27288,
+    "rr2": 1.71,
+    "partialExit": true,
+    "trailStop": 1.279039,
+    "tp1HitTs": null,
+    "bias": "bearish",
+    "sweepType": "buy_side_sweep",
+    "confirmationKind": "BOS",
+    "zoneKind": "BreakerBlock",
+    "rules": {
+      "R1-key-levels": "ok",
+      "R2-session": "ok",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "ok",
+      "R10-htf-vorrang": "ok",
+      "R11-kein-trade-nach-verlust": "verletzt",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 5,
+      "bewertbar": 6,
+      "fehlend": [
+        "R11-kein-trade-nach-verlust"
+      ]
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bearish",
+    "weeklyBiasAtEntry": "bearish",
+    "zonentiefe": 0.262,
+    "fillTs": 1797477431000,
+    "fuellGeprueft": true,
+    "beobachtung": false,
+    "beobachtungGrund": null,
+    "signalTf": "5m",
+    "umfeld": {
+      "handelstag": "2026-12-16",
+      "quelle": "live",
+      "vix": 23.77,
+      "vixPerzentil": 86,
+      "schwankung": 5.9,
+      "schwankungStufe": "rauschen",
+      "sektorAllesRauschen": true,
+      "termineHeute": 0
+    },
+    "status": "open",
+    "resolvedTs": null,
+    "rMultiple": null,
+    "bybit": {
+      "ok": false,
+      "grund": "Asset nicht im Demo-Versuch: GBPUSD",
+      "gesendetTs": 1797495431275
+    },
+    "benachrichtigt": true
   }
 ]
