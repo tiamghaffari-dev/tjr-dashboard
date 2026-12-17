@@ -191927,8 +191927,8 @@
     "target2": 1.2722,
     "rr2": 1.35,
     "partialExit": true,
-    "trailStop": 1.280772,
-    "tp1HitTs": null,
+    "trailStop": 1.272398,
+    "tp1HitTs": 1797500700000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -191981,9 +191981,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797500866000,
+    "rMultiple": 1.29,
+    "exitPrice": 1.272398,
+    "postmortem": {
+      "holdHours": 1.7,
+      "mfeR": 1.35,
+      "maeR": -0.3,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.5,
+      "targetDistAdr": 0.65,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1797514120522",
