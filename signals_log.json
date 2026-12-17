@@ -191240,8 +191240,8 @@
     "target2": 1.27288,
     "rr2": 2.49,
     "partialExit": true,
-    "trailStop": 1.281002,
-    "tp1HitTs": null,
+    "trailStop": 1.274019,
+    "tp1HitTs": 1797490800000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -191294,9 +191294,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797491022000,
+    "rMultiple": 2.25,
+    "exitPrice": 1.27288,
+    "postmortem": {
+      "holdHours": 1.5,
+      "mfeR": 2.78,
+      "maeR": -0.32,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.32,
+      "targetDistAdr": 0.64,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GCUSD-1797504620305",
@@ -191451,8 +191462,8 @@
     "target2": 1.27288,
     "rr2": 3.05,
     "partialExit": true,
-    "trailStop": 1.280772,
-    "tp1HitTs": null,
+    "trailStop": 1.274919,
+    "tp1HitTs": 1797490800000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -191506,8 +191517,19 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797491022000,
+    "rMultiple": 2.53,
+    "exitPrice": 1.27288,
+    "postmortem": {
+      "holdHours": 0.3,
+      "mfeR": 3.39,
+      "maeR": 0.04,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.27,
+      "targetDistAdr": 0.54,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   }
 ]
