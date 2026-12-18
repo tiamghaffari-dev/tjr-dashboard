@@ -199553,9 +199553,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797575100000,
+    "rMultiple": 1.47,
+    "exitPrice": 0.7702
   },
   {
     "id": "GBPUSD-1797608904636",
