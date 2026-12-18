@@ -196097,9 +196097,36 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797568800000,
+    "rMultiple": 1.23,
+    "exitPrice": 1456.540039,
+    "postmortem": {
+      "holdHours": 7.2,
+      "mfeR": 0.21,
+      "maeR": -0.87,
+      "towardTargetPct": 17,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.27,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.9R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "zu konservativ",
+          "text": "Gewonnen bei +1.2R, der Preis lief danach aber noch bis +2.5R weiter. Hier lag deutlich mehr drin."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.9R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Take-Profit: zu konservativ · Entry: zu frueh"
+    }
   },
   {
     "id": "GCUSD-1797560855071",
@@ -196260,9 +196287,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797568800000,
+    "rMultiple": 1.75,
+    "exitPrice": 1456.540039,
+    "postmortem": {
+      "holdHours": 6.8,
+      "mfeR": 0.73,
+      "maeR": -0.26,
+      "towardTargetPct": 42,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.39,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1797564663649",
@@ -197741,8 +197779,8 @@
     "target2": 0.7702,
     "rr2": 1.59,
     "partialExit": true,
-    "trailStop": 0.74738,
-    "tp1HitTs": null,
+    "trailStop": 0.7677,
+    "tp1HitTs": 1797587100000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -197796,9 +197834,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797587459000,
+    "rMultiple": 1.3,
+    "exitPrice": 0.7677,
+    "postmortem": {
+      "holdHours": 5.7,
+      "mfeR": 1.52,
+      "maeR": -0.98,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.26,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -1.0R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        }
+      ],
+      "summary": "Stop-Loss: knapp"
+    }
   },
   {
     "id": "ETHUSD-1797585413563",
@@ -198059,8 +198114,8 @@
     "target2": 0.7702,
     "rr2": 1.63,
     "partialExit": true,
-    "trailStop": 0.74698,
-    "tp1HitTs": null,
+    "trailStop": 0.7677,
+    "tp1HitTs": 1797587100000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -198114,9 +198169,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797587459000,
+    "rMultiple": 1.35,
+    "exitPrice": 0.7677,
+    "postmortem": {
+      "holdHours": 5.1,
+      "mfeR": 1.56,
+      "maeR": -0.93,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.27,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.9R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        }
+      ],
+      "summary": "Stop-Loss: knapp"
+    }
   },
   {
     "id": "GBPUSD-1797588839194",
@@ -198806,8 +198878,8 @@
     "target2": 0.7677,
     "rr2": 1.7,
     "partialExit": true,
-    "trailStop": 0.74388,
-    "tp1HitTs": null,
+    "trailStop": 0.7632,
+    "tp1HitTs": 1797587100000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -198861,7 +198933,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
