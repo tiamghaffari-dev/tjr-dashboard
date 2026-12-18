@@ -196276,8 +196276,8 @@
     "target2": 1456.540039,
     "rr2": 1.55,
     "partialExit": true,
-    "trailStop": 1403.608008,
-    "tp1HitTs": null,
+    "trailStop": 1445.699951,
+    "tp1HitTs": 1797573900000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -196331,9 +196331,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797574200000,
+    "rMultiple": 1.02,
+    "exitPrice": 1445.699951,
+    "postmortem": {
+      "holdHours": 7.6,
+      "mfeR": 1.04,
+      "maeR": -0.22,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.23,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GCUSD-1797565292804",
@@ -196547,8 +196558,8 @@
     "target2": 1456.540039,
     "rr2": 1.58,
     "partialExit": true,
-    "trailStop": 1402.897925,
-    "tp1HitTs": null,
+    "trailStop": 1445.699951,
+    "tp1HitTs": 1797573900000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -196602,9 +196613,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797574200000,
+    "rMultiple": 1.06,
+    "exitPrice": 1445.699951,
+    "postmortem": {
+      "holdHours": 6.3,
+      "mfeR": 1.08,
+      "maeR": -0.19,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.23,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GCUSD-1797569385114",
@@ -198057,8 +198079,8 @@
     "target2": 1455.699951,
     "rr2": 1.55,
     "partialExit": true,
-    "trailStop": 1407.71604,
-    "tp1HitTs": null,
+    "trailStop": 1445.699951,
+    "tp1HitTs": 1797573900000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -198108,6 +198130,87 @@
       "vix": 20.38,
       "vixPerzentil": 77,
       "schwankung": 72.6,
+      "schwankungStufe": "hoch",
+      "sektorAllesRauschen": true,
+      "termineHeute": 0
+    },
+    "status": "win",
+    "resolvedTs": 1797574200000,
+    "rMultiple": 1.02,
+    "exitPrice": 1445.699951,
+    "postmortem": {
+      "holdHours": 0.5,
+      "mfeR": 1.04,
+      "maeR": 0.28,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.2,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
+  },
+  {
+    "id": "GCUSD-1797592269720",
+    "asset": "GCUSD",
+    "direction": "SHORT",
+    "entryTs": 1797592269720,
+    "entry": 3671.699951,
+    "stop": 3685.439941,
+    "target": 3651.5,
+    "rr": 1.47,
+    "target2": 3649.5,
+    "rr2": 1.62,
+    "partialExit": true,
+    "trailStop": 3685.439941,
+    "tp1HitTs": null,
+    "bias": "bearish",
+    "sweepType": "buy_side_sweep",
+    "confirmationKind": "iFVG",
+    "zoneKind": "OrderBlock",
+    "rules": {
+      "R1-key-levels": "ok",
+      "R2-session": "verletzt",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "verletzt",
+      "R10-htf-vorrang": "ok",
+      "R11-kein-trade-nach-verlust": "verletzt",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 4,
+      "bewertbar": 6,
+      "fehlend": [
+        "R9-daily-bias",
+        "R11-kein-trade-nach-verlust"
+      ]
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bullish",
+    "weeklyBiasAtEntry": "bearish",
+    "zonentiefe": 0.769,
+    "fillTs": 1797574279000,
+    "fuellGeprueft": true,
+    "beobachtung": true,
+    "beobachtungGrund": "ausserhalb-fenster",
+    "signalTf": "5m",
+    "umfeld": {
+      "handelstag": "2026-12-17",
+      "quelle": "live",
+      "vix": 20.38,
+      "vixPerzentil": 77,
+      "schwankung": 33.1,
       "schwankungStufe": "hoch",
       "sektorAllesRauschen": true,
       "termineHeute": 0
