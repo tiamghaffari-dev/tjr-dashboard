@@ -200080,9 +200080,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797614400000,
+    "rMultiple": 1.24,
+    "exitPrice": 1518.209961,
+    "postmortem": {
+      "holdHours": 4.5,
+      "mfeR": 2.02,
+      "maeR": -0.28,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.18,
+      "targetDistAdr": 0.23,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1797616713338",
@@ -200150,9 +200161,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797614400000,
+    "rMultiple": 1.23,
+    "exitPrice": 1518.209961,
+    "postmortem": {
+      "holdHours": 4.4,
+      "mfeR": 2.01,
+      "maeR": -0.29,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.18,
+      "targetDistAdr": 0.22,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GCUSD-1797620407227",
