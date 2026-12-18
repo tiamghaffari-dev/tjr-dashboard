@@ -198008,8 +198008,8 @@
     "target2": 1.282002,
     "rr2": 2.19,
     "partialExit": true,
-    "trailStop": 1.276201,
-    "tp1HitTs": null,
+    "trailStop": 1.280098,
+    "tp1HitTs": 1797576300000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -198063,9 +198063,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797576600000,
+    "rMultiple": 1.14,
+    "exitPrice": 1.280098,
+    "postmortem": {
+      "holdHours": 1.6,
+      "mfeR": 1.2,
+      "maeR": -0.1,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.26,
+      "targetDistAdr": 0.29,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1797590395600",
