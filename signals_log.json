@@ -199453,15 +199453,38 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "loss",
+    "resolvedTs": 1797591600000,
+    "rMultiple": -1,
     "bybit": {
       "ok": false,
       "grund": "Schrittweiten nicht abrufbar",
       "gesendetTs": 1797606726737
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 45329.474219,
+    "postmortem": {
+      "holdHours": 0.8,
+      "mfeR": 0.18,
+      "maeR": -1.02,
+      "towardTargetPct": 17,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.21,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.6R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "nicht ursaechlich",
+          "text": "Der Preis kam dem Ziel nur 17% entgegen (max +0.2R). Der Trade ist nicht am zu weiten Ziel gescheitert, sondern lief von Anfang an in die falsche Richtung."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Take-Profit: nicht ursaechlich"
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "XRPUSD-1797608591809",
