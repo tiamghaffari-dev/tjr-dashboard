@@ -730,8 +730,33 @@ function resolveSignals(signalsLog, asset, ltfFull) {
     rec.trailStop = rec.status === "partial" ? rec.target : rec.stop;
 
     const entryPseudo = parseTs(etPseudoDateStr(rec.entryTs));
+    // BUGFIX 18.12.2026 - zwei Fehler in einer Zeile.
+    //
+    // (1) DOPPELTE UMRECHNUNG: tp1HitTs wird unten als `c.ts` geschrieben und
+    //     ist damit BEREITS Pseudo-Zeit. parseTs(etPseudoDateStr(...)) nochmal
+    //     darauf anzuwenden zog den ET-Versatz ein zweites Mal ab, der Scan
+    //     begann 4-5 Stunden zu frueh. Fingerabdruck in den Daten: 6 von 40
+    //     TP1-Trades hatten resolvedTs VOR tp1HitTs, mit -1,8 bis -5,0 h.
+    //     Zum Vergleich: rec.entryTs ist echte UTC und wird oben zu Recht
+    //     umgerechnet; rec.fillTs ist wie tp1HitTs ein Kerzen-Zeitstempel und
+    //     wurde unten schon immer roh verwendet. Diese Zeile war die Abweichung.
+    //
+    // (2) UM EINS DANEBEN: der Filter unten nimmt die Kerze AM Startpunkt mit
+    //     (`c.ts >= scanFromTs`). Das ist genau die Kerze, auf der TP1 getroffen
+    //     wurde - dort hat der Kurs die TP1-Linie per Definition beruehrt, und
+    //     weil TP1 ab dann als Stop gilt, loest sie sofort aus. Innerhalb eines
+    //     Laufs passiert das nicht, weil nach dem Setzen von tp1HitTs ein
+    //     `continue` zur NAECHSTEN Kerze geht. Beim Neu-Scan in einem spaeteren
+    //     Lauf fehlte dieser Schritt. Das +1 holt ihn nach: jeder Versatz
+    //     unterhalb des Kerzenabstands wirkt gleich, 1 ms ist der kleinste.
+    //
+    // Gemessen ueber alle 40 TP1-Trades, Abweichung vom gebuchten Wert:
+    //     parseTs(etPseudo(tp1HitTs))  +0,89 R    TP2 in  2 von 40
+    //     rec.tp1HitTs                 -0,32 R    TP2 in  0 von 40   <- nur (1)
+    //     rec.tp1HitTs + 1             +2,72 R    TP2 in  6 von 40   <- beides
+    // Nur (1) zu beheben haette es schlechter gemacht, nicht besser.
     const scanFromTs = rec.status === "partial" && rec.tp1HitTs
-      ? parseTs(etPseudoDateStr(rec.tp1HitTs))
+      ? rec.tp1HitTs + 1
       : (rec.fillTs || entryPseudo);
     let candles = ltfFull.filter((c) => c.ts >= scanFromTs);
 
