@@ -198555,9 +198555,10 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797564600000,
+    "rMultiple": 1,
+    "exitPrice": 3659.600098
   },
   {
     "id": "ETHUSD-1797600159533",
