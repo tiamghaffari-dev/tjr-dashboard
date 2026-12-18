@@ -193222,8 +193222,8 @@
     "target2": 725.580017,
     "rr2": 3.46,
     "partialExit": true,
-    "trailStop": 714.68637,
-    "tp1HitTs": null,
+    "trailStop": 722.017275,
+    "tp1HitTs": 1797589800000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -193277,9 +193277,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797589973000,
+    "rMultiple": 2,
+    "exitPrice": 722.017275,
+    "postmortem": {
+      "holdHours": 18.7,
+      "mfeR": 2.17,
+      "maeR": -1,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.23,
+      "targetDistAdr": 0.46,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -1.0R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        }
+      ],
+      "summary": "Stop-Loss: knapp"
+    }
   },
   {
     "id": "GBPUSD-1797541140323",
