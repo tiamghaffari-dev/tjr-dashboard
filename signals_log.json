@@ -200942,8 +200942,8 @@
     "target2": 0.7914,
     "rr2": 2.28,
     "partialExit": true,
-    "trailStop": 0.76248,
-    "tp1HitTs": null,
+    "trailStop": 0.7914,
+    "tp1HitTs": 1797626400000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -200997,9 +200997,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797626678000,
+    "rMultiple": 2.28,
+    "exitPrice": 0.7914,
+    "postmortem": {
+      "holdHours": 3.2,
+      "mfeR": 2.55,
+      "maeR": -0.36,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.45,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1797633621194",
@@ -201177,8 +201188,8 @@
     "target2": 0.7914,
     "rr2": 2.36,
     "partialExit": true,
-    "trailStop": 0.76178,
-    "tp1HitTs": null,
+    "trailStop": 0.7914,
+    "tp1HitTs": 1797626400000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -201232,9 +201243,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797626678000,
+    "rMultiple": 2.36,
+    "exitPrice": 0.7914,
+    "postmortem": {
+      "holdHours": 2.8,
+      "mfeR": 2.63,
+      "maeR": -0.28,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.46,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1797635193377",
@@ -201248,8 +201270,8 @@
     "target2": 0.7914,
     "rr2": 2.55,
     "partialExit": true,
-    "trailStop": 0.76008,
-    "tp1HitTs": null,
+    "trailStop": 0.7914,
+    "tp1HitTs": 1797626400000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -201303,8 +201325,19 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797626678000,
+    "rMultiple": 2.55,
+    "exitPrice": 0.7914,
+    "postmortem": {
+      "holdHours": 2.6,
+      "mfeR": 2.82,
+      "maeR": -0.01,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.5,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   }
 ]
