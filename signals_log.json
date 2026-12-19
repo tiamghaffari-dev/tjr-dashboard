@@ -201352,8 +201352,8 @@
     "target2": 0.8124,
     "rr2": 2.68,
     "partialExit": true,
-    "trailStop": 0.77944,
-    "tp1HitTs": null,
+    "trailStop": 0.8007,
+    "tp1HitTs": 1797650100000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -201406,9 +201406,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797650325000,
+    "rMultiple": 1.37,
+    "exitPrice": 0.8007,
+    "postmortem": {
+      "holdHours": 5,
+      "mfeR": 1.38,
+      "maeR": -0.16,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.28,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1797661079972",
@@ -201493,8 +201504,8 @@
     "target2": 0.8124,
     "rr2": 2.4,
     "partialExit": true,
-    "trailStop": 0.7825,
-    "tp1HitTs": null,
+    "trailStop": 0.8007,
+    "tp1HitTs": 1797650100000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -201547,9 +201558,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797650325000,
+    "rMultiple": 1.07,
+    "exitPrice": 0.8007,
+    "postmortem": {
+      "holdHours": 1.9,
+      "mfeR": 1.08,
+      "maeR": -0.15,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.21,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1797665177389",
