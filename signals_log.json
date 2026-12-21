@@ -203311,8 +203311,8 @@
     "target2": 44297.410156,
     "rr2": 1.87,
     "partialExit": true,
-    "trailStop": 45542.665625,
-    "tp1HitTs": null,
+    "trailStop": 44668.359375,
+    "tp1HitTs": 1797846000000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -203362,9 +203362,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797846300000,
+    "rMultiple": 1.02,
+    "exitPrice": 44668.359375,
+    "postmortem": {
+      "holdHours": 1.5,
+      "mfeR": 1.13,
+      "maeR": -0.48,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.2,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.5R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "BTCUSD-1797861585761",
@@ -203378,8 +203395,8 @@
     "target2": 44297.410156,
     "rr2": 1.92,
     "partialExit": true,
-    "trailStop": 45563.192969,
-    "tp1HitTs": null,
+    "trailStop": 44668.359375,
+    "tp1HitTs": 1797846000000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -203429,9 +203446,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797846300000,
+    "rMultiple": 1.06,
+    "exitPrice": 44668.359375,
+    "postmortem": {
+      "holdHours": 0.8,
+      "mfeR": 1.17,
+      "maeR": -0.44,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.21,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.4R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "ETHUSD-1797861585761",
