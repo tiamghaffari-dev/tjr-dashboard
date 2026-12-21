@@ -203676,5 +203676,78 @@
     "status": "open",
     "resolvedTs": null,
     "rMultiple": null
+  },
+  {
+    "id": "^GSPC-1797865695376",
+    "asset": "^GSPC",
+    "direction": "LONG",
+    "entryTs": 1797865695376,
+    "entry": 729.169983,
+    "stop": 724.611462,
+    "target": 737.01001,
+    "rr": 1.72,
+    "target2": 737.01001,
+    "rr2": 1.72,
+    "partialExit": true,
+    "trailStop": 724.611462,
+    "tp1HitTs": null,
+    "bias": "bullish",
+    "sweepType": "sell_side_sweep",
+    "confirmationKind": "SMT",
+    "zoneKind": "FVG",
+    "rules": {
+      "R1-key-levels": "ok",
+      "R2-session": "ok",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "ok",
+      "R10-htf-vorrang": "ok",
+      "R11-kein-trade-nach-verlust": "ok",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 6,
+      "bewertbar": 6,
+      "fehlend": []
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bullish",
+    "weeklyBiasAtEntry": "bullish",
+    "zonentiefe": 0.104,
+    "fillTs": 1797847707000,
+    "fuellGeprueft": true,
+    "beobachtung": false,
+    "beobachtungGrund": null,
+    "signalTf": "15m",
+    "umfeld": {
+      "handelstag": "2026-12-18",
+      "quelle": "live",
+      "vix": 17.33,
+      "vixPerzentil": 47,
+      "schwankung": 30,
+      "schwankungStufe": "hoch",
+      "sektorAllesRauschen": true,
+      "termineHeute": 0
+    },
+    "status": "open",
+    "resolvedTs": null,
+    "rMultiple": null,
+    "bybit": {
+      "ok": false,
+      "grund": "Asset nicht im Demo-Versuch: ^GSPC",
+      "gesendetTs": 1797865707528
+    },
+    "benachrichtigt": true
   }
 ]
