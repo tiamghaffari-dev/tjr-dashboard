@@ -199709,15 +199709,38 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "loss",
+    "resolvedTs": 1797843900000,
+    "rMultiple": -1,
     "bybit": {
       "ok": false,
       "grund": "Asset nicht im Demo-Versuch: GBPUSD",
       "gesendetTs": 1797608913941
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 1.279921,
+    "postmortem": {
+      "holdHours": 70.3,
+      "mfeR": 0.6,
+      "maeR": -1.01,
+      "towardTargetPct": 59,
+      "stopDistAdr": 0.47,
+      "targetDistAdr": 0.48,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.7R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.5R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Entry: zu frueh"
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "GCUSD-1797612652257",
