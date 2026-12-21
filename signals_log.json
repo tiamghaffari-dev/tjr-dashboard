@@ -202612,8 +202612,8 @@
     "target2": 3644.199951,
     "rr2": 2.15,
     "partialExit": true,
-    "trailStop": 3685.66001,
-    "tp1HitTs": null,
+    "trailStop": 3657.600098,
+    "tp1HitTs": 1797824400000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -202666,9 +202666,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797824583000,
+    "rMultiple": 1.13,
+    "exitPrice": 3657.600098,
+    "postmortem": {
+      "holdHours": 2.4,
+      "mfeR": 1.14,
+      "maeR": -0.29,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.23,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1797834115886",
@@ -202816,8 +202827,8 @@
     "target2": 3644.199951,
     "rr2": 2.13,
     "partialExit": true,
-    "trailStop": 3685.359961,
-    "tp1HitTs": null,
+    "trailStop": 3657.600098,
+    "tp1HitTs": 1797824400000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -202870,9 +202881,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797824583000,
+    "rMultiple": 1.11,
+    "exitPrice": 3657.600098,
+    "postmortem": {
+      "holdHours": 1.6,
+      "mfeR": 1.12,
+      "maeR": 0.03,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.22,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GCUSD-1797838810707",
@@ -202956,8 +202978,8 @@
     "target2": 3644.199951,
     "rr2": 2.02,
     "partialExit": true,
-    "trailStop": 3683.960059,
-    "tp1HitTs": null,
+    "trailStop": 3657.600098,
+    "tp1HitTs": 1797824400000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -203010,8 +203032,19 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797824583000,
+    "rMultiple": 1,
+    "exitPrice": 3657.600098,
+    "postmortem": {
+      "holdHours": 0.8,
+      "mfeR": 1.01,
+      "maeR": 0.11,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.2,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   }
 ]
