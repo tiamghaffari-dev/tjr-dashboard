@@ -206951,8 +206951,8 @@
     "target2": 1459.98999,
     "rr2": 2.51,
     "partialExit": true,
-    "trailStop": 1509.123975,
-    "tp1HitTs": null,
+    "trailStop": 1459.98999,
+    "tp1HitTs": 1797899700000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -207005,8 +207005,19 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797899915000,
+    "rMultiple": 2.51,
+    "exitPrice": 1459.98999,
+    "postmortem": {
+      "holdHours": 0.9,
+      "mfeR": 2.77,
+      "maeR": 0.06,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.5,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   }
 ]
