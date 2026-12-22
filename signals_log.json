@@ -193645,9 +193645,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797904568000,
+    "rMultiple": 1.54,
+    "exitPrice": 1.274876,
+    "postmortem": {
+      "holdHours": 105.3,
+      "mfeR": 1.72,
+      "maeR": -0.95,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.52,
+      "targetDistAdr": 0.8,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.9R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        }
+      ],
+      "summary": "Stop-Loss: knapp"
+    }
   },
   {
     "id": "ETHUSD-1797543653290",
@@ -194101,9 +194118,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797904568000,
+    "rMultiple": 1.67,
+    "exitPrice": 1.274876,
+    "postmortem": {
+      "holdHours": 104.2,
+      "mfeR": 1.86,
+      "maeR": -0.99,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.48,
+      "targetDistAdr": 0.81,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -1.0R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        }
+      ],
+      "summary": "Stop-Loss: knapp"
+    }
   },
   {
     "id": "GBPUSD-1797548055670",
@@ -194354,9 +194388,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1797904568000,
+    "rMultiple": 1.78,
+    "exitPrice": 1.274876,
+    "postmortem": {
+      "holdHours": 103.1,
+      "mfeR": 1.97,
+      "maeR": -0.99,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.46,
+      "targetDistAdr": 0.83,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -1.0R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.5R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "BTCUSD-1797552119596",
