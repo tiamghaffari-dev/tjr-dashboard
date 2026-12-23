@@ -213556,8 +213556,8 @@
     "target2": 3596.899902,
     "rr2": 2,
     "partialExit": true,
-    "trailStop": 3636.359961,
-    "tp1HitTs": null,
+    "trailStop": 3596.899902,
+    "tp1HitTs": 1798015500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -213610,9 +213610,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798015641000,
+    "rMultiple": 2,
+    "exitPrice": 3596.899902,
+    "postmortem": {
+      "holdHours": 2.4,
+      "mfeR": 2.1,
+      "maeR": 0.06,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.4,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798025418913",
@@ -213697,8 +213708,8 @@
     "target2": 3596.899902,
     "rr2": 1.9,
     "partialExit": true,
-    "trailStop": 3635.059912,
-    "tp1HitTs": null,
+    "trailStop": 3596.899902,
+    "tp1HitTs": 1798015500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -213751,9 +213762,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798015641000,
+    "rMultiple": 1.9,
+    "exitPrice": 3596.899902,
+    "postmortem": {
+      "holdHours": 2,
+      "mfeR": 2,
+      "maeR": -0.04,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.38,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798027304238",
@@ -214171,8 +214193,8 @@
     "target2": 3596.899902,
     "rr2": 1.26,
     "partialExit": true,
-    "trailStop": 3626.66001,
-    "tp1HitTs": null,
+    "trailStop": 3596.899902,
+    "tp1HitTs": 1798015500000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -214225,9 +214247,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798015641000,
+    "rMultiple": 1.26,
+    "exitPrice": 3596.899902,
+    "postmortem": {
+      "holdHours": 0.7,
+      "mfeR": 1.36,
+      "maeR": -0.68,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.25,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.7R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "GBPUSD-1798031713765",
