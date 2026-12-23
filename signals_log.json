@@ -210301,9 +210301,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1797980289000,
+    "rMultiple": -1,
+    "exitPrice": 1.277459,
+    "postmortem": {
+      "holdHours": 6.1,
+      "mfeR": 0.3,
+      "maeR": -1.06,
+      "towardTargetPct": 27,
+      "stopDistAdr": 0.29,
+      "targetDistAdr": 0.33,
+      "findings": [
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -1.1R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Analyse: These war falsch"
+    }
   },
   {
     "id": "GBPUSD-1797976823857",
@@ -211651,6 +211668,77 @@
       "vix": 17.35,
       "vixPerzentil": 47,
       "schwankung": 77,
+      "schwankungStufe": "hoch",
+      "sektorAllesRauschen": true,
+      "termineHeute": 0
+    },
+    "status": "open",
+    "resolvedTs": null,
+    "rMultiple": null
+  },
+  {
+    "id": "XRPUSD-1797998336918",
+    "asset": "XRPUSD",
+    "direction": "LONG",
+    "entryTs": 1797998336918,
+    "entry": 0.762,
+    "stop": 0.75458,
+    "target": 0.7775,
+    "rr": 2.09,
+    "target2": 0.8008,
+    "rr2": 5.23,
+    "partialExit": true,
+    "trailStop": 0.75458,
+    "tp1HitTs": null,
+    "bias": "bullish",
+    "sweepType": "sell_side_sweep",
+    "confirmationKind": "BOS",
+    "zoneKind": "OrderBlock",
+    "rules": {
+      "R1-key-levels": "ok",
+      "R2-session": "verletzt",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "verletzt",
+      "R10-htf-vorrang": "verletzt",
+      "R11-kein-trade-nach-verlust": "verletzt",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 3,
+      "bewertbar": 6,
+      "fehlend": [
+        "R9-daily-bias",
+        "R10-htf-vorrang",
+        "R11-kein-trade-nach-verlust"
+      ]
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bearish",
+    "weeklyBiasAtEntry": "bearish",
+    "zonentiefe": 0.196,
+    "fillTs": 1797980349000,
+    "fuellGeprueft": true,
+    "beobachtung": true,
+    "beobachtungGrund": "ausserhalb-fenster",
+    "signalTf": "5m",
+    "umfeld": {
+      "handelstag": "2026-12-22",
+      "quelle": "live",
+      "vix": 17.35,
+      "vixPerzentil": 47,
+      "schwankung": 72.8,
       "schwankungStufe": "hoch",
       "sektorAllesRauschen": true,
       "termineHeute": 0
