@@ -220016,9 +220016,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798132800000,
+    "rMultiple": 1.44,
+    "exitPrice": 0.8082,
+    "postmortem": {
+      "holdHours": 1.6,
+      "mfeR": 1.92,
+      "maeR": -0.19,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.22,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1798145578802",
@@ -220032,8 +220043,8 @@
     "target2": 0.8336,
     "rr2": 5.3,
     "partialExit": true,
-    "trailStop": 0.790213,
-    "tp1HitTs": null,
+    "trailStop": 0.8082,
+    "tp1HitTs": 1798132800000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -220085,9 +220096,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798133116000,
+    "rMultiple": 1.61,
+    "exitPrice": 0.8082,
+    "postmortem": {
+      "holdHours": 1.5,
+      "mfeR": 1.76,
+      "maeR": -0.2,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.33,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1798146527112",
@@ -220155,8 +220177,19 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798132800000,
+    "rMultiple": 1.39,
+    "exitPrice": 0.8082,
+    "postmortem": {
+      "holdHours": 1.2,
+      "mfeR": 1.86,
+      "maeR": -0.12,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.21,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   }
 ]
