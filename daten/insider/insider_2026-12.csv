@@ -864,3 +864,84 @@ meldung,transaktion,verzoegerungTage,symbol,firma,inhaber,rolle,stueck,preis,sum
 2026-12-22,2026-12-21,1,UBCP,UNITED BANCORP INC /OH/,Clark Jonathan CHASE,Director,2171,14.75,32022,https://www.sec.gov/Archives/edgar/data/2133795/0001199012-26-000021.txt
 2026-12-22,2026-12-18,4,CMCT,Creative Media &amp; Community Trust Corp,RESSLER RICHARD S,Director,4132,4.9203,20331,https://www.sec.gov/Archives/edgar/data/904290/0000904290-26-000013.txt
 2026-12-22,2026-12-18,4,CMCT,Creative Media &amp; Community Trust Corp,RESSLER RICHARD S,Director,434580,5.83,2533601,https://www.sec.gov/Archives/edgar/data/904290/0000904290-26-000013.txt
+2026-12-23,2026-12-23,0,CBKM,CONSUMERS BANCORP INC /OH/,Lober Ralph J II,CEO &amp; President,500,31.66,15830,https://www.sec.gov/Archives/edgar/data/1006830/0001437749-26-040668.txt
+2026-12-23,2026-12-21,2,TSM,TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD,Hsu Kuo-Chin,VP,300,359,107700,https://www.sec.gov/Archives/edgar/data/1046179/0001046179-26-000882.txt
+2026-12-23,2026-12-22,1,TSM,TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD,Yuan Lipen,VP,1000,62.85,62850,https://www.sec.gov/Archives/edgar/data/1046179/0001046179-26-000883.txt
+2026-12-23,2026-12-21,2,PRLD,Prelude Therapeutics Inc,ORBIMED ADVISORS LLC,Director,750000,4,3000000,https://www.sec.gov/Archives/edgar/data/1055951/0000947871-26-001130.txt
+2026-12-23,2026-12-21,2,PRLD,Prelude Therapeutics Inc,ORBIMED ADVISORS LLC,Director,1250000,4,5000000,https://www.sec.gov/Archives/edgar/data/1055951/0000947871-26-001130.txt
+2026-12-23,2026-12-21,2,ESOA,Energy Services of America CORP,REYNOLDS MARSHALL T,Director,100000,8.65,865000,https://www.sec.gov/Archives/edgar/data/1057350/0001104659-26-140490.txt
+2026-12-23,2026-12-21,2,GAIA,GAIA  INC,Carson  LLC,10% Eigner,70000,1.2312,86184,https://www.sec.gov/Archives/edgar/data/1089872/0002162082-26-000010.txt
+2026-12-23,2026-12-22,1,GAIA,GAIA  INC,Carson  LLC,10% Eigner,72905,1.2497,91109,https://www.sec.gov/Archives/edgar/data/1089872/0002162082-26-000010.txt
+2026-12-23,2026-12-21,2,BPRE,Bluerock Private Real Estate Fund,KAMFAR RAMIN,Director,75000,11.5447,865853,https://www.sec.gov/Archives/edgar/data/1111908/0001398344-26-022224.txt
+2026-12-23,2026-12-23,0,BPRE,Bluerock Private Real Estate Fund,KAMFAR RAMIN,Director,65000,11.5067,747936,https://www.sec.gov/Archives/edgar/data/1111908/0001398344-26-022224.txt
+2026-12-23,2026-12-21,2,CRT,CROSS TIMBERS ROYALTY TRUST,OLIVER ERIC L,10% Eigner,3240,13.87,44939,https://www.sec.gov/Archives/edgar/data/1168602/0001104659-26-140613.txt
+2026-12-23,2026-12-22,1,CRT,CROSS TIMBERS ROYALTY TRUST,OLIVER ERIC L,10% Eigner,6032,14.09,84991,https://www.sec.gov/Archives/edgar/data/1168602/0001104659-26-140613.txt
+2026-12-23,2026-12-21,2,SJT,SAN JUAN BASIN ROYALTY TRUST,OLIVER ERIC L,10% Eigner,36624,4.88,178725,https://www.sec.gov/Archives/edgar/data/1168602/0001104659-26-140616.txt
+2026-12-23,2026-12-22,1,SJT,SAN JUAN BASIN ROYALTY TRUST,OLIVER ERIC L,10% Eigner,10539,5.01,52800,https://www.sec.gov/Archives/edgar/data/1168602/0001104659-26-140616.txt
+2026-12-23,2026-12-21,2,PML,PIMCO MUNICIPAL INCOME FUND II,HAMMER DAVID S,,50000,6.425,321250,https://www.sec.gov/Archives/edgar/data/1170299/0001651747-26-000003.txt
+2026-12-23,2026-11-17,36,APEI,AMERICAN PUBLIC EDUCATION INC,325 CAPITAL LLC,,47763,40.88,1952551,https://www.sec.gov/Archives/edgar/data/1201792/0000921895-26-003389.txt
+2026-12-23,2026-11-17,36,APEI,AMERICAN PUBLIC EDUCATION INC,325 CAPITAL LLC,,9046,40.88,369800,https://www.sec.gov/Archives/edgar/data/1201792/0000921895-26-003389.txt
+2026-12-23,2026-11-18,35,APEI,AMERICAN PUBLIC EDUCATION INC,325 CAPITAL LLC,,7252,42.41,307557,https://www.sec.gov/Archives/edgar/data/1201792/0000921895-26-003389.txt
+2026-12-23,2026-11-18,35,APEI,AMERICAN PUBLIC EDUCATION INC,325 CAPITAL LLC,,1374,42.41,58271,https://www.sec.gov/Archives/edgar/data/1201792/0000921895-26-003389.txt
+2026-12-23,2026-11-19,34,APEI,AMERICAN PUBLIC EDUCATION INC,325 CAPITAL LLC,,11493,41.2,473512,https://www.sec.gov/Archives/edgar/data/1201792/0000921895-26-003389.txt
+2026-12-23,2026-11-19,34,APEI,AMERICAN PUBLIC EDUCATION INC,325 CAPITAL LLC,,2177,41.2,89692,https://www.sec.gov/Archives/edgar/data/1201792/0000921895-26-003389.txt
+2026-12-23,2026-11-20,33,APEI,AMERICAN PUBLIC EDUCATION INC,325 CAPITAL LLC,,66937,40.52,2712287,https://www.sec.gov/Archives/edgar/data/1201792/0000921895-26-003389.txt
+2026-12-23,2026-11-20,33,APEI,AMERICAN PUBLIC EDUCATION INC,325 CAPITAL LLC,,12678,40.52,513713,https://www.sec.gov/Archives/edgar/data/1201792/0000921895-26-003389.txt
+2026-12-23,2026-12-22,1,GLNG,GOLAR LNG LTD,Troim Tor Olav,Director,100000,45.22,4522000,https://www.sec.gov/Archives/edgar/data/1207179/0001709630-26-000007.txt
+2026-12-23,2026-12-22,1,GLNG,GOLAR LNG LTD,Staubo Karl Fredrik,Chief Executive Officer,15000,45,675000,https://www.sec.gov/Archives/edgar/data/1207179/0002117342-26-000004.txt
+2026-12-23,2026-12-17,6,NXRT,NexPoint Residential Trust  Inc.,DONDERO JAMES D,President,18411,14.67,270089,https://www.sec.gov/Archives/edgar/data/1228922/0001437749-26-040674.txt
+2026-12-23,2026-12-22,1,CTRN,Citi Trends Inc,JENKINS MARGARET L,Director,1000,36.3,36300,https://www.sec.gov/Archives/edgar/data/1229332/0001104659-26-140632.txt
+2026-12-23,2026-12-18,5,ESOA,Energy Services of America CORP,REYNOLDS DOUGLAS V,President,10800,8.17,88236,https://www.sec.gov/Archives/edgar/data/1270979/0001104659-26-140492.txt
+2026-12-23,2026-12-21,2,ESOA,Energy Services of America CORP,REYNOLDS DOUGLAS V,President,1500,8.51,12765,https://www.sec.gov/Archives/edgar/data/1270979/0001104659-26-140492.txt
+2026-12-23,2026-12-22,1,GLP,GLOBAL PARTNERS LP,Global GP LLC,,2416,43.68,105531,https://www.sec.gov/Archives/edgar/data/1323468/0001339396-26-000106.txt
+2026-12-23,2026-12-21,2,LENZ,LENZ Therapeutics  Inc.,Leonard Braden Michael,10% Eigner,65707,2.5743,169150,https://www.sec.gov/Archives/edgar/data/1373603/0001373604-26-000095.txt
+2026-12-23,2024-08-22,853,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,72538,5.75,417094,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-08-23,852,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,2000,5.94,11880,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-08-26,849,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,39699,6.08,241370,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-08-27,848,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,39312,6.06,238231,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-08-28,847,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,75000,6.11,458250,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-08-29,846,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,32500,6.25,203125,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-08-30,845,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,25000,6.23,155750,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-04,840,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,55400,6.09,337386,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-05,839,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,22500,6.18,139050,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-06,838,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,35000,6.21,217350,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-09,835,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,59838,6.23,372791,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-16,828,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,30600,5.9,180540,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-17,827,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,34490,6.01,207285,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-17,827,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,6164,6.01,37046,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-19,825,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,12477,6.11,76234,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-19,825,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,2230,6.11,13625,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-23,821,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,286356,6.03,1726727,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-23,821,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,51182,6.03,308627,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-24,820,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,26919,5.86,157745,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2024-09-24,820,BTMD,biote Corp.,325 CAPITAL LLC,10% Eigner,4812,5.86,28198,https://www.sec.gov/Archives/edgar/data/1448795/0000921895-26-003390.txt
+2026-12-23,2026-12-23,0,JUSH,Jushi Holdings Inc.,Cacioppo James,Chief Executive Officer,500000,0.246,123000,https://www.sec.gov/Archives/edgar/data/1455939/0001628280-26-081191.txt
+2026-12-23,2026-12-23,0,LND,BrasilAgro - Brazilian Agricultural Real Estate Co,Elsztain Alejandro Gustavo,Director,13381,2.8246,37796,https://www.sec.gov/Archives/edgar/data/1499849/0002119764-26-000073.txt
+2026-12-23,2026-12-21,2,YSG,Yatsen Holding Ltd,Yang Donghao,Chief Financial Officer,706640,0.1255,88683,https://www.sec.gov/Archives/edgar/data/1501343/0001193125-26-507330.txt
+2026-12-23,2026-12-22,1,MXF,MEXICO FUND INC,Saba Capital Management  L.P.,10% Eigner,34963,19.86,694365,https://www.sec.gov/Archives/edgar/data/1510281/0001510281-26-000570.txt
+2026-12-23,2026-12-22,1,GF,NEW GERMANY FUND INC,Saba Capital Management  L.P.,10% Eigner,10268,9.9,101653,https://www.sec.gov/Archives/edgar/data/1510281/0001510281-26-000571.txt
+2026-12-23,2026-12-17,6,MPTI,M-tron Industries  Inc.,LaPenta Robert V Jr,Director,500,66.98,33490,https://www.sec.gov/Archives/edgar/data/1543405/0001437749-26-040682.txt
+2026-12-23,2026-12-21,2,PRLD,Prelude Therapeutics Inc,Bonita David P,Director,750000,4,3000000,https://www.sec.gov/Archives/edgar/data/1572451/0000947871-26-001131.txt
+2026-12-23,2026-12-21,2,PRLD,Prelude Therapeutics Inc,Bonita David P,Director,1250000,4,5000000,https://www.sec.gov/Archives/edgar/data/1572451/0000947871-26-001131.txt
+2026-12-23,2026-12-22,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,6406,127.6463,817702,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000061.txt
+2026-12-23,2026-12-22,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,6194,128.4821,795818,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000061.txt
+2026-12-23,2026-12-22,1,TEAM,Atlassian Corp,Cannon-Brookes Michael,CEO  Co-Founder,800,129.4846,103588,https://www.sec.gov/Archives/edgar/data/1650372/0001666120-26-000061.txt
+2026-12-23,2026-12-23,0,LOVE,Lovesac Co,Boehme Alan,Director,4000,6.16,24640,https://www.sec.gov/Archives/edgar/data/1701758/0001628280-26-081151.txt
+2026-12-23,2026-12-17,6,FRME,FIRST MERCHANTS CORP,KELLOGG CLARK C,Director,450,32.84,14778,https://www.sec.gov/Archives/edgar/data/1785329/0001785329-26-000019.txt
+2026-12-23,2026-12-21,2,PINE,Alpine Income Property Trust  Inc.,CTO Realty Growth  Inc.,10% Eigner,1875,16.0995,30187,https://www.sec.gov/Archives/edgar/data/1786117/0000023795-26-000005.txt
+2026-12-23,2026-12-21,2,GLSI,Greenwich LifeSciences  Inc.,Hallock Kenneth,CEO and CFO,62305,16.05,999995,https://www.sec.gov/Archives/edgar/data/1799788/0001493152-26-057972.txt
+2026-12-23,2026-12-22,1,API,Agora  Inc.,Zhao Bin,Chief Executive Officer,13822,3.9914,55169,https://www.sec.gov/Archives/edgar/data/1802883/0001193125-26-508951.txt
+2026-12-23,2026-12-23,0,API,Agora  Inc.,Zhao Bin,Chief Executive Officer,9850,4.0622,40013,https://www.sec.gov/Archives/edgar/data/1802883/0001193125-26-508951.txt
+2026-12-23,2023-08-31,1210,PMPEX,Primark Meketa Private Equity Investments Fund,Kearns Sean,Director,2841.645,11.44,32508,https://www.sec.gov/Archives/edgar/data/1815609/0001213900-26-132562.txt
+2026-12-23,2023-08-31,1210,PMPEX,Primark Meketa Private Equity Investments Fund,Kearns Sean,Director,5347.069,11.43,61117,https://www.sec.gov/Archives/edgar/data/1815609/0001213900-26-132562.txt
+2026-12-23,2023-09-06,1204,PMPEX,Primark Meketa Private Equity Investments Fund,Kearns Sean,Director,908.657,11.34,10304,https://www.sec.gov/Archives/edgar/data/1815609/0001213900-26-132562.txt
+2026-12-23,2023-09-06,1204,PMPEX,Primark Meketa Private Equity Investments Fund,Kearns Sean,Director,2348.322,11.33,26606,https://www.sec.gov/Archives/edgar/data/1815609/0001213900-26-132562.txt
+2026-12-23,2023-09-06,1204,PMPEX,Primark Meketa Private Equity Investments Fund,Kearns Sean,Director,1304.24,11.34,14790,https://www.sec.gov/Archives/edgar/data/1815609/0001213900-26-132562.txt
+2026-12-23,2023-10-06,1174,PMPEX,Primark Meketa Private Equity Investments Fund,Kearns Sean,Director,1323.905,11.44,15145,https://www.sec.gov/Archives/edgar/data/1815609/0001213900-26-132562.txt
+2026-12-23,2023-11-17,1132,PMPEX,Primark Meketa Private Equity Investments Fund,Kearns Sean,Director,1298.658,11.94,15506,https://www.sec.gov/Archives/edgar/data/1815609/0001213900-26-132562.txt
+2026-12-23,2026-12-17,6,FBLG,FibroBiologics  Inc.,Lewis Jon Slade,Director,2851711,0.0553,157700,https://www.sec.gov/Archives/edgar/data/1958777/0001493152-26-058134.txt
+2026-12-23,2026-12-21,2,RAVE,RAVE RESTAURANT GROUP  INC.,Rooney Jay,Interim President and CFO,10000,2.14,21400,https://www.sec.gov/Archives/edgar/data/2016566/0001140361-26-049487.txt
+2026-12-23,2026-12-22,1,RAVE,RAVE RESTAURANT GROUP  INC.,Rooney Jay,Interim President and CFO,20000,2.3,46000,https://www.sec.gov/Archives/edgar/data/2016566/0001140361-26-049487.txt
+2026-12-23,2026-12-10,13,RCT,RedCloud Holdings plc,Senn Nikolaus Beat,Director,113781,3.5,398234,https://www.sec.gov/Archives/edgar/data/2027360/0001493152-26-058093.txt
+2026-12-23,2026-12-10,13,RCT,RedCloud Holdings plc,Kunz Hans Rudolf,Director,13682,3.5,47887,https://www.sec.gov/Archives/edgar/data/2027360/0001493152-26-058094.txt
+2026-12-23,2026-11-25,28,DKI,DarkIris Inc.,Hong Zhifang,CEO,420000,1.2,504000,https://www.sec.gov/Archives/edgar/data/2058584/0001493152-26-058198.txt
