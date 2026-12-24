@@ -217236,9 +217236,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798072500000,
+    "rMultiple": 1.14,
+    "exitPrice": 47411.140625,
+    "postmortem": {
+      "holdHours": 5.4,
+      "mfeR": 1.45,
+      "maeR": -0.1,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.21,
+      "targetDistAdr": 0.24,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GCUSD-1798071365080",
@@ -217470,9 +217481,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798072500000,
+    "rMultiple": 1.02,
+    "exitPrice": 47411.140625,
+    "postmortem": {
+      "holdHours": 4.8,
+      "mfeR": 1.33,
+      "maeR": -0.22,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.21,
+      "targetDistAdr": 0.22,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1798073562176",
