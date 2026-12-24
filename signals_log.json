@@ -217564,9 +217564,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798073100000,
+    "rMultiple": 2,
+    "exitPrice": 0.78544,
+    "postmortem": {
+      "holdHours": 4.9,
+      "mfeR": 2.11,
+      "maeR": -0.09,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.45,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1798073877169",
