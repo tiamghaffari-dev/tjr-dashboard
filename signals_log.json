@@ -222488,8 +222488,8 @@
     "target2": 50145.179688,
     "rr2": 1.83,
     "partialExit": true,
-    "trailStop": 48918.077344,
-    "tp1HitTs": null,
+    "trailStop": 49860.671875,
+    "tp1HitTs": 1798216500000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -222542,9 +222542,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798216800000,
+    "rMultiple": 1.17,
+    "exitPrice": 49860.671875,
+    "postmortem": {
+      "holdHours": 5,
+      "mfeR": 1.39,
+      "maeR": -0.24,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.23,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1798216922306",
@@ -222838,8 +222849,8 @@
     "target2": 49919.179688,
     "rr2": 1.33,
     "partialExit": true,
-    "trailStop": 48908.307813,
-    "tp1HitTs": null,
+    "trailStop": 49860.671875,
+    "tp1HitTs": 1798216500000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -222892,9 +222903,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798216800000,
+    "rMultiple": 1.2,
+    "exitPrice": 49860.671875,
+    "postmortem": {
+      "holdHours": 2.5,
+      "mfeR": 1.41,
+      "maeR": -0.22,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.24,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798226559409",
@@ -222908,8 +222930,8 @@
     "target2": 49919.179688,
     "rr2": 1.29,
     "partialExit": true,
-    "trailStop": 48926.905469,
-    "tp1HitTs": null,
+    "trailStop": 49860.671875,
+    "tp1HitTs": 1798216500000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -222962,9 +222984,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798216800000,
+    "rMultiple": 1.15,
+    "exitPrice": 49860.671875,
+    "postmortem": {
+      "holdHours": 2.3,
+      "mfeR": 1.37,
+      "maeR": -0.26,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.23,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798229668972",
@@ -222978,8 +223011,8 @@
     "target2": 49919.179688,
     "rr2": 1.36,
     "partialExit": true,
-    "trailStop": 48893.827344,
-    "tp1HitTs": null,
+    "trailStop": 49860.671875,
+    "tp1HitTs": 1798216500000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -223032,9 +223065,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798216800000,
+    "rMultiple": 1.23,
+    "exitPrice": 49860.671875,
+    "postmortem": {
+      "holdHours": 1.4,
+      "mfeR": 1.45,
+      "maeR": -0.18,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.25,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1798230913606",
@@ -223188,8 +223232,8 @@
     "target2": 49919.179688,
     "rr2": 1.21,
     "partialExit": true,
-    "trailStop": 48959.45625,
-    "tp1HitTs": null,
+    "trailStop": 49860.671875,
+    "tp1HitTs": 1798216500000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -223242,8 +223286,19 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798216800000,
+    "rMultiple": 1.08,
+    "exitPrice": 49860.671875,
+    "postmortem": {
+      "holdHours": 0.6,
+      "mfeR": 1.3,
+      "maeR": 0.07,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.22,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   }
 ]
