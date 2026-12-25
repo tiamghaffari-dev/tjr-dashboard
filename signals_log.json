@@ -221175,8 +221175,8 @@
     "target2": 50695.710938,
     "rr2": 2.31,
     "partialExit": true,
-    "trailStop": 49258.577344,
-    "tp1HitTs": null,
+    "trailStop": 50187.761719,
+    "tp1HitTs": 1798173600000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -221228,7 +221228,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -221395,8 +221395,8 @@
     "target2": 50695.710938,
     "rr2": 2.54,
     "partialExit": true,
-    "trailStop": 49158.417188,
-    "tp1HitTs": null,
+    "trailStop": 50187.761719,
+    "tp1HitTs": 1798173600000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -221448,7 +221448,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
