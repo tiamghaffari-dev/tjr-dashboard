@@ -16676,7 +16676,7 @@
   },
   "2026-12-24": {
     "handelstag": "2026-12-24",
-    "geschriebenAm": "2026-12-26T02:38:51.715Z",
+    "geschriebenAm": "2026-12-26T11:52:39.370Z",
     "kurse": {
       "URTH": 199.88,
       "IWDA.AS": 132.06,
@@ -16725,18 +16725,18 @@
       "EEM": 57.11,
       "EWJ": 89.87,
       "MCHI": 47.6,
-      "SOL-USD": 61.19,
-      "BTC-USD": 50058.23,
-      "ETH-USD": 1589.25,
-      "XRP-USD": 0.8175,
+      "SOL-USD": 59.98,
+      "BTC-USD": 49251,
+      "ETH-USD": 1572.29,
+      "XRP-USD": 0.8035,
       "GBPUSD=X": 1.2796
     },
     "vix": 14.82,
     "vixPerzentil": 6,
     "schwankung": {
-      "BTC-USD": 60,
-      "ETH-USD": 56.3,
-      "XRP-USD": 45.4,
+      "BTC-USD": 54.4,
+      "ETH-USD": 50.9,
+      "XRP-USD": 43.6,
       "GBPUSD=X": 5.4,
       "^GSPC": 21.1,
       "GC=F": 23.8
