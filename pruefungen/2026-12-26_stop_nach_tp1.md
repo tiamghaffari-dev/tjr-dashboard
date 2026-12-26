@@ -40,3 +40,22 @@ Sonst lautet das Ergebnis: kein Beleg, Stop bleibt auf TP1.
 ## Was danach passiert
 Bei Erfolg: Vorschlag, B als Schattenvariante mitzuschreiben. Entscheidung
 ueber eine echte Aenderung fruehestens bei 180 Trades und nur durch Tiam.
+
+---
+
+## Ergebnis (26.12.2026, nach dem Einchecken des Protokolls gerechnet)
+
+| Gruppe | n | Tage | Differenz B minus A | Standardfehler |
+|---|---|---|---|---|
+| Beobachtungen | 845 | 89 | minus 0,007 R | 0,029 R |
+| erste Haelfte | 422 | 59 | minus 0,048 R | 0,033 R |
+| zweite Haelfte | 423 | 31 | plus 0,033 R | 0,045 R |
+| echte Trades | 40 | 31 | minus 0,038 R | 0,118 R |
+
+Urteil: KEIN BELEG. Keines der ersten drei Kriterien ist erfuellt. Der Stop
+bleibt auf TP1.
+
+TP2 wird mit B viel oefter erreicht (674 statt 216 Mal), dafuer kosten die
+Rueckfaelle bis zum Einstieg genau so viel. Zaehlt man bei derselben Kerze TP2
+zuerst, aendert sich nichts (minus 0,014 R). Funding fehlt; es wuerde B eher
+schlechter machen, weil dort 12 % laenger als 8 Stunden laufen.

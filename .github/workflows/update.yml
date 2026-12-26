@@ -73,6 +73,8 @@ on:
 
 permissions:
   contents: write
+  # Nur fuer den Schritt "Nachfolger starten" ganz unten (26.12.2026).
+  actions: write
 
 # Nur EIN Lauf gleichzeitig. Zwei Gruende:
 #  1. Zwei gleichzeitig schreibende Laeufe kaemen sich beim Push ins Gehege
@@ -94,6 +96,9 @@ jobs:
     # 285 Minuten Schlaf plus gut 15 Minuten Arbeit, also etwa 5 Stunden.
     timeout-minutes: 330
     steps:
+      - name: Startzeit merken
+        run: echo "START_TS=$(date +%s)" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
@@ -229,3 +234,43 @@ jobs:
           done
 
           echo "Schleife beendet. Ein wartender Lauf uebernimmt jetzt."
+
+      # ======================================================================
+      # NACHFOLGER STARTEN (26.12.2026, von Tiam freigegeben)
+      # ======================================================================
+      # Gemessen 16.11. bis 25.12., Werktage: im Fenster 9-10 Uhr Wien lief nur
+      # in rund 65 % der Zeit ein Job, 15-17 Uhr nur in rund 46 %. Ein Lauf
+      # endet nach fuenf Stunden, und GitHub laesst den naechsten Zeitplan-
+      # Start oft erst Stunden spaeter durch. Deshalb startet jeder Lauf zum
+      # Schluss selbst seinen Nachfolger. workflow_dispatch ist die Ausnahme,
+      # die auch mit dem eingebauten Token einen neuen Lauf ausloest - es
+      # braucht kein eigenes Token und keinen fremden Dienst.
+      #
+      # Bremsen:
+      #  - !cancelled(): ein von Hand abgebrochener Lauf startet nichts mehr.
+      #  - nur Mo-Fr (UTC), wie der Zeitplan. Montags weckt ihn der Cron.
+      #  - nur nach mindestens 10 Minuten Laufzeit, sonst wuerde ein sofort
+      #    scheiternder Lauf sich endlos selbst neu starten.
+      #  - nur wenn nicht ohnehin schon einer wartet.
+      # Der Cron bleibt als Sicherheitsnetz bestehen.
+      - name: Nachfolger starten
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          LAUFZEIT=$(( $(date +%s) - ${START_TS:-$(date +%s)} ))
+          TAG=$(date -u +%u)
+          if [ "$TAG" -gt 5 ]; then echo "Wochenende - kein Nachfolger."; exit 0; fi
+          if [ "$LAUFZEIT" -lt 600 ]; then echo "Nur ${LAUFZEIT}s gelaufen - kein Nachfolger, der Cron uebernimmt."; exit 0; fi
+          WARTEND=0
+          for s in pending queued; do
+            n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow=update.yml --status "$s" --json databaseId -q length 2>/dev/null)
+            WARTEND=$((WARTEND + ${n:-0}))
+          done
+          if [ "$WARTEND" -gt 0 ]; then echo "Es wartet schon ein Lauf - nichts zu tun."; exit 0; fi
+          if gh workflow run update.yml -R "$GITHUB_REPOSITORY" --ref main; then
+            echo "Nachfolger gestartet."
+          else
+            echo "::warning::Nachfolger liess sich nicht starten - der Cron uebernimmt."
+          fi

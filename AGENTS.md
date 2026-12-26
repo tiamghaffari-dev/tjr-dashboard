@@ -199,13 +199,16 @@ Offen und von Tiam noch nicht entschieden:
 4. **Long-Seite** — seit November praktisch ungetestet (2 Long im November,
    0 im Dezember), weil der Markt fiel. Wenn er dreht, fehlen Vergleichsdaten.
 
-## 8. Die Selbstjustierung läuft bereits
+## 8. Die Selbstjustierung schlägt nur noch vor (seit 26.12.2026)
 
-`auto_tune.js` ist **aktiv und läuft in jedem Durchlauf**, nicht erst ab 200
-Trades. Sie ändert nur dann etwas, wenn der Unterschied über
-`MIN_UNTERSCHIED_R = 0.20` liegt. Letzte tatsächliche Änderung: 10.09.2026
-(`MAX_TP1_ADR_MULT` 0,75 -> 0,8). Seither hat sie nichts gefunden, das groß
-genug war — das ist beabsichtigtes Verhalten, kein Defekt.
+`auto_tune.js` läuft weiter in jedem Durchlauf, ändert aber **keinen Wert**
+mehr (`NUR_VORSCHLAGEN = true`). Was sie geändert hätte, steht als `VORSCHLAG`
+im Log des Laufs. Scharf stellen darf das nur Tiam, frühestens bei der
+Auswertung um 180 Trades.
+
+Tatsächliche Änderungen bisher: 10.09.2026 (`MAX_TP1_ADR_MULT` 0,75 -> 0,8) und
+24.09.2026 (`NEWS_FENSTER_MIN` 30 -> 45). Beide lagen unter 2 Standardfehlern.
+Hier stand bis 26.12. fälschlich nur die erste.
 
 Sie justiert **Zahlenwerte innerhalb harter Grenzen**. Sie schreibt keinen
 eigenen Code und darf das auch nicht.

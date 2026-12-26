@@ -48,6 +48,15 @@
 // Rauschen abgeraeumt werden - eine Automatik darf Sicherheiten nicht
 // aufweichen, auch wenn die Statistik kurzfristig dafuer spraeche.
 
+// NUR VORSCHLAGEN (26.12.2026, von Tiam entschieden): Bis zur Auswertung bei
+// rund 180 Trades aendert die Selbstjustierung keinen Wert mehr, sie meldet nur
+// noch, was sie geaendert haette. Grund: die Schwelle von 0,20 R liegt bei
+// kleinen Gruppen weit unter dem Rauschen, und eine Aenderung mitten in der
+// Ruhephase macht die Trades davor und danach unvergleichbar. Die aktiven
+// Werte in tuning.json bleiben genau so, wie sie an diesem Tag waren.
+// Wieder scharf stellen: nur durch Tiam, auf false setzen.
+const NUR_VORSCHLAGEN = true;
+
 const MIN_PRO_GRUPPE = 8;      // Trades je Vergleichsgruppe
 const COOLDOWN_TAGE = 14;      // Ruhe nach einer Aenderung
 const MIN_UNTERSCHIED_R = 0.20; // Ertrag pro Trade, ab dem es zaehlt
@@ -174,6 +183,7 @@ function erkundungsZiel(geschlossen) {
 function tageswerte(stand, signalsLog, datumStr) {
   const s = bereinigen(stand);
   const werte = { ...s.aktiv };
+  if (NUR_VORSCHLAGEN) return { werte, erkundet: null };  // auch kein Probieren
   const ziel = erkundungsZiel(auswertbar(signalsLog, true));
   if (!ziel) return { werte, erkundet: null };
 
@@ -260,6 +270,12 @@ function justiere(stand, signalsLog, jetztIso) {
       bericht.push(`${schluessel}: Schritt wuerde nichts aendern (Grenze erreicht) - bleibt bei ${jetzt}.`);
       continue;
     }
+    if (NUR_VORSCHLAGEN) {
+      bericht.push(`VORSCHLAG ${schluessel}: ${jetzt} -> ${neu} (nicht uebernommen). `
+        + `${beste.wert} brachte ${beste.schnittR.toFixed(2)}R (${beste.n} Trades) gegen `
+        + `${schlechteste.schnittR.toFixed(2)}R bei ${schlechteste.wert} (${schlechteste.n} Trades).`);
+      continue;
+    }
     s.aktiv[schluessel] = neu;
     const eintrag = {
       wann: jetztIso || new Date().toISOString(),
@@ -277,7 +293,7 @@ function justiere(stand, signalsLog, jetztIso) {
 
 if (typeof module !== "undefined") {
   module.exports = {
-    JUSTIERBAR, MIN_PRO_GRUPPE, COOLDOWN_TAGE, MIN_UNTERSCHIED_R, ERKUNDUNG_ANTEIL,
+    JUSTIERBAR, NUR_VORSCHLAGEN, MIN_PRO_GRUPPE, COOLDOWN_TAGE, MIN_UNTERSCHIED_R, ERKUNDUNG_ANTEIL,
     standardwerte, bereinigen, vergleiche, justiere,
     auswertbar, tagesZahl, erkundungsZiel, tageswerte,
   };
