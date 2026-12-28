@@ -228285,5 +228285,78 @@
       "gesendetTs": 1798467295063
     },
     "benachrichtigt": true
+  },
+  {
+    "id": "^GSPC-1798469468437",
+    "asset": "^GSPC",
+    "direction": "LONG",
+    "entryTs": 1798469468437,
+    "entry": 735.51001,
+    "stop": 733.338013,
+    "target": 738.86499,
+    "rr": 1.54,
+    "target2": 740.469971,
+    "rr2": 2.28,
+    "partialExit": true,
+    "trailStop": 733.338013,
+    "tp1HitTs": null,
+    "bias": "bullish",
+    "sweepType": "sell_side_sweep",
+    "confirmationKind": "iFVG",
+    "zoneKind": "Equilibrium",
+    "rules": {
+      "R1-key-levels": "ok",
+      "R2-session": "ok",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "ok",
+      "R10-htf-vorrang": "ok",
+      "R11-kein-trade-nach-verlust": "ok",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 6,
+      "bewertbar": 6,
+      "fehlend": []
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bullish",
+    "weeklyBiasAtEntry": "bullish",
+    "zonentiefe": 0.743,
+    "fillTs": 1798451477000,
+    "fuellGeprueft": true,
+    "beobachtung": false,
+    "beobachtungGrund": null,
+    "signalTf": "5m",
+    "umfeld": {
+      "handelstag": "2026-12-28",
+      "quelle": "live",
+      "vix": 16.88,
+      "vixPerzentil": 39,
+      "schwankung": 20.6,
+      "schwankungStufe": "hoch",
+      "sektorAllesRauschen": true,
+      "termineHeute": 0
+    },
+    "status": "open",
+    "resolvedTs": null,
+    "rMultiple": null,
+    "bybit": {
+      "ok": false,
+      "grund": "Asset nicht im Demo-Versuch: ^GSPC",
+      "gesendetTs": 1798469477042
+    },
+    "benachrichtigt": true
   }
 ]
