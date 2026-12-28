@@ -228298,8 +228298,8 @@
     "target2": 740.469971,
     "rr2": 2.28,
     "partialExit": true,
-    "trailStop": 733.338013,
-    "tp1HitTs": null,
+    "trailStop": 738.86499,
+    "tp1HitTs": 1798468200000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "iFVG",
@@ -228349,15 +228349,27 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "win",
+    "resolvedTs": 1798468380000,
+    "rMultiple": 1.54,
     "bybit": {
       "ok": false,
       "grund": "Asset nicht im Demo-Versuch: ^GSPC",
       "gesendetTs": 1798469477042
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 738.86499,
+    "postmortem": {
+      "holdHours": 4.7,
+      "mfeR": 1.58,
+      "maeR": -0.02,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.31,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "BTCUSD-1798471029755",
