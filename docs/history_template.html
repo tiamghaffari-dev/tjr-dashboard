@@ -72,7 +72,9 @@
   /* Zehn Spalten passen auf keinem schmalen Schirm nebeneinander. Statt die
      Seite breiter werden zu lassen, scrollt die Tabelle fuer sich. */
   #tableWrap, .tabellenrahmen { overflow-x: auto; }
-  #tableWrap table { min-width: 980px; }
+  #tableWrap table { min-width: 1240px; }
+  #tableWrap .geld { text-align: right; padding-right: 18px; font-variant-numeric: tabular-nums; }
+  #tableWrap .klein { font-size: 0.6875rem; line-height: 1.45; }
 
   .analyse-block { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--rand); }
   .analyse-titel { font-size: 0.9375rem; font-weight: 600; color: var(--schrift);
@@ -108,6 +110,27 @@
                  font-variant-numeric: tabular-nums; }
   .konto-start { font-size: 0.8125rem; color: var(--leiser);
                  margin-left: auto; text-align: right; }
+  .konto-legende { display: flex; gap: 6px 22px; flex-wrap: wrap; margin-top: 9px;
+                   font-size: 0.8125rem; color: var(--leise); }
+  .konto-legende i { display: inline-block; width: 14px; height: 2px;
+                     vertical-align: middle; margin-right: 7px; }
+  .konto-stand { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+                 gap: 12px 20px; margin: 15px 0 0; padding-top: 14px;
+                 border-top: 1px solid var(--rand); }
+  .konto-stand dt { font-size: 0.8125rem; color: var(--leiser); }
+  .konto-stand dd { margin: 2px 0 0; font-size: 1.0625rem; font-weight: 600;
+                    font-variant-numeric: tabular-nums; }
+  .konto-stand small { font-size: 0.8125rem; font-weight: 400; color: var(--leiser); }
+  .alte-rechnung { margin-top: 12px; }
+  .alte-rechnung > summary { cursor: pointer; list-style: none; font-size: 0.8125rem;
+                             color: var(--leiser); padding: 2px 0; width: fit-content; }
+  .alte-rechnung > summary::-webkit-details-marker { display: none; }
+  .alte-rechnung > summary:hover { color: var(--akzent); }
+  .alte-rechnung > summary:focus-visible { outline: 2px solid var(--akzent);
+                                           outline-offset: 3px; border-radius: 3px; }
+  .alte-rechnung .konto-kasten { margin-top: 10px; }
+  .alte-hinweis { font-size: 0.8125rem; color: var(--leise); line-height: 1.6;
+                  max-width: 76ch; margin: 0 0 14px; }
   @media (max-width: 620px) {
     .konto-start { margin-left: 0; text-align: left; flex-basis: 100%; }
   }
@@ -405,7 +428,166 @@ function computeEquityCurve(signals, risikoFn, ohneGebuehren) {
   return { points, realizedBalance: balance, currentBalance, pnlById, metaById, gebuehrenSumme, startBalance: EQUITY_START_BALANCE };
 }
 
-function renderEquitySvg(points, pointsB) {
+/* ===========================================================================
+ * REALISTISCHES KONTO (28.12.2026)
+ *
+ * Tiam: die 100.000-$-Rechnung oben setzt jeden Trade auf das volle Konto,
+ * auch wenn gerade andere laufen. Dasselbe Geld steckt dann mehrfach drin,
+ * und so eine Position koennte man gar nicht aufmachen. Seine Entscheidung:
+ *
+ *   Start 3.000 $.
+ *   Jeder neue Trade bekommt hoechstens zwei Drittel vom gerade FREIEN Geld.
+ *   Belegtes Geld bleibt gesperrt, bis der Trade ganz zu ist.
+ *   Hoechstens 1 % Risiko je Trade, alle offenen zusammen hoechstens 2 %.
+ *   Hebel hoechstens 2x.
+ *
+ * Reine Buchhaltung, wie die Kurve darueber: kein Signal, kein Einstieg, kein
+ * Stop, kein Ziel und kein protokollierter Trade aendert sich dadurch.
+ *
+ * WIE DIE REGELN IM EINZELNEN GELESEN SIND:
+ *
+ * - Eigenes Geld = Positionsgroesse / Hebel. Der Hebel steht fest auf 2, damit
+ *   moeglichst viel fuer einen zweiten Trade frei bleibt.
+ * - Von den Deckeln gewinnt immer der engste (Geld, 1 % Risiko, 2 % gesamt).
+ * - Was innerhalb von 5 Minuten aufgeht, gilt als gleichzeitig: oefter schaut
+ *   die Engine nicht. Solche Trades teilen sich freies Geld und Risiko gleich.
+ * - Nach TP1 liegt der Stop der Resthaelfte auf TP1, die kann also nichts mehr
+ *   verlieren und zaehlt nicht mehr zum offenen Risiko. Ihr Geld bleibt
+ *   trotzdem gesperrt, und zwar das ganze - strenger als an der Boerse.
+ * - Kerzen haben nur 5-Minuten-Aufloesung. Damit Geld nie doppelt verwendet
+ *   wird, ist es erst 5 Minuten nach der Ausstiegskerze wieder frei.
+ * - Positionen unter 10 % des Kontos entfallen, das lohnt die Gebuehr nicht.
+ *
+ * KOSTEN: fuer alle sechs Werte die Bybit-Perpetual-Saetze. Die IBKR-Saetze
+ * der alten Kurve passen hier nicht - dort gibt es Mindestgebuehren und
+ * Kontraktgroessen, die ein 3.000-$-Konto gar nicht erreicht. Am Stop kommt
+ * noch etwas Rutscher (Slippage) dazu. Funding fehlt.
+ *
+ * Alle Zeiten hier (fillTs, tp1HitTs, resolvedTs) sind schon Pseudozeit, also
+ * dieselbe Uhr. entryTs NICHT dazumischen.
+ * =========================================================================== */
+const KONTO_REGELN = {
+  start: 3000,
+  anteilVomFreien: 2 / 3,
+  risikoJeTrade: 0.01,
+  risikoGesamt: 0.02,
+  hebel: 2,
+  mindestPosition: 0.10,          // Anteil vom Konto
+  gleichzeitigMs: 5 * 60 * 1000,
+  kerzeMs: 5 * 60 * 1000,
+};
+const KONTO_SAETZE = { maker: 0.0002, taker: 0.00055, rutscher: 0.0002 };
+
+/** Ausstiege eines Trades: wann, welcher Anteil, wie viel R, welcher Satz. */
+function kontoAusstiege(r) {
+  const amStop = KONTO_SAETZE.taker + KONTO_SAETZE.rutscher;
+  const amZiel = KONTO_SAETZE.maker;
+  const zu = bewertbar(r);
+  const ueberTp1 = r.tp1HitTs && r.tp1HitTs > r.fillTs && typeof r.rr === "number";
+  const ende = zu ? Math.max(r.resolvedTs, r.tp1HitTs || 0, r.fillTs) + KONTO_REGELN.kerzeMs : null;
+  if (!ueberTp1) {
+    return zu ? [{ ts: ende, anteil: 1, R: r.rMultiple, satz: r.rMultiple > 0 ? amZiel : amStop, letzter: true }] : [];
+  }
+  const legs = [{ ts: r.tp1HitTs, anteil: 0.5, R: r.rr, satz: amZiel, letzter: false }];
+  // rMultiple ist der Schnitt beider Haelften. Liegt er ueber TP1, hat die
+  // zweite Haelfte ihr Ziel erreicht (Limit), sonst den Stop auf TP1 (Markt).
+  if (zu) legs.push({ ts: ende, anteil: 0.5, R: 2 * r.rMultiple - r.rr,
+                      satz: r.rMultiple > r.rr + 0.02 ? amZiel : amStop, letzter: true });
+  return legs;
+}
+
+function computeKonto(signals) {
+  const K = KONTO_REGELN;
+  const liste = signals
+    .filter((r) => !r.beobachtung && r.fillTs && r.entry && Math.abs(r.entry - r.stop) > 0
+      && ((bewertbar(r) && typeof r.rMultiple === "number" && r.resolvedTs)
+        || r.status === "open" || r.status === "partial"))
+    .sort((a, b) => a.fillTs - b.fillTs);
+
+  let balance = K.start, gebuehrenSumme = 0;
+  const offen = new Map();   // id -> { r, position, rest, eigenes, tp1 }
+  const byId = new Map();
+  const points = [{ ts: liste.length ? liste[0].fillTs : toPseudoTs(Date.now()), balance }];
+  const stopAnteil = (r) => Math.abs(r.entry - r.stop) / r.entry;
+  const gebunden = () => [...offen.values()].reduce((s, p) => s + p.eigenes, 0);
+  const risikoOffen = () => [...offen.values()].reduce((s, p) => s + (p.tp1 ? 0 : p.position * stopAnteil(p.r)), 0);
+
+  // Alle Ausstiege vorab, zeitlich sortiert. Sie werden verbucht, sobald der
+  // naechste Einstieg NACH ihnen liegt - bei Gleichstand ist das Geld noch weg.
+  const raus = liste.flatMap((r) => kontoAusstiege(r).map((g) => ({ ...g, r })))
+    .sort((a, b) => a.ts - b.ts || (a.letzter ? 1 : 0) - (b.letzter ? 1 : 0));
+  let ri = 0;
+  const verbucheBis = (ts) => {
+    for (; ri < raus.length && raus[ri].ts < ts; ri++) {
+      const g = raus[ri], p = offen.get(g.r.id);
+      if (!p) continue;                         // wurde nie eroeffnet
+      const teil = g.letzter ? p.rest : p.position * g.anteil;
+      const kosten = teil * g.satz;
+      const gewinn = teil * stopAnteil(g.r) * g.R - kosten;
+      const e = byId.get(g.r.id);
+      p.rest -= teil;
+      p.tp1 = true;
+      balance += gewinn;
+      gebuehrenSumme += kosten;
+      e.pnl += gewinn;
+      e.gebuehr += kosten;
+      if (g.letzter) offen.delete(g.r.id);
+      points.push({ ts: g.ts, balance });
+    }
+  };
+
+  for (let i = 0; i < liste.length;) {
+    const t0 = liste[i].fillTs;
+    const gruppe = [];
+    while (i < liste.length && liste[i].fillTs - t0 <= K.gleichzeitigMs) gruppe.push(liste[i++]);
+    verbucheBis(t0);
+    const frei = Math.max(0, balance - gebunden());
+    const geldDeckel = frei * Math.min(K.anteilVomFreien, 1 / gruppe.length);
+    const risikoFrei = Math.max(0, balance * K.risikoGesamt - risikoOffen()) / gruppe.length;
+    const risikoDeckel = Math.min(balance * K.risikoJeTrade, risikoFrei);
+    const basis = balance;
+    for (const r of gruppe) {
+      const s = stopAnteil(r);
+      const nachGeld = geldDeckel * K.hebel, nachRisiko = risikoDeckel / s;
+      const position = Math.min(nachGeld, nachRisiko);
+      if (position < K.mindestPosition * basis) {
+        byId.set(r.id, { dabei: false, grund: nachGeld <= nachRisiko ? "kein Geld frei" : "Risiko-Grenze erreicht" });
+        continue;
+      }
+      const eintritt = position * KONTO_SAETZE.maker;
+      balance -= eintritt;
+      gebuehrenSumme += eintritt;
+      offen.set(r.id, { r, position, rest: position, eigenes: position / K.hebel, tp1: false });
+      byId.set(r.id, {
+        dabei: true, position, eigenes: position / K.hebel, hebel: K.hebel,
+        verlust: position * s, verlustAnteil: position * s / basis,
+        kostenAmStop: eintritt + position * (KONTO_SAETZE.taker + KONTO_SAETZE.rutscher),
+        freiVorher: frei, gebuehr: eintritt, pnl: -eintritt,
+      });
+    }
+  }
+  verbucheBis(Infinity);
+
+  // Was jetzt noch offen ist, zum aktuellen Kurs bewertet.
+  let currentBalance = balance;
+  for (const [id, p] of offen) {
+    const u = typeof p.r.unrealizedR === "number" ? p.rest * stopAnteil(p.r) * p.r.unrealizedR : 0;
+    byId.get(id).pnl += u;
+    currentBalance += u;
+  }
+  if (offen.size) points.push({ ts: toPseudoTs(Date.now()), balance: currentBalance, unrealized: true });
+
+  const alle = [...byId.values()];
+  return {
+    points, byId, realizedBalance: balance, currentBalance, startBalance: K.start, gebuehrenSumme,
+    offen: offen.size, gebunden: gebunden(), frei: Math.max(0, balance - gebunden()), risikoOffen: risikoOffen(),
+    dabei: alle.filter((e) => e.dabei).length, ausgelassen: alle.filter((e) => !e.dabei).length,
+  };
+}
+
+// start: Hoehe der gestrichelten Startlinie. alsVergleich: zweite Kurve ist die
+// alte Rechnung (grau, ohne Teststart-Marke) statt des Staffel-Experiments.
+function renderEquitySvg(points, pointsB, start = EQUITY_START_BALANCE, alsVergleich = false) {
   const width = 1132, height = 130;
   if (points.length < 2) {
     return `<div style="font-size:12px;color:#7c8399;padding:20px 0;text-align:center;">Noch kein aufgeloester Trade — Kurve startet beim ersten Win/Loss.</div>`;
@@ -413,8 +595,8 @@ function renderEquitySvg(points, pointsB) {
   // Beide Kurven teilen sich Achse und Massstab, sonst waere der Vergleich
   // optisch wertlos - zwei verschieden skalierte Linien sehen immer gleich aus.
   const alleB = points.map((p) => p.balance).concat((pointsB || []).map((p) => p.balance));
-  const minB = Math.min(...alleB, EQUITY_START_BALANCE);
-  const maxB = Math.max(...alleB, EQUITY_START_BALANCE);
+  const minB = Math.min(...alleB, start);
+  const maxB = Math.max(...alleB, start);
   const pad = (maxB - minB) * 0.12 || maxB * 0.02 || 100;
   const lo = minB - pad, hi = maxB + pad;
   const alleTs = points.concat(pointsB || []).map((p) => p.ts);
@@ -431,9 +613,9 @@ function renderEquitySvg(points, pointsB) {
     const uPoint = points[points.length - 1];
     unrealizedPath = `M${x(last.ts).toFixed(1)},${y(last.balance).toFixed(1)} L${x(uPoint.ts).toFixed(1)},${y(uPoint.balance).toFixed(1)}`;
   }
-  const finalUp = points[points.length - 1].balance >= EQUITY_START_BALANCE;
+  const finalUp = points[points.length - 1].balance >= start;
   const color = finalUp ? "#4fff9c" : "#ff6b6b";
-  const startY = y(EQUITY_START_BALANCE).toFixed(1);
+  const startY = y(start).toFixed(1);
 
   // Zweite Kurve (gestaffelter Einsatz) duenner und in anderer Farbe, damit
   // klar ist, welche die echte Buchhaltung ist und welche das Experiment.
@@ -444,13 +626,13 @@ function renderEquitySvg(points, pointsB) {
   }
   // Senkrechte Marke: ab hier ist es ein echter Test.
   const testTs = toPseudoTs(Date.parse(STAFFEL_TESTSTART + "T00:00:00Z"));
-  const testX = (testTs > minTs && testTs < maxTs) ? x(testTs).toFixed(1) : null;
+  const testX = (!alsVergleich && testTs > minTs && testTs < maxTs) ? x(testTs).toFixed(1) : null;
 
   return `
     <svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" preserveAspectRatio="none" style="display:block;">
       <line x1="0" y1="${startY}" x2="${width}" y2="${startY}" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4,3" />
       ${testX ? `<line x1="${testX}" y1="0" x2="${testX}" y2="${height}" stroke="rgba(125,211,252,0.35)" stroke-width="1" />` : ""}
-      ${pfadB ? `<path d="${pfadB}" fill="none" stroke="#7dd3fc" stroke-width="1.4" opacity="0.85" />` : ""}
+      ${pfadB ? `<path d="${pfadB}" fill="none" stroke="${alsVergleich ? "#8c94a6" : "#7dd3fc"}" stroke-width="1.4" opacity="0.85" />` : ""}
       <path d="${realizedPath}" fill="none" stroke="${color}" stroke-width="2" />
       ${unrealizedPath ? `<path d="${unrealizedPath}" fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="4,3" opacity="0.7" />` : ""}
     </svg>`;
@@ -461,26 +643,112 @@ function fmtUsd(n) {
   return (r >= 0 ? "" : "-") + "$" + Math.abs(r).toLocaleString("de-DE");
 }
 
-function renderEquity(eq, eqB, signale, eqBrutto) {
+/** Geldbetrag mit Cent - bei 3.000 $ geht es je Trade um kleine Summen. */
+function fmtUsdCent(n) {
+  const r = Math.round(n * 100) / 100;
+  return (r >= 0 ? "" : "-") + "$" + Math.abs(r).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fmtProzent(x, stellen = 1) { return (x * 100).toFixed(stellen).replace(".", ",") + "&nbsp;%"; }
+function fmtVorzeichen(x) { return (x >= 0 ? "+" : "&minus;") + fmtProzent(Math.abs(x)); }
+
+function renderEquity(konto, eq, eqB, signale, eqBrutto) {
   const el = document.getElementById("equitySection");
-  const delta = eq.currentBalance - eq.startBalance;
-  const deltaPct = (delta / eq.startBalance) * 100;
+  const delta = konto.currentBalance - konto.startBalance;
   const up = delta >= 0;
-  const sign = up ? "+" : "";
   const farbe = up ? "var(--rauf)" : "var(--runter)";
+  // Alte Kurve auf denselben Start umgerechnet, sonst waeren 3.000 $ neben
+  // 100.000 $ nur ein Strich am Boden. Verglichen wird also der Verlauf in %.
+  const faktor = konto.startBalance / eq.startBalance;
+  const altePunkte = eq.points.map((p) => ({ ...p, balance: p.balance * faktor }));
+  const altProzent = eq.currentBalance / eq.startBalance - 1;
   el.innerHTML = `
     <div class="konto-kasten">
       <div class="konto-kopf">
         <div>
-          <div class="konto-label">Kontostand simuliert &mdash; nach Geb&uuml;hren</div>
-          <div class="konto-wert" style="color:${farbe};">${fmtUsd(eq.currentBalance)}</div>
+          <div class="konto-label">Realistisches Konto, nach Geb&uuml;hren</div>
+          <div class="konto-wert" style="color:${farbe};">${fmtUsd(konto.currentBalance)}</div>
         </div>
-        <div class="konto-delta" style="color:${farbe};">${sign}${fmtUsd(delta)} &middot; ${sign}${deltaPct.toFixed(1)}%</div>
-        <div class="konto-start">100.000&nbsp;$ Start &middot; 1&nbsp;% Risiko je Trade &middot; kein echtes Geld</div>
+        <div class="konto-delta" style="color:${farbe};">${up ? "+" : ""}${fmtUsd(delta)} (${fmtVorzeichen(delta / konto.startBalance)})</div>
+        <div class="konto-start">${fmtUsd(konto.startBalance)} Start, simuliert, kein echtes Geld</div>
       </div>
-      ${renderEquitySvg(eq.points, eqB ? eqB.points : null)}
-      ${nettoKasten(eq, signale, eqBrutto)}
-      ${eqB ? staffelKasten(eq, eqB, signale) : ""}
+      ${renderEquitySvg(konto.points, altePunkte, konto.startBalance, true)}
+      <div class="konto-legende">
+        <span><i style="background:${farbe};"></i>Realistisch: ${fmtVorzeichen(delta / konto.startBalance)}</span>
+        <span><i style="background:var(--leise);"></i>Alte Rechnung zum Vergleich: ${fmtVorzeichen(altProzent)}</span>
+      </div>
+      <dl class="konto-stand">
+        <div><dt>Gerade gebunden</dt><dd>${fmtUsd(konto.gebunden)}</dd></div>
+        <div><dt>Noch frei</dt><dd>${fmtUsd(konto.frei)}</dd></div>
+        <div><dt>Offene Trades</dt><dd>${konto.offen}</dd></div>
+        <div><dt>M&ouml;glicher Verlust gesamt</dt><dd>${fmtUsdCent(konto.risikoOffen)} <small>${fmtProzent(konto.risikoOffen / konto.realizedBalance)}</small></dd></div>
+      </dl>
+      ${kontoKasten(konto)}
+    </div>
+    <details class="alte-rechnung">
+      <summary>Alte Rechnung mit 100.000&nbsp;$ ansehen &rarr;</summary>
+      <div class="konto-kasten">
+        <p class="alte-hinweis">
+          Hier rechnet jeder Trade mit dem ganzen Konto, auch wenn schon andere laufen. Dasselbe Geld steckt also oft
+          mehrfach drin, und einen Hebel-Deckel gibt es nicht. Zum Vergleichen gut, als Kontostand nicht realistisch.
+        </p>
+        <div class="konto-kopf">
+          <div>
+            <div class="konto-label">Alte Rechnung, nach Geb&uuml;hren</div>
+            <div class="konto-wert">${fmtUsd(eq.currentBalance)}</div>
+          </div>
+          <div class="konto-delta">${eq.currentBalance >= eq.startBalance ? "+" : ""}${fmtUsd(eq.currentBalance - eq.startBalance)} (${fmtVorzeichen(altProzent)})</div>
+          <div class="konto-start">100.000&nbsp;$ Start, 1&nbsp;% Risiko je Trade</div>
+        </div>
+        ${renderEquitySvg(eq.points, eqB ? eqB.points : null)}
+        ${nettoKasten(eq, signale, eqBrutto)}
+        ${eqB ? staffelKasten(eq, eqB, signale) : ""}
+      </div>
+    </details>`;
+}
+
+/* Unter dem realistischen Konto: Steuerzeile und die Regeln zum Aufklappen. */
+function kontoKasten(konto) {
+  const K = KONTO_REGELN;
+  const gewinn = konto.currentBalance - konto.startBalance;
+  const steuer = gewinn > 0 ? gewinn * STEUERSATZ : 0;
+  const deins = gewinn - steuer;
+  return `
+    <div style="margin-top:15px; padding-top:14px; border-top:1px solid var(--rand);">
+      <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:baseline; font-size:0.875rem;">
+        <div>Gewinn nach Geb&uuml;hren <strong>${fmtUsd(gewinn)}</strong></div>
+        <div style="color:var(--warn);">&minus; Steuer ${fmtUsd(steuer)}</div>
+        <div>= <strong style="color:${deins >= 0 ? "var(--rauf)" : "var(--runter)"};">${fmtUsd(deins)}</strong> w&auml;re deins</div>
+      </div>
+      <details style="margin-top:11px;">
+        <summary style="cursor:pointer; font-size:0.8125rem; color:var(--leiser); list-style:none;">
+          Wie hier gerechnet wird &rarr;
+        </summary>
+        <div style="font-size:0.8125rem; color:var(--leise); line-height:1.6; margin-top:10px; max-width:76ch;">
+          <p style="margin:0 0 9px;">
+            <strong>Geld nur einmal.</strong> Ein neuer Trade bekommt h&ouml;chstens zwei Drittel vom gerade freien Geld.
+            Das bleibt gesperrt, bis der Trade ganz zu ist. Gehen mehrere innerhalb von 5 Minuten auf, teilen sie
+            sich das freie Geld gleichm&auml;&szlig;ig.
+          </p>
+          <p style="margin:0 0 9px;">
+            <strong>Verlust begrenzt.</strong> H&ouml;chstens 1&nbsp;% vom Konto je Trade und 2&nbsp;% f&uuml;r alle offenen
+            zusammen, plus Geb&uuml;hren. Springt der Kurs &uuml;ber den Stop, kann es mehr werden.
+          </p>
+          <p style="margin:0 0 9px;">
+            <strong>Hebel 2.</strong> Position = eigenes Geld &times; 2. W&auml;re sie kleiner als 10&nbsp;% vom Konto,
+            wird der Trade ausgelassen. Bisher waren ${konto.dabei} Trades dabei, ${konto.ausgelassen} ausgelassen.
+          </p>
+          <p style="margin:0 0 9px;">
+            <strong>Kosten bisher ${fmtUsd(konto.gebuehrenSumme)}.</strong> Angenommen sind f&uuml;r alle sechs Werte die
+            S&auml;tze der Bybit-Perpetuals: 0,02&nbsp;% bei Limit, 0,055&nbsp;% am Stop, dazu 0,02&nbsp;% Rutscher am Stop.
+            Funding fehlt, in echt w&auml;re es also etwas weniger. Auf bybit.eu gibt es diese Perpetuals
+            nach dem Stand vom Dezember 2026 nicht, dort w&auml;re es teurer.
+          </p>
+          <p style="margin:0;">
+            Steuer mit 27,5&nbsp;% angenommen, keine Steuerberatung. Die Trades selbst sind dieselben wie in der alten
+            Rechnung, nur die Geldmenge ist anders.
+          </p>
+        </div>
+      </details>
     </div>`;
 }
 
@@ -617,10 +885,9 @@ function nettoKasten(eq, signale, eqBrutto) {
   return `
     <div style="margin-top:15px; padding-top:14px; border-top:1px solid var(--rand);">
       <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:baseline; font-size:0.875rem;">
-        <div style="color:var(--leiser);">Vom Papier aufs Konto:</div>
         <div>Gewinn nach Geb&uuml;hren <strong>${fmtUsd(gewinnNetto)}</strong></div>
         <div style="color:var(--warn);">&minus; Steuer ${fmtUsd(steuer)}</div>
-        <div>= <strong style="color:${deins >= 0 ? "var(--rauf)" : "var(--runter)"};">${fmtUsd(deins)}</strong> w&auml;re deins</div>
+        <div>= <strong style="color:${deins >= 0 ? "var(--rauf)" : "var(--runter)"};">${fmtUsd(deins)}</strong> nach Steuer</div>
       </div>
       <details style="margin-top:11px;">
         <summary style="cursor:pointer; font-size:0.8125rem; color:var(--leiser); list-style:none;">
@@ -646,8 +913,8 @@ function nettoKasten(eq, signale, eqBrutto) {
           <p style="margin:0 0 9px;">
             <strong>Der Satz t&auml;uscht, der Hebel entscheidet.</strong> 0,055&nbsp;% klingt nach nichts, gilt aber
             vom <em>Positionswert</em> &ndash; nicht vom Geld, das du einsetzt. Bei 10-fachem Hebel zahlst du auf
-            jeden eingesetzten Euro die Geb&uuml;hr von zehn. Was dabei herauskommt, steht in der Tabelle unten
-            je Trade in der Spalte <strong>Einsatz</strong>: Positionswert, Hebel und Geb&uuml;hr in Geld.
+            jeden eingesetzten Euro die Geb&uuml;hr von zehn. In dieser alten Rechnung gibt es keinen Deckel f&uuml;r
+            den Hebel, darum sind die Geb&uuml;hren hier so hoch.
           </p>
           <table style="font-size:0.8125rem; border-collapse:collapse; margin:0 0 11px;"><tbody>${zeilen}</tbody></table>
           <p style="margin:0 0 9px;">
@@ -825,7 +1092,7 @@ function renderPostmortemRow(r) {
     </div>`).join("");
   return `
     <tr class="pm-row">
-      <td colspan="11" style="padding:0 10px 12px 10px;border-bottom:1px solid rgba(255,255,255,0.05);">
+      <td colspan="14" style="padding:0 10px 12px 10px;border-bottom:1px solid rgba(255,255,255,0.05);">
         <details>
           <summary style="cursor:pointer;font-size:11px;color:#7c8399;outline:none;">
             🔎 Obduktion &nbsp;${chips}
@@ -1165,18 +1432,19 @@ function renderFindingValidation() {
 }
 
 /**
- * Inhalt der Spalte "Einsatz": Positionswert, Hebel, Gebuehr - alle drei in
- * Geld. Beobachtungen bekommen NICHTS, das ist kein Geld von Tiam.
- * Fehlt etwas davon, bleibt die Zelle leer statt eine Zahl zu erfinden.
+ * Vier Spalten aus dem realistischen Konto: eigenes Geld, Hebel, Position,
+ * moeglicher Verlust. (Bis 28.12.2026 stand hier eine Spalte "Einsatz" mit dem
+ * Positionswert der 100.000-$-Rechnung - der Name war irrefuehrend, weil man
+ * ihn als eigenes Geld liest.) Was nicht im Konto ist, bekommt keine Zahl.
  */
-function einsatzZelle(r) {
-  if (r.beobachtung) return '<span class="still">&ndash;</span>';
-  const m = EQUITY.metaById.get(r.id);
-  if (!m || !m.positionswert) return '<span class="still">&ndash;</span>';
-  const hebel = m.hebel ? m.hebel.toFixed(1).replace(".", ",") + "&times; Hebel" : "";
-  return `<strong>${fmtUsd(m.positionswert)}</strong>`
-    + `<div class="still" style="font-size:10px;line-height:1.45;">${hebel}</div>`
-    + `<div class="still" style="font-size:10px;line-height:1.45;">Geb&uuml;hr ${fmtUsd(m.gebuehrGeld)}</div>`;
+function kontoZellen(r) {
+  const e = KONTO.byId.get(r.id);
+  if (!e) return '<td class="geld still">&ndash;</td>'.repeat(4);
+  if (!e.dabei) return `<td colspan="4" class="still">Ausgelassen, ${e.grund}</td>`;
+  return `<td class="geld"><strong>${fmtUsd(e.eigenes)}</strong></td>
+            <td class="geld">${String(e.hebel).replace(".", ",")}&times;</td>
+            <td class="geld">${fmtUsd(e.position)}</td>
+            <td class="geld">${fmtUsdCent(e.verlust)}<div class="still klein">${fmtProzent(e.verlustAnteil, 2)} + ${fmtUsdCent(e.kostenAmStop)} Kosten</div></td>`;
 }
 
 function renderTable() {
@@ -1200,10 +1468,13 @@ function renderTable() {
     <table>
       <thead>
         <tr>
-          <th>Datum (Entry)</th><th>Asset</th><th>Richtung</th><th>Entry</th><th>Stop</th>
-          <th>Target</th><th>R:R</th><th>Zone</th>
-          <th title="Wie gro&szlig; die Position ist, in Geld. Darunter der Hebel: Positionswert geteilt durch Kontostand. Die Geb&uuml;hr h&auml;ngt am Positionswert, nicht am eingesetzten Geld &ndash; deshalb steht sie daneben.">Einsatz</th>
+          <th>Datum (Entry)</th><th>Asset</th><th>Richtung</th>
+          <th class="geld" title="Dein eigenes Geld in diesem Trade. Es bleibt gesperrt, bis der Trade zu ist.">Eigenes Geld</th>
+          <th class="geld" title="Positionsgr&ouml;&szlig;e geteilt durch eigenes Geld. H&ouml;chstens 2.">Hebel</th>
+          <th class="geld" title="Eigenes Geld mal Hebel. Davon werden die Geb&uuml;hren berechnet.">Positionsgr&ouml;&szlig;e</th>
+          <th class="geld" title="Was weg ist, wenn der Stop erreicht wird. H&ouml;chstens 1 % vom Konto, dazu die Geb&uuml;hren.">M&ouml;glicher Verlust</th>
           <th>Status</th><th>Ergebnis</th>
+          <th>Entry</th><th>Stop</th><th>Target</th><th>R:R</th><th>Zone</th>
         </tr>
       </thead>
       <tbody>
@@ -1219,11 +1490,17 @@ function renderTable() {
           // als ergebnis" - $ (aus der Kontostand-Simulation) fuehrt jetzt,
           // R steht klein daneben statt als einziger Wert.
           let ergebnis = "–";
-          const pnl = EQUITY.pnlById.get(r.id);
-          if (bewertbar(r)) {
+          // Seit 28.12.2026 aus dem realistischen Konto statt aus der
+          // 100.000-$-Rechnung. Ausgelassene Trades bekommen keinen Betrag.
+          const imKonto = KONTO.byId.get(r.id);
+          const pnl = imKonto && imKonto.dabei ? imKonto.pnl : undefined;
+          if (imKonto && !imKonto.dabei) {
+            const wert = typeof r.rMultiple === "number" ? r.rMultiple : r.unrealizedR;
+            ergebnis = `<span class="still">nicht dabei${typeof wert === "number" ? ` (${wert >= 0 ? "+" : ""}${wert}R)` : ""}</span>`;
+          } else if (bewertbar(r)) {
             const sign = r.rMultiple >= 0 ? "+" : "";
             ergebnis = typeof pnl === "number"
-              ? `${fmtUsd(pnl)} <span style="color:#7c8399;font-size:10px;">(${sign}${r.rMultiple}R)</span>`
+              ? `${fmtUsdCent(pnl)} <span style="color:#7c8399;font-size:10px;">(${sign}${r.rMultiple}R)</span>`
               : `${sign}${r.rMultiple}R`;
           } else if (r.beobachtung) {
             // Nie ein $-Betrag: das ist nicht sein Geld. Nur der R-Wert, grau.
@@ -1234,13 +1511,13 @@ function renderTable() {
           } else if ((r.status === "open" || r.status === "partial") && typeof r.unrealizedR === "number") {
             const sign = r.unrealizedR >= 0 ? "+" : "";
             ergebnis = typeof pnl === "number"
-              ? `${fmtUsd(pnl)} <span style="color:#7c8399;font-size:10px;">(${sign}${r.unrealizedR}R, unrealisiert)</span>`
+              ? `${fmtUsdCent(pnl)} <span style="color:#7c8399;font-size:10px;">(${sign}${r.unrealizedR}R, l&auml;uft noch)</span>`
               : `${sign}${r.unrealizedR}R (unrealisiert)`;
           }
           // Tiam, 2026-07-24: bei partialExit-Trades (2 Key-Level statt
-          // einem) zeigt die Target-Spalte "TP1 / TP2" statt eines Werts.
+          // einem) zeigt die Target-Spalte TP1 und darunter TP2 statt eines Werts.
           const targetCell = r.partialExit && r.target2 != null
-            ? `${r.target ?? "–"} / ${r.target2}`
+            ? `${r.target ?? "–"}<br>${r.target2}`
             : (r.target ?? "–");
           /* Tiam, 23.10.2026: "ich weiss nicht, wo sein Take-Profit war, wo
              sein Stop-Loss war". Hier stand bisher bei jedem Trade, der TP1
@@ -1253,22 +1530,22 @@ function renderTable() {
           const laeuftNoch = r.status === "open" || r.status === "partial";
           const stopCell = wurdeNachgezogen
             ? (laeuftNoch
-                ? `${r.stop ?? "–"} <span class="still">&rarr; ${r.trailStop}</span>`
-                : `${r.stop ?? "–"} <span class="still">(auf ${r.trailStop} nachgezogen)</span>`)
+                ? `${r.stop ?? "–"}<div class="still klein">jetzt ${r.trailStop}</div>`
+                : `${r.stop ?? "–"}<div class="still klein">nachgezogen auf ${r.trailStop}</div>`)
             : (r.stop ?? "–");
           return `
           <tr class="tr-link" data-asset="${r.asset}" data-ts="${r.entryTs}" title="Zum Chart zu diesem Zeitpunkt springen">
             <td>${fmtDate(r.entryTs)}</td>
             <td>${meta.icon} ${meta.display || meta.name}</td>
             <td class="${r.direction === "LONG" ? "dir-long" : "dir-short"}">${r.direction}</td>
+            ${kontoZellen(r)}
+            <td><span class="badge ${statusMeta.cls}">${statusMeta.label}</span></td>
+            <td>${ergebnis}</td>
             <td>${r.entry ?? "–"}</td>
             <td>${stopCell}</td>
             <td>${targetCell}</td>
             <td>${r.rr ? "1:" + r.rr : "–"}</td>
             <td>${r.zoneKind || "–"}</td>
-            <td style="white-space:nowrap;">${einsatzZelle(r)}</td>
-            <td><span class="badge ${statusMeta.cls}">${statusMeta.label}</span></td>
-            <td>${ergebnis}</td>
           </tr>
           ${renderPostmortemRow(r)}`;
         }).join("")}
@@ -1321,7 +1598,8 @@ const EQUITY_GESTAFFELT = computeEquityCurve(DATA.signals, risikoGestaffelt);
 // Nur fuer den Vergleich im Aufklapper: dieselbe Kurve ohne Gebuehren.
 // Wird nicht gezeichnet, nur als Endstand genannt.
 const EQUITY_BRUTTO = computeEquityCurve(DATA.signals, null, true);
-renderEquity(EQUITY, EQUITY_GESTAFFELT, DATA.signals, EQUITY_BRUTTO);
+const KONTO = computeKonto(DATA.signals);
+renderEquity(KONTO, EQUITY, EQUITY_GESTAFFELT, DATA.signals, EQUITY_BRUTTO);
 renderPostmortemPatterns();
 renderFindingValidation();
 renderRuleEffect();
