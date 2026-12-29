@@ -231434,8 +231434,8 @@
     "target2": 47879.238281,
     "rr2": 2.55,
     "partialExit": true,
-    "trailStop": 49365.578125,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -231487,9 +231487,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.78,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 10.1,
+      "mfeR": 1.8,
+      "maeR": -0.7,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.38,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "GCUSD-1798505163406",
@@ -231594,8 +231611,8 @@
     "target2": 47879.238281,
     "rr2": 2.51,
     "partialExit": true,
-    "trailStop": 49349.550781,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -231647,9 +231664,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.74,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 9.9,
+      "mfeR": 1.76,
+      "maeR": -0.73,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.38,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.7R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "XRPUSD-1798505788947",
@@ -231663,8 +231702,8 @@
     "target2": 0.755,
     "rr2": 2.03,
     "partialExit": true,
-    "trailStop": 0.7756,
-    "tp1HitTs": null,
+    "trailStop": 0.755,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -231717,9 +231756,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523403000,
+    "rMultiple": 2.03,
+    "exitPrice": 0.755,
+    "postmortem": {
+      "holdHours": 9.9,
+      "mfeR": 2.32,
+      "maeR": -0.71,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.41,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.7R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "BTCUSD-1798506414586",
@@ -231733,8 +231794,8 @@
     "target2": 47879.238281,
     "rr2": 2.33,
     "partialExit": true,
-    "trailStop": 49273.351563,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -231786,9 +231847,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.56,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 9.7,
+      "mfeR": 1.58,
+      "maeR": -0.92,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.34,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.9R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.8R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "XRPUSD-1798506727428",
@@ -231883,8 +231966,8 @@
     "target2": 47879.238281,
     "rr2": 2.5,
     "partialExit": true,
-    "trailStop": 49343.507813,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -231936,9 +232019,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.73,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 9.2,
+      "mfeR": 1.75,
+      "maeR": -0.75,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.37,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.7R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        }
+      ],
+      "summary": "Stop-Loss: knapp"
+    }
   },
   {
     "id": "XRPUSD-1798508327516",
@@ -231952,8 +232052,8 @@
     "target2": 0.755,
     "rr2": 2.07,
     "partialExit": true,
-    "trailStop": 0.7759,
-    "tp1HitTs": null,
+    "trailStop": 0.755,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -232006,9 +232106,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523403000,
+    "rMultiple": 2.07,
+    "exitPrice": 0.755,
+    "postmortem": {
+      "holdHours": 9.2,
+      "mfeR": 2.37,
+      "maeR": -0.66,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.41,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798508953347",
@@ -232022,8 +232133,8 @@
     "target2": 47879.238281,
     "rr2": 2.68,
     "partialExit": true,
-    "trailStop": 49419.238281,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -232075,9 +232186,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.91,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 9,
+      "mfeR": 1.93,
+      "maeR": -0.57,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.41,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1798509266935",
@@ -232091,8 +232213,8 @@
     "target2": 0.755,
     "rr2": 2.06,
     "partialExit": true,
-    "trailStop": 0.7758,
-    "tp1HitTs": null,
+    "trailStop": 0.755,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -232145,9 +232267,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523403000,
+    "rMultiple": 2.06,
+    "exitPrice": 0.755,
+    "postmortem": {
+      "holdHours": 8.9,
+      "mfeR": 2.35,
+      "maeR": -0.68,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.41,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "BTCUSD-1798511455370",
@@ -232161,8 +232300,8 @@
     "target2": 47879.238281,
     "rr2": 2.51,
     "partialExit": true,
-    "trailStop": 49349.730469,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -232214,9 +232353,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.74,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 8.3,
+      "mfeR": 1.76,
+      "maeR": -0.73,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.38,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.7R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.7R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "ETHUSD-1798511455370",
@@ -232479,8 +232640,8 @@
     "target2": 0.755,
     "rr2": 1.97,
     "partialExit": true,
-    "trailStop": 0.7752,
-    "tp1HitTs": null,
+    "trailStop": 0.755,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -232533,9 +232694,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523403000,
+    "rMultiple": 1.97,
+    "exitPrice": 0.755,
+    "postmortem": {
+      "holdHours": 7.8,
+      "mfeR": 2.26,
+      "maeR": -0.76,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.39,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.8R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.8R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "BTCUSD-1798514268551",
@@ -232549,8 +232732,8 @@
     "target2": 47879.238281,
     "rr2": 2.41,
     "partialExit": true,
-    "trailStop": 49306.75,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -232602,9 +232785,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.64,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 7.5,
+      "mfeR": 1.66,
+      "maeR": -0.84,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.35,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.8R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.8R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "XRPUSD-1798514268551",
@@ -233470,8 +233675,8 @@
     "target2": 47879.238281,
     "rr2": 2.68,
     "partialExit": true,
-    "trailStop": 49304.942969,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -233523,9 +233728,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.85,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 4.3,
+      "mfeR": 1.87,
+      "maeR": -0.13,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.37,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1798528051635",
@@ -234058,8 +234274,8 @@
     "target2": 47879.238281,
     "rr2": 2.05,
     "partialExit": true,
-    "trailStop": 49060.275,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -234111,9 +234327,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.21,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 1.8,
+      "mfeR": 1.24,
+      "maeR": -0.24,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.24,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798536118843",
@@ -234127,8 +234354,8 @@
     "target2": 47879.238281,
     "rr2": 2.08,
     "partialExit": true,
-    "trailStop": 49072.146094,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -234180,9 +234407,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.25,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 1.5,
+      "mfeR": 1.27,
+      "maeR": -0.18,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.25,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798537049009",
@@ -234196,8 +234434,8 @@
     "target2": 47879.238281,
     "rr2": 2.04,
     "partialExit": true,
-    "trailStop": 49054.985938,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -234249,9 +234487,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.2,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 1.2,
+      "mfeR": 1.22,
+      "maeR": 0.04,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.24,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798537981632",
@@ -234265,8 +234514,8 @@
     "target2": 47879.238281,
     "rr2": 1.98,
     "partialExit": true,
-    "trailStop": 49032.083594,
-    "tp1HitTs": null,
+    "trailStop": 48202.648438,
+    "tp1HitTs": 1798523100000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -234318,9 +234567,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798523397000,
+    "rMultiple": 1.14,
+    "exitPrice": 48202.648438,
+    "postmortem": {
+      "holdHours": 0.9,
+      "mfeR": 1.17,
+      "maeR": -0.02,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.23,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "XRPUSD-1798538292074",
@@ -234652,6 +234912,76 @@
     "weeklyBiasAtEntry": "bearish",
     "zonentiefe": 0.108,
     "fillTs": 1798522477000,
+    "fuellGeprueft": true,
+    "beobachtung": true,
+    "beobachtungGrund": "ausserhalb-fenster",
+    "signalTf": "15m",
+    "umfeld": {
+      "handelstag": "2026-12-28",
+      "quelle": "live",
+      "vix": 15.43,
+      "vixPerzentil": 17,
+      "schwankung": 5.6,
+      "schwankungStufe": "rauschen",
+      "sektorAllesRauschen": true,
+      "termineHeute": 0
+    },
+    "status": "open",
+    "resolvedTs": null,
+    "rMultiple": null
+  },
+  {
+    "id": "GBPUSD-1798541403278",
+    "asset": "GBPUSD",
+    "direction": "LONG",
+    "entryTs": 1798541403278,
+    "entry": 1.278331,
+    "stop": 1.274784,
+    "target": 1.282265,
+    "rr": 1.11,
+    "target2": 1.282265,
+    "rr2": 1.11,
+    "partialExit": true,
+    "trailStop": 1.274784,
+    "tp1HitTs": null,
+    "bias": "bullish",
+    "sweepType": "sell_side_sweep",
+    "confirmationKind": "iFVG",
+    "zoneKind": "OrderBlock",
+    "rules": {
+      "R1-key-levels": "ok",
+      "R2-session": "verletzt",
+      "R3-reversal-sweep": "ok",
+      "R4-confirmation": "ok",
+      "R5-continuation-zone": "ok",
+      "R6-discount-premium": "ok",
+      "R7-1min-confirmation": "ok",
+      "R8-stop-placement": "ok",
+      "R9-daily-bias": "ok",
+      "R10-htf-vorrang": "verletzt",
+      "R11-kein-trade-nach-verlust": "verletzt",
+      "R12-news-fenster": "ok",
+      "R13-sweep-am-key-level": "ok",
+      "R14-keine-doppelposition": "ok"
+    },
+    "confluence": {
+      "erfuellt": 4,
+      "bewertbar": 6,
+      "fehlend": [
+        "R10-htf-vorrang",
+        "R11-kein-trade-nach-verlust"
+      ]
+    },
+    "tuningAtEntry": {
+      "MAX_TP1_ADR_MULT": 0.8,
+      "MAX_TP2_ADR_MULT": 1.25,
+      "NEWS_FENSTER_MIN": 45,
+      "KEY_LEVEL_MAX_ADR": 0.15
+    },
+    "dailyBiasAtEntry": "bullish",
+    "weeklyBiasAtEntry": "bearish",
+    "zonentiefe": 0.116,
+    "fillTs": 1798523411000,
     "fuellGeprueft": true,
     "beobachtung": true,
     "beobachtungGrund": "ausserhalb-fenster",
