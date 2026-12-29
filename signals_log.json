@@ -234594,8 +234594,8 @@
     "target2": 0.7526,
     "rr2": 1.19,
     "partialExit": true,
-    "trailStop": 0.7675,
-    "tp1HitTs": null,
+    "trailStop": 0.7526,
+    "tp1HitTs": 1798524000000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -234648,9 +234648,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798524339000,
+    "rMultiple": 1.19,
+    "exitPrice": 0.7526,
+    "postmortem": {
+      "holdHours": 1.1,
+      "mfeR": 1.29,
+      "maeR": 0.09,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.24,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1798538601918",
