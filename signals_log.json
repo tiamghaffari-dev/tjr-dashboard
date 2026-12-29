@@ -232544,8 +232544,8 @@
     "target2": 1.27564,
     "rr2": 1.09,
     "partialExit": true,
-    "trailStop": 1.280805,
-    "tp1HitTs": null,
+    "trailStop": 1.27564,
+    "tp1HitTs": 1798543784000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -232598,7 +232598,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -233247,8 +233247,8 @@
     "target2": 1.27525,
     "rr2": 1.09,
     "partialExit": true,
-    "trailStop": 1.280805,
-    "tp1HitTs": null,
+    "trailStop": 1.27525,
+    "tp1HitTs": 1798543784000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -233301,7 +233301,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -233575,8 +233575,8 @@
     "target2": 1.274015,
     "rr2": 1.44,
     "partialExit": true,
-    "trailStop": 1.280805,
-    "tp1HitTs": null,
+    "trailStop": 1.275185,
+    "tp1HitTs": 1798543784000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -233629,7 +233629,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
@@ -235160,9 +235160,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1798543500000,
+    "rMultiple": -1,
+    "exitPrice": 1.276414,
+    "postmortem": {
+      "holdHours": 5.4,
+      "mfeR": 0.85,
+      "maeR": -1.16,
+      "towardTargetPct": 53,
+      "stopDistAdr": 0.41,
+      "targetDistAdr": 0.65,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -1.6R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -1.6R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Analyse: These war falsch"
+    }
   },
   {
     "id": "GBPUSD-1798545803712",
@@ -235419,9 +235441,36 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1798543500000,
+    "rMultiple": -1,
+    "exitPrice": 1.276087,
+    "postmortem": {
+      "holdHours": 2.9,
+      "mfeR": 0.75,
+      "maeR": -1.01,
+      "towardTargetPct": 75,
+      "stopDistAdr": 0.41,
+      "targetDistAdr": 0.41,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -1.4R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "zu weit",
+          "text": "Der Preis lief 75% der Zielstrecke (max +0.8R) und drehte dann. Ein naeheres Teilziel bzw. ein frueherer Teilausstieg haette diesen Trade in einen Gewinn verwandelt."
+        },
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -1.4R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Take-Profit: zu weit · Analyse: These war falsch"
+    }
   },
   {
     "id": "^GSPC-1798555821788",
@@ -235562,9 +235611,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1798543784000,
+    "rMultiple": -1,
+    "exitPrice": 1.275924,
+    "postmortem": {
+      "holdHours": 1.2,
+      "mfeR": 0.34,
+      "maeR": -1.29,
+      "towardTargetPct": 28,
+      "stopDistAdr": 0.52,
+      "targetDistAdr": 0.63,
+      "findings": [
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -1.3R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Analyse: These war falsch"
+    }
   },
   {
     "id": "GBPUSD-1798558643387",
@@ -235632,9 +235698,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1798543784000,
+    "rMultiple": -1,
+    "exitPrice": 1.275924,
+    "postmortem": {
+      "holdHours": 0.9,
+      "mfeR": 0.33,
+      "maeR": -1.28,
+      "towardTargetPct": 27,
+      "stopDistAdr": 0.53,
+      "targetDistAdr": 0.63,
+      "findings": [
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -1.3R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Analyse: These war falsch"
+    }
   },
   {
     "id": "GBPUSD-1798560209841",
@@ -235702,8 +235785,35 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1798543500000,
+    "rMultiple": -1,
+    "exitPrice": 1.276334,
+    "postmortem": {
+      "holdHours": 0.4,
+      "mfeR": 0.03,
+      "maeR": -1.25,
+      "towardTargetPct": 1,
+      "stopDistAdr": 0.19,
+      "targetDistAdr": 0.58,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -2.2R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "nicht ursaechlich",
+          "text": "Der Preis kam dem Ziel nur 1% entgegen (max +0.0R). Der Trade ist nicht am zu weiten Ziel gescheitert, sondern lief von Anfang an in die falsche Richtung."
+        },
+        {
+          "area": "Analyse",
+          "verdict": "These war falsch",
+          "text": "Auch 48h spaeter steht der Preis -2.2R gegen die Trade-Richtung. Das war keine Ausfuehrungsfrage - Bias/Sweep/Bestaetigung haben hier das Falsche angezeigt."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Take-Profit: nicht ursaechlich · Analyse: These war falsch"
+    }
   }
 ]
