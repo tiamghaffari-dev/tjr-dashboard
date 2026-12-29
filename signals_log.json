@@ -228253,8 +228253,8 @@
     "target2": 47683.03125,
     "rr2": 2.78,
     "partialExit": true,
-    "trailStop": 49270.0875,
-    "tp1HitTs": null,
+    "trailStop": 47879.238281,
+    "tp1HitTs": 1798539600000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -228306,9 +228306,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798539900000,
+    "rMultiple": 2.32,
+    "exitPrice": 47879.238281,
+    "postmortem": {
+      "holdHours": 25.7,
+      "mfeR": 2.32,
+      "maeR": -0.93,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.21,
+      "targetDistAdr": 0.49,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.9R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        }
+      ],
+      "summary": "Stop-Loss: knapp"
+    }
   },
   {
     "id": "GBPUSD-1798466973507",
@@ -234789,8 +234806,8 @@
     "target2": 47684.238281,
     "rr2": 2.3,
     "partialExit": true,
-    "trailStop": 48961.872656,
-    "tp1HitTs": null,
+    "trailStop": 47879.238281,
+    "tp1HitTs": 1798539600000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -234842,9 +234859,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798539900000,
+    "rMultiple": 1.8,
+    "exitPrice": 47879.238281,
+    "postmortem": {
+      "holdHours": 5.2,
+      "mfeR": 1.8,
+      "maeR": -0.01,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.35,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798540158307",
@@ -234858,8 +234886,8 @@
     "target2": 47684.238281,
     "rr2": 2.15,
     "partialExit": true,
-    "trailStop": 48904.552344,
-    "tp1HitTs": null,
+    "trailStop": 47879.238281,
+    "tp1HitTs": 1798539600000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -234911,9 +234939,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798539900000,
+    "rMultiple": 1.65,
+    "exitPrice": 47879.238281,
+    "postmortem": {
+      "holdHours": 4.9,
+      "mfeR": 1.65,
+      "maeR": -0.16,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.32,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1798540469230",
