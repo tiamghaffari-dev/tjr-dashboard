@@ -234348,8 +234348,8 @@
     "target2": 1526.160034,
     "rr2": 1.75,
     "partialExit": true,
-    "trailStop": 1584.583276,
-    "tp1HitTs": null,
+    "trailStop": 1531.359985,
+    "tp1HitTs": 1798549200000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -234402,7 +234402,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null
   },
