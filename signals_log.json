@@ -233379,8 +233379,8 @@
     "target2": 3607.199951,
     "rr2": 1.89,
     "partialExit": true,
-    "trailStop": 3640.53999,
-    "tp1HitTs": null,
+    "trailStop": 3607.399902,
+    "tp1HitTs": 1798522200000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "BOS",
@@ -233432,9 +233432,31 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798522496000,
+    "rMultiple": 1.88,
+    "exitPrice": 3607.199951,
+    "postmortem": {
+      "holdHours": 4.4,
+      "mfeR": 2.18,
+      "maeR": -0.75,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.37,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "knapp",
+          "text": "Gewonnen, aber der Trade lag zwischenzeitlich -0.8R im Minus - es fehlte wenig zum Stop-Out. Kein Fehler, aber knapper als es aussieht."
+        },
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.5R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Stop-Loss: knapp · Entry: zu frueh"
+    }
   },
   {
     "id": "BTCUSD-1798525832486",
@@ -233609,8 +233631,8 @@
     "target2": 3607.199951,
     "rr2": 2.02,
     "partialExit": true,
-    "trailStop": 3642.03999,
-    "tp1HitTs": null,
+    "trailStop": 3607.399902,
+    "tp1HitTs": 1798522200000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -233662,9 +233684,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798522496000,
+    "rMultiple": 2.01,
+    "exitPrice": 3607.199951,
+    "postmortem": {
+      "holdHours": 3.4,
+      "mfeR": 2.31,
+      "maeR": -0.62,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.4,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "GCUSD-1798530223168",
@@ -233678,8 +233717,8 @@
     "target2": 3607.199951,
     "rr2": 2.06,
     "partialExit": true,
-    "trailStop": 3642.53999,
-    "tp1HitTs": null,
+    "trailStop": 3607.399902,
+    "tp1HitTs": 1798522200000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -233731,9 +233770,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798522496000,
+    "rMultiple": 2.05,
+    "exitPrice": 3607.199951,
+    "postmortem": {
+      "holdHours": 2.9,
+      "mfeR": 2.36,
+      "maeR": -0.58,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.41,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "GBPUSD-1798531775072",
@@ -233839,8 +233895,8 @@
     "target2": 3607.199951,
     "rr2": 2.11,
     "partialExit": true,
-    "trailStop": 3643.140088,
-    "tp1HitTs": null,
+    "trailStop": 3607.399902,
+    "tp1HitTs": 1798522200000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -233892,15 +233948,33 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "win",
+    "resolvedTs": 1798522496000,
+    "rMultiple": 2.11,
     "bybit": {
       "ok": false,
       "grund": "Asset nicht im Demo-Versuch: GCUSD",
       "gesendetTs": 1798532712825
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 3607.199951,
+    "postmortem": {
+      "holdHours": 2.2,
+      "mfeR": 2.41,
+      "maeR": -0.53,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.42,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.5R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "ETHUSD-1798533947651",
