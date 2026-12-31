@@ -240221,9 +240221,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798685100000,
+    "rMultiple": 1.89,
+    "exitPrice": 1.268544,
+    "postmortem": {
+      "holdHours": 27,
+      "mfeR": 2.01,
+      "maeR": -0.37,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.44,
+      "targetDistAdr": 0.83,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798607133442",
