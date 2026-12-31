@@ -242261,15 +242261,38 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "loss",
+    "resolvedTs": 1798670100000,
+    "rMultiple": -1,
     "bybit": {
       "ok": false,
       "grund": "Asset nicht im Demo-Versuch: GCUSD",
       "gesendetTs": 1798640824330
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 3588.3745,
+    "postmortem": {
+      "holdHours": 13.1,
+      "mfeR": 1.41,
+      "maeR": -1.01,
+      "towardTargetPct": 85,
+      "stopDistAdr": 0.46,
+      "targetDistAdr": 0.76,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.6R). Der Stop war nicht das Problem - die Richtung war falsch."
+        },
+        {
+          "area": "Take-Profit",
+          "verdict": "zu weit",
+          "text": "Der Preis lief 85% der Zielstrecke (max +1.4R) und drehte dann. Ein naeheres Teilziel bzw. ein frueherer Teilausstieg haette diesen Trade in einen Gewinn verwandelt."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung · Take-Profit: zu weit"
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "ETHUSD-1798641128774",
