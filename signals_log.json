@@ -248157,15 +248157,27 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null,
+    "status": "win",
+    "resolvedTs": 1798714200000,
+    "rMultiple": 2,
     "bybit": {
       "ok": false,
       "grund": "Asset nicht im Demo-Versuch: GBPUSD",
       "gesendetTs": 1798726377367
     },
-    "benachrichtigt": true
+    "benachrichtigt": true,
+    "exitPrice": 1.26877,
+    "postmortem": {
+      "holdHours": 1.6,
+      "mfeR": 2.2,
+      "maeR": 0.16,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.4,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    },
+    "ergebnisGemeldet": true
   },
   {
     "id": "XRPUSD-1798726680924",
