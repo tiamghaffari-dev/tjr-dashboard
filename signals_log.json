@@ -249049,8 +249049,8 @@
     "target2": 49707.789063,
     "rr2": 1.44,
     "partialExit": true,
-    "trailStop": 48738.14375,
-    "tp1HitTs": null,
+    "trailStop": 49587.640625,
+    "tp1HitTs": 1798737300000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -249104,9 +249104,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798737600000,
+    "rMultiple": 1.14,
+    "exitPrice": 49587.640625,
+    "postmortem": {
+      "holdHours": 3.8,
+      "mfeR": 1.28,
+      "maeR": -0.38,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.23,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1798741979079",
@@ -249615,8 +249626,8 @@
     "target2": 49707.789063,
     "rr2": 1.4,
     "partialExit": true,
-    "trailStop": 48757.221875,
-    "tp1HitTs": null,
+    "trailStop": 49587.640625,
+    "tp1HitTs": 1798737300000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -249670,9 +249681,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798737600000,
+    "rMultiple": 1.09,
+    "exitPrice": 49587.640625,
+    "postmortem": {
+      "holdHours": 1.5,
+      "mfeR": 1.23,
+      "maeR": -0.12,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.22,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "^GSPC-1798750511394",
@@ -249923,8 +249945,8 @@
     "target2": 49707.789063,
     "rr2": 1.5,
     "partialExit": true,
-    "trailStop": 48715.132031,
-    "tp1HitTs": null,
+    "trailStop": 49587.640625,
+    "tp1HitTs": 1798737300000,
     "bias": "bullish",
     "sweepType": "sell_side_sweep",
     "confirmationKind": "BOS",
@@ -249978,9 +250000,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798737600000,
+    "rMultiple": 1.2,
+    "exitPrice": 49587.640625,
+    "postmortem": {
+      "holdHours": 1.1,
+      "mfeR": 1.34,
+      "maeR": 0.18,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.2,
+      "targetDistAdr": 0.24,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1798751776099",
