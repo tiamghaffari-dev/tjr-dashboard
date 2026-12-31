@@ -248103,8 +248103,8 @@
     "target2": 1.266288,
     "rr2": 4.26,
     "partialExit": true,
-    "trailStop": 1.272071,
-    "tp1HitTs": null,
+    "trailStop": 1.26877,
+    "tp1HitTs": 1798714061000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "iFVG",
@@ -248157,7 +248157,7 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
+    "status": "partial",
     "resolvedTs": null,
     "rMultiple": null,
     "bybit": {
