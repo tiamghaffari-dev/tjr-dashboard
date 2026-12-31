@@ -243571,8 +243571,8 @@
     "target2": 724.549988,
     "rr2": 2.51,
     "partialExit": true,
-    "trailStop": 731.598474,
-    "tp1HitTs": null,
+    "trailStop": 726.765015,
+    "tp1HitTs": 1798709400000,
     "bias": "bearish",
     "sweepType": "buy_side_sweep",
     "confirmationKind": "SMT",
@@ -243626,9 +243626,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798709700000,
+    "rMultiple": 1.41,
+    "exitPrice": 726.765015,
+    "postmortem": {
+      "holdHours": 17.9,
+      "mfeR": 1.84,
+      "maeR": -0.59,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.21,
+      "targetDistAdr": 0.29,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "BTCUSD-1798665284977",
