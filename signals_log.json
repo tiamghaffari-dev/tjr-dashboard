@@ -236897,9 +236897,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798663200000,
+    "rMultiple": 2,
+    "exitPrice": 1.269352,
+    "postmortem": {
+      "holdHours": 28.5,
+      "mfeR": 2.04,
+      "maeR": -0.59,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.36,
+      "targetDistAdr": 0.73,
+      "findings": [
+        {
+          "area": "Entry",
+          "verdict": "zu frueh",
+          "text": "Innerhalb von 2h nach dem Einstieg gab es einen um 0.6R besseren Kurs, ohne dass der Stop verletzt worden waere. Ein Warten auf ein tieferes Retracement in die Zone haette Risiko gespart."
+        }
+      ],
+      "summary": "Entry: zu frueh"
+    }
   },
   {
     "id": "XRPUSD-1798581060515",
@@ -240680,9 +240697,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798663200000,
+    "rMultiple": 2,
+    "exitPrice": 1.26932,
+    "postmortem": {
+      "holdHours": 19.8,
+      "mfeR": 2.02,
+      "maeR": -0.37,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.35,
+      "targetDistAdr": 0.71,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1798611818198",
