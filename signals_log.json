@@ -238409,9 +238409,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798665300000,
+    "rMultiple": 2,
+    "exitPrice": 1.26872,
+    "postmortem": {
+      "holdHours": 25.9,
+      "mfeR": 2,
+      "maeR": -0.36,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.4,
+      "targetDistAdr": 0.81,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798590497734",
@@ -240800,9 +240811,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798665300000,
+    "rMultiple": 1.87,
+    "exitPrice": 1.268727,
+    "postmortem": {
+      "holdHours": 19.9,
+      "mfeR": 1.87,
+      "maeR": -0.36,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.43,
+      "targetDistAdr": 0.8,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1798612756890",
