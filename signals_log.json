@@ -240460,9 +240460,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798665000000,
+    "rMultiple": 1.9,
+    "exitPrice": 1.268759,
+    "postmortem": {
+      "holdHours": 21.1,
+      "mfeR": 1.9,
+      "maeR": -0.35,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.42,
+      "targetDistAdr": 0.8,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "GBPUSD-1798608383101",
@@ -240530,9 +240541,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798665000000,
+    "rMultiple": 1.91,
+    "exitPrice": 1.268775,
+    "postmortem": {
+      "holdHours": 20.7,
+      "mfeR": 1.92,
+      "maeR": -0.34,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.42,
+      "targetDistAdr": 0.8,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1798608696319",
@@ -240848,9 +240870,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798665000000,
+    "rMultiple": 1.97,
+    "exitPrice": 1.26884,
+    "postmortem": {
+      "holdHours": 19.5,
+      "mfeR": 2.01,
+      "maeR": -0.32,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.41,
+      "targetDistAdr": 0.8,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1798613693566",
