@@ -250703,9 +250703,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798793400000,
+    "rMultiple": 1.13,
+    "exitPrice": 0.7516,
+    "postmortem": {
+      "holdHours": 13.6,
+      "mfeR": 1.17,
+      "maeR": -0.39,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.3,
+      "targetDistAdr": 0.34,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "ETHUSD-1798763477396",
@@ -251395,9 +251406,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798793400000,
+    "rMultiple": 1.25,
+    "exitPrice": 0.7516,
+    "postmortem": {
+      "holdHours": 11.6,
+      "mfeR": 1.28,
+      "maeR": -0.24,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.28,
+      "targetDistAdr": 0.35,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798770690968",
@@ -251710,9 +251732,20 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "partial",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "win",
+    "resolvedTs": 1798793400000,
+    "rMultiple": 1.03,
+    "exitPrice": 0.7516,
+    "postmortem": {
+      "holdHours": 10.5,
+      "mfeR": 1.06,
+      "maeR": -0.31,
+      "towardTargetPct": 100,
+      "stopDistAdr": 0.31,
+      "targetDistAdr": 0.32,
+      "findings": [],
+      "summary": "Keine auffaellige Schwachstelle gefunden."
+    }
   },
   {
     "id": "BTCUSD-1798776996143",
