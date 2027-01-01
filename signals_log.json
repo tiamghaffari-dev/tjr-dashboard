@@ -251417,9 +251417,26 @@
       "sektorAllesRauschen": true,
       "termineHeute": 0
     },
-    "status": "open",
-    "resolvedTs": null,
-    "rMultiple": null
+    "status": "loss",
+    "resolvedTs": 1798778100000,
+    "rMultiple": -1,
+    "exitPrice": 1608.76604,
+    "postmortem": {
+      "holdHours": 6.5,
+      "mfeR": 0.62,
+      "maeR": -1.01,
+      "towardTargetPct": 48,
+      "stopDistAdr": 0.22,
+      "targetDistAdr": 0.29,
+      "findings": [
+        {
+          "area": "Stop-Loss",
+          "verdict": "in Ordnung",
+          "text": "Der Preis ist auch nach dem Stop-Out nicht mehr sinnvoll in Zielrichtung gelaufen (max -0.9R). Der Stop war nicht das Problem - die Richtung war falsch."
+        }
+      ],
+      "summary": "Stop-Loss: in Ordnung"
+    }
   },
   {
     "id": "ETHUSD-1798773509987",
