@@ -6,7 +6,7 @@
   "^GSPC": true,
   "GCUSD": true,
   "_meta": {
-    "windowOpen": true,
-    "lastSessionLogDate": "2027-01-01"
+    "windowOpen": false,
+    "lastSessionLogDate": "2027-01-02"
   }
 }
